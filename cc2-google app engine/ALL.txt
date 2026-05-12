@@ -452,3 +452,16 @@ if __name__ == '__main__':
 ```bash
 dev_appserver.py app.yaml
 ```
+
+Most Important Viva Shortcut
+
+For ANY Flask Project say:
+
+First, Flask application is created.
+Then HTML form takes manual user input.
+Flask receives data using request.form.
+Data is stored in Python list using append().
+Routes handle webpage requests.
+Finally output is displayed on browser.
+
+This single explanation works for almost all 5 projects.

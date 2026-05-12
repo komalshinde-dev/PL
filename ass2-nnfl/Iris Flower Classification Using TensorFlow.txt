@@ -540,3 +540,6 @@ The Neural Network successfully classifies iris flowers into three species using
 * Weight optimization
 
 using TensorFlow deep learning framework.
+
+Short 30-Second Explanation for Examiner-
+First we load Iris dataset and normalize features using StandardScaler. Then labels are converted into one-hot encoding. Dataset is split into training and testing data. We create a neural network using Dense layers with ReLU and Softmax activation. The model is compiled using Adam optimizer and categorical crossentropy loss. During model.fit(), TensorFlow performs forward propagation, loss calculation, backpropagation, and weight optimization automatically. Finally, model accuracy is evaluated on test data, and we can also take manual flower measurements for prediction.

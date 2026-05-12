@@ -536,3 +536,1161 @@ CharacterCount.countCharacters();
 StudentListProgram.displayStudents();
 SumOfList.calculateSum();
 ```
+
+
+
+
+
+
+Your examiner can ask mainly 4 things:
+
+1. **Explain each line of code**
+2. **Why did you use this logic?**
+3. **Can input be taken manually?**
+4. **Can this be done using recursion or another method?**
+
+So below is the easiest way to explain every program confidently in viva/exam.
+
+---
+
+# Common Viva Introduction for Any Apex Program
+
+Start like this:
+
+> “This is an Apex class. Inside the class we created a static method. The method contains the logic of the program. We use `System.debug()` to print output in Salesforce debug logs.”
+
+You can say this for almost every program.
+
+---
+
+# 1. Welcome Message
+
+```java
+public class WelcomeMessage {
+    public static void showMessage() {
+        System.debug('Welcome to Apex Programming');
+    }
+}
+```
+
+## How to Explain
+
+### `public class WelcomeMessage`
+
+* Creates a class named `WelcomeMessage`
+* `public` means accessible from anywhere
+
+### `public static void showMessage()`
+
+* Static method
+* Can be called without creating object
+* `void` means method returns nothing
+
+### `System.debug()`
+
+* Used to print output in debug log
+
+---
+
+## If Examiner Asks: “Can we take input manually?”
+
+Yes.
+
+```java
+public static void showMessage(String msg) {
+    System.debug(msg);
+}
+```
+
+Execute:
+
+```java
+WelcomeMessage.showMessage('Hello');
+```
+
+---
+
+# 2. Add Two Numbers
+
+```java
+Integer a = 10;
+Integer b = 20;
+Integer sum = a + b;
+```
+
+## Explanation
+
+* `Integer` stores whole numbers
+* Variables `a` and `b` store values
+* `sum` stores addition result
+
+---
+
+## Manual Input Version
+
+```java
+public static void addNumbers(Integer a, Integer b) {
+
+    Integer sum = a + b;
+
+    System.debug('Sum = ' + sum);
+}
+```
+
+Execute:
+
+```java
+AdditionProgram.addNumbers(5, 7);
+```
+
+---
+
+## If Examiner Asks Alternative Logic
+
+You can also use:
+
+```java
+sum += a;
+sum += b;
+```
+
+---
+
+# 3. Even or Odd Program
+
+```java
+if(num % 2 == 0)
+```
+
+## Explanation
+
+* `%` is modulus operator
+* Gives remainder
+* If remainder is 0 → Even
+* Else → Odd
+
+---
+
+## Manual Input Version
+
+```java
+public static void checkNumber(Integer num)
+```
+
+Execute:
+
+```java
+EvenOddProgram.checkNumber(18);
+```
+
+---
+
+## Possible Viva Question
+
+### Why use `% 2`?
+
+Because even numbers are completely divisible by 2.
+
+---
+
+# 4. Largest of Two Numbers
+
+```java
+if(a > b)
+```
+
+## Explanation
+
+* Compares both numbers
+* If condition true → `a` is larger
+* Otherwise `b` is larger
+
+---
+
+## Manual Input
+
+```java
+public static void findLargest(Integer a, Integer b)
+```
+
+---
+
+## Alternative Logic
+
+Using ternary operator:
+
+```java
+Integer largest = (a > b) ? a : b;
+```
+
+If examiner asks shortcut method, tell this.
+
+---
+
+# 5. Print Numbers 1 to 10
+
+```java
+for(Integer i = 1; i <= 10; i++)
+```
+
+## Explanation
+
+### Initialization
+
+```java
+Integer i = 1
+```
+
+Loop starts from 1
+
+### Condition
+
+```java
+i <= 10
+```
+
+Loop runs till 10
+
+### Increment
+
+```java
+i++
+```
+
+Increases value by 1
+
+---
+
+## If Examiner Asks While Loop
+
+```java
+Integer i = 1;
+
+while(i <= 10) {
+    System.debug(i);
+    i++;
+}
+```
+
+---
+
+# 6. Factorial Program
+
+```java
+fact = fact * i;
+```
+
+## Explanation
+
+Factorial means:
+
+```text
+5! = 5 × 4 × 3 × 2 × 1
+```
+
+Loop multiplies all numbers one by one.
+
+---
+
+## Manual Input Version
+
+```java
+public static void calculateFactorial(Integer num)
+```
+
+---
+
+# Recursive Version (IMPORTANT VIVA)
+
+Yes, factorial can be recursive.
+
+```java
+public class FactorialProgram {
+
+    public static Integer factorial(Integer n) {
+
+        if(n == 1) {
+            return 1;
+        }
+
+        return n * factorial(n - 1);
+    }
+}
+```
+
+## How to Explain Recursion
+
+> “Recursion means a method calls itself repeatedly until a stopping condition is reached.”
+
+### Base Condition
+
+```java
+if(n == 1)
+```
+
+Stops recursion.
+
+---
+
+# 7. Reverse String
+
+```java
+for(Integer i = str.length() - 1; i >= 0; i--)
+```
+
+## Explanation
+
+* Loop starts from last character
+* Moves backward
+* `substring(i, i+1)` gets one character
+
+---
+
+## Manual Input
+
+```java
+public static void reverseText(String str)
+```
+
+Execute:
+
+```java
+ReverseString.reverseText('Hello');
+```
+
+---
+
+## Alternative Method
+
+Using list or StringBuilder logic.
+
+You can say:
+
+> “This program uses loop-based reversal which is simple and easy to understand.”
+
+---
+
+# 8. Character Count
+
+```java
+text.length();
+```
+
+## Explanation
+
+* `length()` returns total number of characters in string
+
+---
+
+## Manual Input
+
+```java
+public static void countCharacters(String text)
+```
+
+---
+
+# 9. Student List Program
+
+```java
+List<String> students = new List<String>();
+```
+
+## Explanation
+
+* `List` stores multiple values
+* `<String>` means list stores strings only
+
+---
+
+## Add Elements
+
+```java
+students.add('Rahul');
+```
+
+Adds value into list.
+
+---
+
+## Enhanced For Loop
+
+```java
+for(String name : students)
+```
+
+Reads each element one by one.
+
+---
+
+## Manual Input Version
+
+```java
+public static void displayStudents(List<String> students)
+```
+
+Execute:
+
+```java
+StudentListProgram.displayStudents(
+    new List<String>{'A','B','C'}
+);
+```
+
+---
+
+# 10. Sum of List Elements
+
+```java
+sum += num;
+```
+
+## Explanation
+
+Shortcut for:
+
+```java
+sum = sum + num;
+```
+
+---
+
+## Manual Input
+
+```java
+public static void calculateSum(List<Integer> numbers)
+```
+
+---
+
+# VERY IMPORTANT VIVA QUESTIONS
+
+# Q1. Why Static Method?
+
+Because static methods can be called directly using class name without object creation.
+
+Example:
+
+```java
+AdditionProgram.addNumbers();
+```
+
+---
+
+# Q2. Why Use `System.debug()`?
+
+To display output in Salesforce debug logs.
+
+---
+
+# Q3. Difference Between Class and Method?
+
+| Class            | Method         |
+| ---------------- | -------------- |
+| Blueprint        | Performs task  |
+| Contains methods | Contains logic |
+
+---
+
+# Q4. Difference Between `=` and `==`
+
+| Operator | Meaning    |
+| -------- | ---------- |
+| `=`      | Assignment |
+| `==`     | Comparison |
+
+---
+
+# Q5. What is Loop?
+
+Loop repeats code multiple times.
+
+Examples:
+
+* `for`
+* `while`
+
+---
+
+# Q6. What is Recursion?
+
+A method calling itself.
+
+Used in:
+
+* Factorial
+* Fibonacci
+* Tree traversal
+
+---
+
+# BEST EXAM STRATEGY
+
+When examiner asks explanation:
+
+## Speak in this order
+
+1. Class declaration
+2. Method declaration
+3. Variables
+4. Logic/condition
+5. Output statement
+
+Example:
+
+> “First we created a public class. Inside it we created a static method. Then we declared integer variables. After that we applied logic using if condition/loop. Finally we displayed output using System.debug().”
+
+This works for almost every basic Apex program.
+
+---
+
+# MOST IMPORTANT TIP
+
+If examiner asks:
+
+> “Can we take input dynamically?”
+
+Always say:
+
+> “Yes sir/ma’am, we can pass parameters in method.”
+
+That is the standard answer in Apex.
+
+Example:
+
+```java
+public static void addNumbers(Integer a, Integer b)
+```
+
+---
+
+# MOST IMPORTANT RECURSION ANSWER
+
+If examiner asks:
+
+> “Can this be done recursively?”
+
+Say:
+
+* Factorial → YES
+* Fibonacci → YES
+* Reverse String → YES
+* Printing numbers → YES
+
+But:
+
+* Addition/simple message programs usually do not need recursion.
+
+
+
+
+
+
+
+
+
+
+
+No.
+Many programs can be written using recursion, not only factorial.
+
+Your examiner may ask this specifically.
+
+# Programs From Your Assignment That Can Be Recursive
+
+| Program              | Can Be Recursive? | Reason                             |
+| -------------------- | ----------------- | ---------------------------------- |
+| Welcome Message      | No need           | Simple print statement             |
+| Add Two Numbers      | No need           | Single operation                   |
+| Even/Odd             | No need           | Simple condition                   |
+| Largest Number       | No need           | Simple comparison                  |
+| Print 1 to 10        | YES               | Repeating task                     |
+| Factorial            | YES               | Classic recursion example          |
+| Reverse String       | YES               | Can reverse character by character |
+| Character Count      | YES               | Can count recursively              |
+| Student List Display | YES               | Traverse list recursively          |
+| Sum of List          | YES               | Add elements recursively           |
+
+---
+
+# Most Common Recursive Programs in Viva
+
+Usually examiners expect recursion for:
+
+1. Factorial
+2. Fibonacci
+3. Reverse String
+4. Printing Numbers
+
+Factorial is the MOST COMMON one.
+
+---
+
+# Example — Print Numbers Recursively
+
+Instead of loop:
+
+```java
+for(Integer i = 1; i <= 10; i++)
+```
+
+Recursive version:
+
+```java
+public class PrintNumbers {
+
+    public static void printNum(Integer n) {
+
+        if(n > 10) {
+            return;
+        }
+
+        System.debug(n);
+
+        printNum(n + 1);
+    }
+}
+```
+
+## Explanation
+
+* Method calls itself
+* Base condition:
+
+  ```java
+  if(n > 10)
+  ```
+
+  stops recursion
+
+Execute:
+
+```java
+PrintNumbers.printNum(1);
+```
+
+---
+
+# Reverse String Using Recursion
+
+```java
+public class ReverseString {
+
+    public static String reverse(String str) {
+
+        if(str.length() == 0) {
+            return '';
+        }
+
+        return reverse(str.substring(1)) + str.substring(0,1);
+    }
+}
+```
+
+Execute:
+
+```java
+System.debug(ReverseString.reverse('Apex'));
+```
+
+Output:
+
+```text
+xepA
+```
+
+---
+
+# What to Say in Viva
+
+If examiner asks:
+
+> “Can only factorial be recursive?”
+
+Answer:
+
+> “No sir/ma’am. Any problem that can be broken into smaller repeated subproblems can be solved recursively. Factorial is the most common example, but printing numbers, reverse string, Fibonacci, list traversal, and sum of elements can also be recursive.”
+
+
+
+
+
+# Recursive Versions of Programs (Apex)
+
+---
+
+# 1. Print Numbers from 1 to 10 Using Recursion
+
+```java
+public class PrintNumbersRecursive {
+
+    public static void printNum(Integer n) {
+
+        // Base condition
+        if(n > 10) {
+            return;
+        }
+
+        // Print number
+        System.debug(n);
+
+        // Recursive call
+        printNum(n + 1);
+    }
+}
+```
+
+## Execute
+
+```java
+PrintNumbersRecursive.printNum(1);
+```
+
+---
+
+# 2. Factorial Using Recursion
+
+```java
+public class FactorialRecursive {
+
+    public static Integer factorial(Integer n) {
+
+        // Base condition
+        if(n == 1) {
+            return 1;
+        }
+
+        // Recursive call
+        return n * factorial(n - 1);
+    }
+}
+```
+
+## Execute
+
+```java
+System.debug(FactorialRecursive.factorial(5));
+```
+
+## Output
+
+```text
+120
+```
+
+---
+
+# 3. Reverse String Using Recursion
+
+```java
+public class ReverseStringRecursive {
+
+    public static String reverse(String str) {
+
+        // Base condition
+        if(str.length() == 0) {
+            return '';
+        }
+
+        // Recursive call
+        return reverse(str.substring(1))
+               + str.substring(0,1);
+    }
+}
+```
+
+## Execute
+
+```java
+System.debug(
+    ReverseStringRecursive.reverse('Apex')
+);
+```
+
+## Output
+
+```text
+xepA
+```
+
+---
+
+# 4. Character Count Using Recursion
+
+```java
+public class CharacterCountRecursive {
+
+    public static Integer countChars(String str) {
+
+        // Base condition
+        if(str == '') {
+            return 0;
+        }
+
+        // Recursive call
+        return 1 + countChars(
+            str.substring(1)
+        );
+    }
+}
+```
+
+## Execute
+
+```java
+System.debug(
+    CharacterCountRecursive.countChars('Salesforce')
+);
+```
+
+## Output
+
+```text
+10
+```
+
+---
+
+# 5. Sum of List Elements Using Recursion
+
+```java
+public class SumListRecursive {
+
+    public static Integer findSum(
+        List<Integer> nums,
+        Integer index
+    ) {
+
+        // Base condition
+        if(index == nums.size()) {
+            return 0;
+        }
+
+        // Recursive call
+        return nums[index] +
+               findSum(nums, index + 1);
+    }
+}
+```
+
+## Execute
+
+```java
+List<Integer> numbers =
+    new List<Integer>{10,20,30,40};
+
+System.debug(
+    SumListRecursive.findSum(numbers,0)
+);
+```
+
+## Output
+
+```text
+100
+```
+
+---
+
+# 6. Display Student Names Using Recursion
+
+```java
+public class StudentListRecursive {
+
+    public static void showStudents(
+        List<String> students,
+        Integer index
+    ) {
+
+        // Base condition
+        if(index == students.size()) {
+            return;
+        }
+
+        // Print student name
+        System.debug(students[index]);
+
+        // Recursive call
+        showStudents(students, index + 1);
+    }
+}
+```
+
+## Execute
+
+```java
+List<String> names =
+    new List<String>{'Rahul','Priya','Amit'};
+
+StudentListRecursive.showStudents(names,0);
+```
+
+---
+
+# Important Viva Explanation for Recursion
+
+## What is Recursion?
+
+> “Recursion is a process where a method calls itself until a stopping condition is reached.”
+
+---
+
+# Two Important Parts of Recursion
+
+| Part           | Meaning             |
+| -------------- | ------------------- |
+| Base Condition | Stops recursion     |
+| Recursive Call | Method calls itself |
+
+---
+
+# Common Viva Question
+
+## Why is Base Condition Important?
+
+Without base condition:
+
+* method calls forever
+* causes stack overflow error
+
+---
+
+# Simple Viva Line
+
+> “Recursion breaks a big problem into smaller subproblems.”
+
+
+
+
+# Recursive Programs with Manual Input (Parameters) in Apex
+
+---
+
+# 1. Print Numbers Using Recursion (Manual Input)
+
+```java id="jj95f6"
+public class PrintNumbersRecursive {
+
+    public static void printNum(Integer n, Integer end) {
+
+        // Base condition
+        if(n > end) {
+            return;
+        }
+
+        // Print number
+        System.debug(n);
+
+        // Recursive call
+        printNum(n + 1, end);
+    }
+}
+```
+
+## Execute
+
+```java id="3vyd2c"
+PrintNumbersRecursive.printNum(1, 10);
+```
+
+---
+
+# 2. Factorial Using Recursion (Manual Input)
+
+```java id="j2jv7n"
+public class FactorialRecursive {
+
+    public static Integer factorial(Integer n) {
+
+        // Base condition
+        if(n == 1) {
+            return 1;
+        }
+
+        // Recursive call
+        return n * factorial(n - 1);
+    }
+}
+```
+
+## Execute
+
+```java id="mbscl5"
+System.debug(
+    FactorialRecursive.factorial(5)
+);
+```
+
+---
+
+# 3. Reverse String Using Recursion (Manual Input)
+
+```java id="uw3mbo"
+public class ReverseStringRecursive {
+
+    public static String reverse(String str) {
+
+        // Base condition
+        if(str.length() == 0) {
+            return '';
+        }
+
+        // Recursive call
+        return reverse(str.substring(1))
+               + str.substring(0,1);
+    }
+}
+```
+
+## Execute
+
+```java id="kx65v7"
+System.debug(
+    ReverseStringRecursive.reverse('Apex')
+);
+```
+
+---
+
+# 4. Character Count Using Recursion (Manual Input)
+
+```java id="vq7klw"
+public class CharacterCountRecursive {
+
+    public static Integer countChars(String str) {
+
+        // Base condition
+        if(str == '') {
+            return 0;
+        }
+
+        // Recursive call
+        return 1 + countChars(
+            str.substring(1)
+        );
+    }
+}
+```
+
+## Execute
+
+```java id="h0jkru"
+System.debug(
+    CharacterCountRecursive.countChars('Salesforce')
+);
+```
+
+---
+
+# 5. Sum of List Elements Using Recursion (Manual Input)
+
+```java id="ryvfx2"
+public class SumListRecursive {
+
+    public static Integer findSum(
+        List<Integer> nums,
+        Integer index
+    ) {
+
+        // Base condition
+        if(index == nums.size()) {
+            return 0;
+        }
+
+        // Recursive call
+        return nums[index]
+               + findSum(nums, index + 1);
+    }
+}
+```
+
+## Execute
+
+```java id="8xajcg"
+List<Integer> numbers =
+    new List<Integer>{10,20,30,40};
+
+System.debug(
+    SumListRecursive.findSum(numbers,0)
+);
+```
+
+---
+
+# 6. Display Student Names Using Recursion (Manual Input)
+
+```java id="y74s3z"
+public class StudentListRecursive {
+
+    public static void showStudents(
+        List<String> students,
+        Integer index
+    ) {
+
+        // Base condition
+        if(index == students.size()) {
+            return;
+        }
+
+        // Print student name
+        System.debug(students[index]);
+
+        // Recursive call
+        showStudents(students, index + 1);
+    }
+}
+```
+
+## Execute
+
+```java id="rwe0rj"
+List<String> names =
+    new List<String>{'Rahul','Priya','Amit'};
+
+StudentListRecursive.showStudents(names,0);
+```
+
+---
+
+# Best Viva Answer for Manual Input
+
+If examiner asks:
+
+> “How are you taking manual input?”
+
+Say:
+
+> “In Apex, manual input is usually taken using method parameters.”
+
+Example:
+
+```java id="e6rmc5"
+public static void addNumbers(Integer a, Integer b)
+```
+
+Here:
+
+* `a` and `b` are user inputs
+
+Called as:
+
+```java id="65yb4v"
+addNumbers(5,10);
+```
+
+---
+
+# Important Viva Point
+
+Unlike Java/C:
+
+* Apex does NOT use `Scanner`
+* Input is usually passed through:
+
+  * method parameters
+  * UI forms
+  * Lightning components
+  * flows
+  * APIs
+
+For beginner programs, parameters are considered manual input.

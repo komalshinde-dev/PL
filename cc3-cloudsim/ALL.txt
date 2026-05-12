@@ -781,3 +781,44 @@ Cloudlet 1 finished
 Cloudlet 2 finished
 Cloudlet 0 finished
 ```
+
+
+“First we initialize CloudSim, then create datacenter, broker, VM and cloudlets. After that scheduling algorithm is applied using sorting logic. Finally simulation is started and output is displayed.”
+
+IF EXAMINER ASKS “WHY USE CLOUDSIM?”
+
+Answer:
+
+“CloudSim is used to simulate cloud computing environments without real cloud infrastructure.”
+
+Advantages:
+
+Low cost
+Easy testing
+Resource scheduling simulation
+VM allocation testing
+IF EXAMINER ASKS “WHAT IS CLOUDLET?”
+
+Answer:
+
+“Cloudlet is a task/job submitted for execution in CloudSim.”
+
+IF EXAMINER ASKS “WHAT IS VM?”
+
+Answer:
+
+“VM is virtual machine used to execute cloudlets.”
+
+IF EXAMINER ASKS “WHAT IS DATACENTER?”
+
+Answer:
+
+“Datacenter represents cloud infrastructure containing hosts and virtual machines.”
+
+HOW TO TAKE INPUT MANUALLY
+
+Examiner may ask:
+
+“Can you take input dynamically?”
+
+Answer: YES using Scanner.
