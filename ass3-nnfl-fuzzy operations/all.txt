@@ -1,0 +1,626 @@
+# Fuzzy Logic Lab Programs with Explanation and Viva Questions
+
+---
+
+# Program 1: Fuzzy Set Operations
+
+## Aim
+
+To implement fuzzy union, intersection, difference, and complement operations for customer satisfaction levels.
+
+---
+
+# Fully Commented Program
+
+```python
+# ------------------------------------------
+# FUZZY SET A
+# ------------------------------------------
+
+A = {
+    'Service': 0.8,
+    'Quality': 0.6,
+    'Price': 0.7,
+    'Delivery': 0.5
+}
+
+
+# ------------------------------------------
+# FUZZY SET B
+# ------------------------------------------
+
+B = {
+    'Service': 0.7,
+    'Quality': 0.9,
+    'Price': 0.4,
+    'Delivery': 0.8
+}
+
+
+# Dictionaries to store results
+union = {}
+intersection = {}
+difference = {}
+complement_A = {}
+
+
+# ------------------------------------------
+# FUZZY OPERATIONS
+# ------------------------------------------
+
+for key in A:
+
+    # Union = maximum value
+    union[key] = max(A[key], B[key])
+
+    # Intersection = minimum value
+    intersection[key] = min(A[key], B[key])
+
+    # Difference A-B
+    difference[key] = min(A[key], 1 - B[key])
+
+    # Complement of A
+    complement_A[key] = 1 - A[key]
+
+
+# ------------------------------------------
+# DISPLAY RESULTS
+# ------------------------------------------
+
+print("Set A:", A)
+print("Set B:", B)
+print("Union:", union)
+print("Intersection:", intersection)
+print("Difference A-B:", difference)
+print("Complement of A:", complement_A)
+```
+
+---
+
+# Important Concepts
+
+## Fuzzy Union
+
+Union takes maximum membership value.
+
+Formula:
+
+μ(A ∪ B) = max(μA, μB)
+
+---
+
+## Fuzzy Intersection
+
+Intersection takes minimum membership value.
+
+Formula:
+
+μ(A ∩ B) = min(μA, μB)
+
+---
+
+## Fuzzy Complement
+
+Complement means opposite membership.
+
+Formula:
+
+μ(A') = 1 − μ(A)
+
+---
+
+# Viva Questions
+
+## Q1. What is a fuzzy set?
+
+A fuzzy set allows partial membership values between 0 and 1.
+
+## Q2. Difference between classical and fuzzy set?
+
+Classical set → only 0 or 1
+Fuzzy set → values between 0 and 1
+
+## Q3. What is membership function?
+
+A function that defines degree of membership.
+
+---
+
+# Program 2: Fuzzy Membership Functions for Rainfall
+
+## Aim
+
+To classify rainfall into Low, Medium, and High using fuzzy membership functions.
+
+---
+
+# Fully Commented Program
+
+```python
+# Import libraries
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+# ------------------------------------------
+# CREATE RAINFALL VALUES
+# ------------------------------------------
+
+rainfall = np.arange(0, 101, 1)
+
+
+# ------------------------------------------
+# LOW MEMBERSHIP FUNCTION
+# ------------------------------------------
+
+low = np.maximum(0, np.minimum(1, (50 - rainfall) / 50))
+
+
+# ------------------------------------------
+# MEDIUM MEMBERSHIP FUNCTION
+# ------------------------------------------
+
+medium = np.maximum(
+    0,
+    np.minimum((rainfall - 20) / 30,
+               (80 - rainfall) / 30)
+)
+
+
+# ------------------------------------------
+# HIGH MEMBERSHIP FUNCTION
+# ------------------------------------------
+
+high = np.maximum(0, np.minimum(1, (rainfall - 50) / 50))
+
+
+# ------------------------------------------
+# PLOT GRAPH
+# ------------------------------------------
+
+plt.plot(rainfall, low, label='Low')
+plt.plot(rainfall, medium, label='Medium')
+plt.plot(rainfall, high, label='High')
+
+plt.xlabel('Rainfall (mm)')
+plt.ylabel('Membership Value')
+plt.title('Fuzzy Membership Functions for Rainfall')
+
+plt.legend()
+plt.grid(True)
+plt.show()
+```
+
+---
+
+# Explanation
+
+## Low Rainfall
+
+Membership decreases as rainfall increases.
+
+## Medium Rainfall
+
+Triangular membership function.
+
+## High Rainfall
+
+Membership increases as rainfall increases.
+
+---
+
+# Viva Questions
+
+## Q1. What is a membership function?
+
+It defines how much an element belongs to a fuzzy set.
+
+## Q2. What are common membership functions?
+
+* Triangular
+* Trapezoidal
+* Gaussian
+
+## Q3. Why use fuzzy logic?
+
+To handle uncertainty and approximate reasoning.
+
+---
+
+# Program 3: Fuzzy Relation Composition
+
+## Aim
+
+To implement fuzzy relation composition using max-min composition.
+
+---
+
+# Fully Commented Program
+
+```python
+# Import NumPy
+import numpy as np
+
+
+# ------------------------------------------
+# RELATION MATRIX R1
+# ------------------------------------------
+
+R1 = np.array([
+    [0.8, 0.6, 0.4],
+    [0.7, 0.9, 0.5],
+    [0.6, 0.8, 0.7]
+])
+
+
+# ------------------------------------------
+# RELATION MATRIX R2
+# ------------------------------------------
+
+R2 = np.array([
+    [0.9, 0.5, 0.4],
+    [0.6, 0.8, 0.7],
+    [0.5, 0.7, 0.9]
+])
+
+
+# Get matrix dimensions
+rows = R1.shape[0]
+cols = R2.shape[1]
+
+
+# Initialize composition matrix
+composition = np.zeros((rows, cols))
+
+
+# ------------------------------------------
+# MAX-MIN COMPOSITION
+# ------------------------------------------
+
+for i in range(rows):
+    for j in range(cols):
+
+        composition[i][j] = max(
+            min(R1[i][0], R2[0][j]),
+            min(R1[i][1], R2[1][j]),
+            min(R1[i][2], R2[2][j])
+        )
+
+
+# ------------------------------------------
+# DISPLAY RESULTS
+# ------------------------------------------
+
+print("Relation Matrix R1:")
+print(R1)
+
+print("\nRelation Matrix R2:")
+print(R2)
+
+print("\nMax-Min Composition:")
+print(composition)
+```
+
+---
+
+# Explanation
+
+## Max-Min Composition
+
+Uses:
+
+* Minimum operation inside
+* Maximum operation outside
+
+Formula:
+
+R = max(min(R1, R2))
+
+---
+
+# Viva Questions
+
+## Q1. What is fuzzy relation?
+
+A fuzzy relation represents degree of relationship between elements.
+
+## Q2. What is composition?
+
+Combining two fuzzy relations into one relation.
+
+## Q3. Why use max-min composition?
+
+It is the standard fuzzy relation composition method.
+
+---
+
+# Program 4: Fuzzy Inference System for Fan Speed
+
+## Aim
+
+To implement fuzzy inference for controlling fan speed based on temperature and humidity.
+
+---
+
+# Fully Commented Program
+
+```python
+# ------------------------------------------
+# INPUT VALUES
+# ------------------------------------------
+
+temperature = 32
+humidity = 65
+
+
+# ------------------------------------------
+# FUZZY MEMBERSHIP VALUES
+# ------------------------------------------
+
+# Temperature memberships
+
+temp_hot = 0.8
+temp_warm = 0.2
+
+# Humidity memberships
+
+humidity_high = 0.7
+humidity_medium = 0.3
+
+
+# ------------------------------------------
+# FUZZY RULES
+# ------------------------------------------
+
+# Rule 1:
+# IF temperature is hot AND humidity is high
+# THEN fan speed is high
+
+rule1 = min(temp_hot, humidity_high)
+
+
+# Rule 2:
+# IF temperature is warm AND humidity is medium
+# THEN fan speed is medium
+
+rule2 = min(temp_warm, humidity_medium)
+
+
+# ------------------------------------------
+# OUTPUT MEMBERSHIPS
+# ------------------------------------------
+
+fan_speed_high = rule1
+fan_speed_medium = rule2
+
+
+# ------------------------------------------
+# DISPLAY RESULTS
+# ------------------------------------------
+
+print("Temperature:", temperature)
+print("Humidity:", humidity)
+
+print("\nFan Speed Memberships:")
+print("High:", fan_speed_high)
+print("Medium:", fan_speed_medium)
+```
+
+---
+
+# Explanation
+
+## Fuzzy Inference System
+
+Uses fuzzy rules to make decisions.
+
+Structure:
+
+1. Fuzzification
+2. Rule evaluation
+3. Defuzzification
+
+---
+
+# Viva Questions
+
+## Q1. What is fuzzification?
+
+Converting crisp values into fuzzy values.
+
+## Q2. What is defuzzification?
+
+Converting fuzzy output into crisp value.
+
+## Q3. What is a fuzzy rule?
+
+An IF-THEN rule used for decision making.
+
+Example:
+IF temperature is high THEN fan speed is high.
+
+---
+
+# Program 5: Fuzzy Decision Making for Laptop Selection
+
+## Aim
+
+To select the best laptop using fuzzy decision making.
+
+---
+
+# Fully Commented Program
+
+```python
+# ------------------------------------------
+# LAPTOP DATA
+# ------------------------------------------
+
+laptops = {
+    'Laptop_A': {
+        'performance': 0.9,
+        'battery': 0.7,
+        'price': 0.6
+    },
+
+    'Laptop_B': {
+        'performance': 0.8,
+        'battery': 0.9,
+        'price': 0.7
+    },
+
+    'Laptop_C': {
+        'performance': 0.7,
+        'battery': 0.8,
+        'price': 0.9
+    }
+}
+
+
+# Dictionary to store scores
+scores = {}
+
+
+# ------------------------------------------
+# CALCULATE SCORES
+# ------------------------------------------
+
+for laptop, values in laptops.items():
+
+    # Take minimum membership value
+    score = min(
+        values['performance'],
+        values['battery'],
+        values['price']
+    )
+
+    scores[laptop] = score
+
+
+# ------------------------------------------
+# FIND BEST LAPTOP
+# ------------------------------------------
+
+best_laptop = max(scores, key=scores.get)
+
+
+# ------------------------------------------
+# DISPLAY RESULTS
+# ------------------------------------------
+
+print("Laptop Scores:")
+
+for laptop, score in scores.items():
+    print(laptop, ":", score)
+
+print("\nBest Laptop:", best_laptop)
+```
+
+---
+
+# Explanation
+
+The program:
+
+* Evaluates laptops using fuzzy values
+* Uses minimum operator for decision making
+* Selects highest final score
+
+---
+
+# Viva Questions
+
+## Q1. What is fuzzy decision making?
+
+Decision making using fuzzy logic and membership values.
+
+## Q2. Why use minimum operator?
+
+Represents AND condition in fuzzy logic.
+
+## Q3. What is the advantage of fuzzy logic?
+
+It handles uncertainty better than classical logic.
+
+---
+
+# Common Viva Questions for Fuzzy Logic
+
+## Q1. What is fuzzy logic?
+
+Fuzzy logic is a logic system that handles partial truth values between 0 and 1.
+
+---
+
+## Q2. Difference between Boolean logic and fuzzy logic?
+
+| Boolean Logic   | Fuzzy Logic            |
+| --------------- | ---------------------- |
+| Only 0 or 1     | Values between 0 and 1 |
+| Exact reasoning | Approximate reasoning  |
+
+---
+
+## Q3. What are applications of fuzzy logic?
+
+* Washing machines
+* Air conditioners
+* Fan controllers
+* Decision systems
+* Traffic control
+
+---
+
+## Q4. What is linguistic variable?
+
+Variables described using words.
+
+Example:
+
+* Low
+* Medium
+* High
+
+---
+
+## Q5. What are fuzzy operators?
+
+* Union
+* Intersection
+* Complement
+
+---
+
+## Q6. What is Mamdani fuzzy model?
+
+A fuzzy inference system using IF-THEN rules.
+
+---
+
+# How to Run in Jupyter Notebook
+
+## Cell 1
+
+Import libraries
+
+## Cell 2
+
+Write program code
+
+## Cell 3
+
+Run and observe output
+
+---
+
+# Conclusion
+
+These programs demonstrate important fuzzy logic concepts:
+
+* Fuzzy set operations
+* Membership functions
+* Fuzzy relations
+* Fuzzy inference systems
+* Fuzzy decision making
+
+using Python programming.

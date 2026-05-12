@@ -1,0 +1,420 @@
+# Problem 5 — Decision Boundary Visualization with Different Activations
+
+## Objective
+
+In this experiment, we:
+
+1. Generate a nonlinear dataset using `make_moons()`
+2. Train neural networks using different activation functions:
+
+   * Sigmoid (`logistic`)
+   * Tanh
+   * ReLU
+3. Visualize the decision boundaries created by each model
+
+This helps understand:
+
+* nonlinear learning
+* classification regions
+* how activations affect model behavior
+
+---
+
+# What Is a Decision Boundary?
+
+A decision boundary is the line/surface separating classes predicted by a model.
+
+Example:
+
+* one side → Class 0
+* other side → Class 1
+
+Neural networks create complex nonlinear boundaries.
+
+---
+
+# Why Use `make_moons()` Dataset?
+
+The dataset is:
+
+* nonlinear
+* overlapping
+* noisy
+
+Perfect for testing neural network learning capability.
+
+---
+
+# Fully Corrected + Commented Code
+
+```python id="7j9pkx"
+# ==========================================================
+# DECISION BOUNDARY VISUALIZATION USING ACTIVATION FUNCTIONS
+# ==========================================================
+
+# Import required libraries
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Import dataset generator
+from sklearn.datasets import make_moons
+
+# Import neural network classifier
+from sklearn.neural_network import MLPClassifier
+
+# ----------------------------------------------------------
+# STEP 1: Generate Dataset
+# ----------------------------------------------------------
+
+# Create nonlinear moon-shaped dataset
+X, y = make_moons(
+
+    n_samples=500,
+
+    noise=0.3,
+
+    random_state=42
+)
+
+# ----------------------------------------------------------
+# STEP 2: Define Activation Functions
+# ----------------------------------------------------------
+
+# logistic = sigmoid in sklearn
+activations = ['logistic', 'tanh', 'relu']
+
+# ----------------------------------------------------------
+# STEP 3: Create Mesh Grid
+# ----------------------------------------------------------
+
+# Used for plotting decision boundaries
+xx, yy = np.meshgrid(
+
+    np.linspace(-3, 3, 300),
+
+    np.linspace(-3, 3, 300)
+)
+
+# ----------------------------------------------------------
+# STEP 4: Create Subplots
+# ----------------------------------------------------------
+
+fig, axes = plt.subplots(
+
+    1,
+    3,
+
+    figsize=(18, 5)
+)
+
+# ----------------------------------------------------------
+# STEP 5: Train Models and Plot Boundaries
+# ----------------------------------------------------------
+
+for ax, act in zip(axes, activations):
+
+    # Create neural network classifier
+    clf = MLPClassifier(
+
+        hidden_layer_sizes=(50, 50),
+
+        activation=act,
+
+        max_iter=1000,
+
+        random_state=42
+    )
+
+    # Train model
+    clf.fit(X, y)
+
+    # ------------------------------------------------------
+    # Predict over mesh grid
+    # ------------------------------------------------------
+
+    Z = clf.predict(
+
+        np.c_[xx.ravel(), yy.ravel()]
+    )
+
+    # Reshape predictions
+    Z = Z.reshape(xx.shape)
+
+    # ------------------------------------------------------
+    # Plot decision boundary
+    # ------------------------------------------------------
+
+    ax.contourf(
+
+        xx,
+        yy,
+        Z,
+
+        alpha=0.4
+    )
+
+    # Plot original data points
+    scatter = ax.scatter(
+
+        X[:, 0],
+        X[:, 1],
+
+        c=y,
+
+        edgecolors='k',
+
+        s=20
+    )
+
+    # Set title
+    ax.set_title(f'Activation: {act}')
+
+# ----------------------------------------------------------
+# STEP 6: Adjust Layout
+# ----------------------------------------------------------
+
+plt.tight_layout()
+
+# ----------------------------------------------------------
+# STEP 7: Show Plot
+# ----------------------------------------------------------
+
+plt.show()
+```
+
+---
+
+# Expected Output
+
+You will see:
+
+* 3 plots
+* each showing a different decision boundary
+
+---
+
+# Interpretation of Results
+
+## Sigmoid (logistic)
+
+Usually:
+
+* smoother boundaries
+* slower learning
+* less flexible
+
+---
+
+## Tanh
+
+* more balanced nonlinear separation
+* better than sigmoid
+
+---
+
+## ReLU
+
+Usually:
+
+* sharper boundaries
+* learns faster
+* handles nonlinear regions well
+
+---
+
+# What Is MLPClassifier?
+
+MLP = Multi-Layer Perceptron
+
+A feedforward neural network.
+
+---
+
+# Understanding the Mesh Grid
+
+The mesh grid creates thousands of coordinate points.
+
+The model predicts each point to visualize classification regions.
+
+---
+
+# Mathematical Concepts
+
+## ReLU
+
+f(x)=\max(0,x)
+
+---
+
+## Sigmoid
+
+\sigma(x)=\frac{1}{1+e^{-x}}
+
+---
+
+## Tanh
+
+\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}
+
+---
+
+# Viva Questions + Answers
+
+## Q1. What is a decision boundary?
+
+A surface separating predicted classes.
+
+---
+
+## Q2. Why use nonlinear datasets?
+
+To test the neural network’s nonlinear learning ability.
+
+---
+
+## Q3. Why can't linear models solve `make_moons()` easily?
+
+Because the data is curved and nonlinear.
+
+---
+
+## Q4. What does `noise=0.3` mean?
+
+Adds randomness to make classification harder.
+
+---
+
+## Q5. Why use hidden layers?
+
+Hidden layers learn complex patterns/features.
+
+---
+
+## Q6. Why does ReLU often perform better?
+
+Because:
+
+* stronger gradients
+* faster convergence
+* better deep learning performance
+
+---
+
+## Q7. What is overfitting in decision boundaries?
+
+When the boundary becomes too complex and memorizes noise.
+
+---
+
+## Q8. Why use `max_iter=1000`?
+
+To allow sufficient training iterations for convergence.
+
+---
+
+## Q9. Why is Tanh better than Sigmoid sometimes?
+
+Because Tanh is zero-centered:
+[
+(-1,1)
+]
+
+which improves optimization.
+
+---
+
+## Q10. What happens if neurons are too few?
+
+Model underfits and cannot learn complex boundaries.
+
+---
+
+# Common Errors in Jupyter
+
+## Error 1
+
+```python id="2g8c0x"
+ConvergenceWarning
+```
+
+Fix:
+Increase iterations:
+
+```python id="2dfd8o"
+max_iter=2000
+```
+
+---
+
+## Error 2
+
+```python id="jlwmn4"
+ModuleNotFoundError
+```
+
+Install:
+
+```python id="dbkg9d"
+pip install scikit-learn matplotlib numpy
+```
+
+---
+
+# Advanced Viva Questions
+
+## Why are neural networks universal approximators?
+
+Because with enough neurons they can approximate almost any function.
+
+---
+
+## Why do deeper networks create better boundaries?
+
+More layers learn hierarchical features.
+
+---
+
+## Why does ReLU create piecewise linear boundaries?
+
+Because ReLU itself is piecewise linear.
+
+---
+
+# Real-World Applications
+
+Decision boundaries are used in:
+
+* fraud detection
+* medical diagnosis
+* face recognition
+* spam filtering
+* image classification
+
+---
+
+# Important Interview Concept
+
+## Difference Between Linear and Nonlinear Boundary
+
+| Linear           | Nonlinear                  |
+| ---------------- | -------------------------- |
+| Straight line    | Curved/complex             |
+| Simpler          | More powerful              |
+| Limited learning | Better pattern recognition |
+
+---
+
+# Conclusion
+
+This experiment demonstrates:
+
+* how activation functions affect classification regions
+* neural network nonlinear learning capability
+* why activation choice impacts model performance
+
+It is one of the best visual experiments for understanding:
+
+* ANN behavior
+* hidden layer learning
+* nonlinear classification
+* deep learning foundations

@@ -1,0 +1,454 @@
+bash: /usr/lib/google-cloud-sdk/path.bash.inc: No such file or directory
+admin8@admin8:~$ gcloud init
+Welcome! This command will take you through the configuration of gcloud.
+
+Settings from your current configuration [sakshii-33] are:
+core:
+  disable_usage_reporting: 'False'
+
+Pick configuration to use:
+ [1] Re-initialize this configuration [sakshii-33] with new settings
+ [2] Create a new configuration
+ [3] Switch to and re-initialize existing configuration: [cloudengine-33]
+ [4] Switch to and re-initialize existing configuration: [default]
+ [5] Switch to and re-initialize existing configuration: [myproject-123]
+ [6] Switch to and re-initialize existing configuration: [student-config]
+Please enter your numeric choice:  2
+
+Enter configuration name. Names start with a lower case letter and contain only
+lower case letters a-z, digits 0-9, and hyphens '-':  sakshii-33    
+ERROR: (gcloud.init) Cannot create configuration [sakshii-33], it already exists.
+admin8@admin8:~$ sakshi-33
+sakshi-33: command not found
+admin8@admin8:~$ gcloud init
+Welcome! This command will take you through the configuration of gcloud.
+
+Settings from your current configuration [sakshii-33] are:
+core:
+  disable_usage_reporting: 'False'
+
+Pick configuration to use:
+ [1] Re-initialize this configuration [sakshii-33] with new settings
+ [2] Create a new configuration
+ [3] Switch to and re-initialize existing configuration: [cloudengine-33]
+ [4] Switch to and re-initialize existing configuration: [default]
+ [5] Switch to and re-initialize existing configuration: [myproject-123]
+ [6] Switch to and re-initialize existing configuration: [student-config]
+Please enter your numeric choice:  2
+
+Enter configuration name. Names start with a lower case letter and contain only
+lower case letters a-z, digits 0-9, and hyphens '-':  sakshi-33
+Your current configuration has been set to: [sakshi-33]
+
+You can skip diagnostics next time by using the following flag:
+  gcloud init --skip-diagnostics
+
+Network diagnostic detects and fixes local network connection issues.
+Checking network connection...done.                                            
+Reachability Check passed.
+Network diagnostic passed (1/1 checks passed).
+
+Choose the account you want to use for this configuration.
+To use a federated user account, exit this command and sign in to the gcloud CLI
+ with your login configuration file, then run this command again.
+
+Select an account:
+ [1] akpagar371123@kkwagh.edu.in
+ [2] cocgurucamp02@gmail.com
+ [3] smmalunjkar371123@kkwagh.edu.in
+ [4] sonawaneyashraj4@gmail.com
+ [5] Sign in with a new Google Account
+ [6] Skip this step
+Please enter your numeric choice:  6
+
+The Google Cloud CLI is configured and ready to use!
+
+* Commands that require authentication will fail until you are authenticated
+Run `gcloud help config` to learn how to change individual settings
+
+This gcloud configuration is called [sakshi-33]. You can create additional configurations if you work with multiple accounts and/or projects.
+Run `gcloud topic configurations` to learn more.
+
+Some things to try next:
+
+* Run `gcloud --help` to see the Cloud Platform services you can interact with. And run `gcloud help COMMAND` to get help on any gcloud command.
+* Run `gcloud topic --help` to learn about advanced features of the CLI like arg files and output formatting
+* Run `gcloud cheat-sheet` to see a roster of go-to `gcloud` commands.
+admin8@admin8:~$ mkdir Sakshi_33
+admin8@admin8:~$ cd Sakshi_33
+admin8@admin8:~/Sakshi_33$ nano app.yaml
+admin8@admin8:~/Sakshi_33$ nano main.py
+admin8@admin8:~/Sakshi_33$ python3 main.py
+ * Serving Flask app 'main'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with watchdog (inotify)
+ * Debugger is active!
+ * Debugger PIN: 429-405-584
+127.0.0.1 - - [21/Apr/2026 16:25:58] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [21/Apr/2026 16:25:58] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [21/Apr/2026 16:26:23] "POST /add HTTP/1.1" 200 -
+
+
+
+
+
+
+
+
+
+
+
+# 1. Student Attendance Management System
+
+## app.yaml
+
+```yaml
+# Specifies the Python runtime version
+runtime: python39
+
+# Command to start the Flask application using Gunicorn
+entrypoint: gunicorn -b :$PORT main:app
+```
+
+## main.py
+
+```python
+# Import Flask framework and request module
+from flask import Flask, request
+
+# Create Flask application object
+app = Flask(__name__)
+
+# List to store attendance records temporarily
+attendance = []
+
+# Route for home page
+@app.route('/')
+def home():
+
+    # HTML content for page heading
+    output = "<h2>Student Attendance</h2>"
+
+    # HTML form to enter attendance details
+    output += """
+    <form method='post' action='/add'>
+    Name: <input type='text' name='name'><br>
+    Roll No: <input type='text' name='roll'><br>
+    Status: <input type='text' name='status'><br>
+    <input type='submit' value='Add'>
+    </form><hr>
+    """
+
+    # Display all attendance records
+    for a in attendance:
+        output += f"{a['name']} - {a['roll']} - {a['status']}<br>"
+
+    return output
+
+# Route to add attendance data
+@app.route('/add', methods=['POST'])
+def add():
+
+    # Add submitted form data into attendance list
+    attendance.append({
+        'name': request.form['name'],
+        'roll': request.form['roll'],
+        'status': request.form['status']
+    })
+
+    # Return updated home page
+    return home()
+
+# Start Flask server
+if __name__ == '__main__':
+    app.run()
+```
+
+## Run Command
+
+```bash
+dev_appserver.py app.yaml
+```
+
+---
+
+# 2. Library Management System
+
+## app.yaml
+
+```yaml
+runtime: python39
+entrypoint: gunicorn -b :$PORT main:app
+```
+
+## main.py
+
+```python
+# Import Flask and request module
+from flask import Flask, request
+
+# Create Flask app
+app = Flask(__name__)
+
+# List to store books data
+books = []
+
+# Home page route
+@app.route('/')
+def index():
+
+    # HTML form for adding books
+    html = """
+    <h2>Library Management</h2>
+
+    <form method='post' action='/add'>
+    Book Name: <input type='text' name='book'><br>
+    Author: <input type='text' name='author'><br>
+    <input type='submit' value='Add Book'>
+    </form><hr>
+    """
+
+    # Display all books
+    for b in books:
+        html += f"{b['book']} by {b['author']}<br>"
+
+    return html
+
+# Route to add book details
+@app.route('/add', methods=['POST'])
+def add():
+
+    # Store form data in list
+    books.append({
+        'book': request.form['book'],
+        'author': request.form['author']
+    })
+
+    return index()
+
+# Run application
+if __name__ == '__main__':
+    app.run()
+```
+
+## Run Command
+
+```bash
+dev_appserver.py app.yaml
+```
+
+---
+
+# 3. Employee Record Management System
+
+## app.yaml
+
+```yaml
+runtime: python39
+entrypoint: gunicorn -b :$PORT main:app
+```
+
+## main.py
+
+```python
+# Import Flask framework
+from flask import Flask, request
+
+# Create Flask app object
+app = Flask(__name__)
+
+# List to store employee records
+employees = []
+
+# Home page route
+@app.route('/')
+def home():
+
+    # HTML form for employee details
+    data = """
+    <h2>Employee Record Management</h2>
+
+    <form method='post' action='/add'>
+    Employee ID: <input type='text' name='id'><br>
+    Name: <input type='text' name='name'><br>
+    Department: <input type='text' name='dept'><br>
+    <input type='submit' value='Save'>
+    </form><hr>
+    """
+
+    # Display employee records
+    for e in employees:
+        data += f"{e['id']} - {e['name']} - {e['dept']}<br>"
+
+    return data
+
+# Route to save employee details
+@app.route('/add', methods=['POST'])
+def add():
+
+    # Store employee data in list
+    employees.append({
+        'id': request.form['id'],
+        'name': request.form['name'],
+        'dept': request.form['dept']
+    })
+
+    return home()
+
+# Run server
+if __name__ == '__main__':
+    app.run()
+```
+
+## Run Command
+
+```bash
+dev_appserver.py app.yaml
+```
+
+---
+
+# 4. Student Result Processing System
+
+## app.yaml
+
+```yaml
+runtime: python39
+entrypoint: gunicorn -b :$PORT main:app
+```
+
+## main.py
+
+```python
+# Import Flask and request module
+from flask import Flask, request
+
+# Create Flask app
+app = Flask(__name__)
+
+# Route to display form
+@app.route('/')
+def form():
+
+    # HTML form for marks input
+    return """
+    <h2>Student Result Processing</h2>
+
+    <form method='post' action='/result'>
+    Subject 1: <input type='number' name='s1'><br>
+    Subject 2: <input type='number' name='s2'><br>
+    Subject 3: <input type='number' name='s3'><br>
+    <input type='submit' value='Calculate'>
+    </form>
+    """
+
+# Route to calculate result
+@app.route('/result', methods=['POST'])
+def result():
+
+    # Get marks from form
+    s1 = int(request.form['s1'])
+    s2 = int(request.form['s2'])
+    s3 = int(request.form['s3'])
+
+    # Calculate percentage
+    percent = (s1 + s2 + s3) / 3
+
+    # Calculate grade
+    if percent >= 75:
+        grade = 'A'
+
+    elif percent >= 60:
+        grade = 'B'
+
+    elif percent >= 40:
+        grade = 'C'
+
+    else:
+        grade = 'Fail'
+
+    # Display result
+    return f"Percentage = {percent}%<br>Grade = {grade}"
+
+# Run application
+if __name__ == '__main__':
+    app.run()
+```
+
+## Run Command
+
+```bash
+dev_appserver.py app.yaml
+```
+
+---
+
+# 5. Road Project Monitoring System
+
+## app.yaml
+
+```yaml
+runtime: python39
+entrypoint: gunicorn -b :$PORT main:app
+```
+
+## main.py
+
+```python
+# Import Flask framework
+from flask import Flask, request
+
+# Create Flask application
+app = Flask(__name__)
+
+# List to store project records
+projects = []
+
+# Home page route
+@app.route('/')
+def home():
+
+    # HTML form for project details
+    html = """
+    <h2>Road Project Monitoring System</h2>
+
+    <form method='post' action='/add'>
+    Project Name: <input type='text' name='project'><br>
+    Contractor Name: <input type='text' name='contractor'><br>
+    Status: <input type='text' name='status'><br>
+    <input type='submit' value='Add Project'>
+    </form><hr>
+    """
+
+    # Display all project records
+    for p in projects:
+        html += f"{p['project']} - {p['contractor']} - {p['status']}<br>"
+
+    return html
+
+# Route to add project data
+@app.route('/add', methods=['POST'])
+def add():
+
+    # Save project details into list
+    projects.append({
+        'project': request.form['project'],
+        'contractor': request.form['contractor'],
+        'status': request.form['status']
+    })
+
+    return home()
+
+# Run Flask server
+if __name__ == '__main__':
+    app.run()
+```
+
+## Run Command
+
+```bash
+dev_appserver.py app.yaml
+```

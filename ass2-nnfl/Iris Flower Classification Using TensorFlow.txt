@@ -1,0 +1,542 @@
+# Iris Flower Classification Using TensorFlow
+
+## Aim
+
+To develop a Neural Network using TensorFlow to classify iris flowers into three species:
+
+* Setosa
+* Versicolor
+* Virginica
+
+The program demonstrates:
+
+* Forward Propagation
+* Loss Calculation
+* Backpropagation
+* Weight Optimization
+
+---
+
+# Fully Commented Program
+
+```python
+# --------------------------------------------------
+# IMPORT REQUIRED LIBRARIES
+# --------------------------------------------------
+
+import tensorflow as tf
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+from tensorflow.keras.utils import to_categorical
+
+
+# --------------------------------------------------
+# STEP 1 : LOAD DATASET
+# --------------------------------------------------
+
+# Load iris flower dataset
+iris = load_iris()
+
+# Input features
+X = iris.data
+
+# Output labels
+Y = iris.target
+
+
+# --------------------------------------------------
+# STEP 2 : NORMALIZE FEATURES
+# --------------------------------------------------
+
+# Standardize data
+# Mean = 0
+# Standard deviation = 1
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+
+# --------------------------------------------------
+# STEP 3 : CONVERT OUTPUT TO CATEGORICAL
+# --------------------------------------------------
+
+# Convert labels into one-hot encoding
+
+# Example:
+# 0 -> [1 0 0]
+# 1 -> [0 1 0]
+# 2 -> [0 0 1]
+
+Y = to_categorical(Y, 3)
+
+
+# --------------------------------------------------
+# STEP 4 : SPLIT DATASET
+# --------------------------------------------------
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    Y,
+    test_size=0.2,
+    random_state=42
+)
+
+
+# --------------------------------------------------
+# STEP 5 : DEFINE NEURAL NETWORK
+# --------------------------------------------------
+
+model = tf.keras.Sequential([
+
+    # First hidden layer
+    tf.keras.layers.Dense(
+        10,
+        activation='relu',
+        input_shape=(4,)
+    ),
+
+    # Second hidden layer
+    tf.keras.layers.Dense(
+        8,
+        activation='relu'
+    ),
+
+    # Output layer
+    tf.keras.layers.Dense(
+        3,
+        activation='softmax'
+    )
+])
+
+
+# --------------------------------------------------
+# STEP 6 : COMPILE MODEL
+# --------------------------------------------------
+
+model.compile(
+    optimizer='adam',
+    loss='categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+
+# --------------------------------------------------
+# STEP 7 : TRAIN MODEL
+# --------------------------------------------------
+
+model.fit(
+    X_train,
+    y_train,
+    epochs=50,
+    batch_size=8
+)
+
+# During training:
+# 1. Forward propagation occurs
+# 2. Loss is calculated
+# 3. Backpropagation updates weights
+
+
+# --------------------------------------------------
+# STEP 8 : EVALUATE MODEL
+# --------------------------------------------------
+
+loss, accuracy = model.evaluate(X_test, y_test)
+
+print("Test Accuracy:", accuracy)
+```
+
+---
+
+# Dataset Information
+
+The Iris dataset contains:
+
+* 150 flower samples
+* 4 input features
+* 3 output classes
+
+Features:
+
+1. Sepal length
+2. Sepal width
+3. Petal length
+4. Petal width
+
+Classes:
+
+* Setosa
+* Versicolor
+* Virginica
+
+---
+
+# Explanation of Each Step
+
+---
+
+# 1. Loading Dataset
+
+```python
+iris = load_iris()
+```
+
+The dataset is loaded from sklearn.
+
+---
+
+# 2. Feature Normalization
+
+```python
+scaler = StandardScaler()
+```
+
+Normalization improves:
+
+* Accuracy
+* Training speed
+* Convergence
+
+Formula:
+
+z = (x - mean) / standard deviation
+
+---
+
+# 3. One-Hot Encoding
+
+```python
+to_categorical()
+```
+
+Converts labels into categorical vectors.
+
+Example:
+
+| Label | Encoded Form |
+| ----- | ------------ |
+| 0     | [1 0 0]      |
+| 1     | [0 1 0]      |
+| 2     | [0 0 1]      |
+
+---
+
+# 4. Train-Test Split
+
+```python
+train_test_split()
+```
+
+Purpose:
+
+* Training set → learning
+* Testing set → evaluation
+
+---
+
+# 5. Neural Network Architecture
+
+## Input Layer
+
+4 neurons
+
+## Hidden Layer 1
+
+10 neurons + ReLU
+
+## Hidden Layer 2
+
+8 neurons + ReLU
+
+## Output Layer
+
+3 neurons + Softmax
+
+---
+
+# 6. Forward Propagation
+
+Input passes through layers to generate output.
+
+Flow:
+
+Input → Hidden Layer → Output Layer
+
+Implemented by:
+
+```python
+model.fit()
+```
+
+TensorFlow performs forward propagation automatically.
+
+---
+
+# 7. Activation Functions
+
+## ReLU Activation
+
+Formula:
+
+f(x) = max(0, x)
+
+Advantages:
+
+* Faster training
+* Prevents vanishing gradients
+
+---
+
+## Softmax Activation
+
+Softmax converts outputs into probabilities.
+
+Example:
+
+[2.1, 1.3, 0.5]
+
+becomes:
+
+[0.65, 0.25, 0.10]
+
+Highest probability becomes prediction.
+
+---
+
+# 8. Loss Function
+
+```python
+loss='categorical_crossentropy'
+```
+
+Used for multiclass classification.
+
+It measures difference between:
+
+* Predicted output
+* Actual output
+
+---
+
+# 9. Backpropagation
+
+During training:
+
+* Error is calculated
+* Gradients are computed
+* Weights are updated
+
+This process is called backpropagation.
+
+---
+
+# 10. Optimizer
+
+```python
+optimizer='adam'
+```
+
+Adam optimizer:
+
+* Fast
+* Efficient
+* Adaptive learning rate
+
+---
+
+# Important Viva Questions with Answers
+
+---
+
+## Q1. What is TensorFlow?
+
+TensorFlow is an open-source deep learning framework developed by Google.
+
+---
+
+## Q2. What type of problem is Iris classification?
+
+It is a multiclass classification problem.
+
+---
+
+## Q3. Why use Softmax activation?
+
+Softmax converts outputs into probabilities for multiple classes.
+
+---
+
+## Q4. Why use categorical_crossentropy?
+
+Because the dataset contains multiple output classes.
+
+---
+
+## Q5. What is one-hot encoding?
+
+A method of converting labels into binary categorical vectors.
+
+---
+
+## Q6. What is Forward Propagation?
+
+Passing inputs through the network to generate predictions.
+
+---
+
+## Q7. What is Backpropagation?
+
+Updating weights using gradients to reduce error.
+
+---
+
+## Q8. What is ReLU?
+
+ReLU is an activation function:
+
+f(x) = max(0, x)
+
+---
+
+## Q9. What is Epoch?
+
+One complete pass through the training dataset.
+
+---
+
+## Q10. What is Batch Size?
+
+Number of samples processed before updating weights.
+
+---
+
+## Q11. Why normalize data?
+
+Normalization:
+
+* Improves convergence
+* Speeds up training
+* Prevents large value domination
+
+---
+
+## Q12. What is Accuracy?
+
+Accuracy measures correct predictions.
+
+Formula:
+
+Accuracy = Correct Predictions / Total Predictions
+
+---
+
+## Q13. What is an Optimizer?
+
+Optimizer updates weights to minimize loss.
+
+---
+
+## Q14. What is Overfitting?
+
+Model performs well on training data but poorly on testing data.
+
+---
+
+## Q15. What is Underfitting?
+
+Model fails to learn training patterns.
+
+---
+
+## Q16. Why split dataset?
+
+To test how well the model performs on unseen data.
+
+---
+
+## Q17. What is a Hidden Layer?
+
+A layer between input and output that extracts patterns from data.
+
+---
+
+## Q18. What is a Neuron?
+
+Basic computational unit of a neural network.
+
+---
+
+## Q19. Why use Adam optimizer?
+
+Adam:
+
+* Converges faster
+* Uses adaptive learning rate
+* Requires less tuning
+
+---
+
+## Q20. Difference between Binary and Multiclass Classification?
+
+| Binary Classification | Multiclass Classification            |
+| --------------------- | ------------------------------------ |
+| 2 classes             | More than 2 classes                  |
+| Example: Yes/No       | Example: Setosa/Versicolor/Virginica |
+
+---
+
+# Expected Output
+
+```python
+Epoch 1/50
+...
+Epoch 50/50
+
+Test Accuracy: 0.96
+```
+
+Accuracy may vary slightly each run.
+
+---
+
+# How to Run in Jupyter Notebook
+
+## Cell 1
+
+Import libraries
+
+## Cell 2
+
+Load and preprocess dataset
+
+## Cell 3
+
+Define neural network
+
+## Cell 4
+
+Compile model
+
+## Cell 5
+
+Train model
+
+## Cell 6
+
+Evaluate model
+
+---
+
+# Conclusion
+
+The Neural Network successfully classifies iris flowers into three species using:
+
+* Forward propagation
+* Loss calculation
+* Backpropagation
+* Weight optimization
+
+using TensorFlow deep learning framework.

@@ -1,0 +1,473 @@
+# Problem 6 — Activation Function Behavior in CNN Feature Maps
+
+## Objective
+
+In this experiment, we:
+
+1. Load a sample image from the CIFAR-10 dataset
+2. Pass it through a convolutional layer
+3. Apply different activation functions:
+
+   * ReLU
+   * Sigmoid
+   * Tanh
+4. Visualize the resulting feature maps
+
+This helps understand:
+
+* how CNNs extract features
+* effect of activations on image representations
+* feature enhancement and suppression
+
+---
+
+# What Is CIFAR-10?
+
+CIFAR-10 is an image dataset containing:
+
+* 60,000 color images
+* 10 classes
+* image size:
+  [
+  32 \times 32 \times 3
+  ]
+
+Examples:
+
+* airplane
+* cat
+* dog
+* truck
+* bird
+
+---
+
+# What Is a Feature Map?
+
+A feature map is the output produced after:
+
+1. applying convolution filters
+2. applying activation functions
+
+It highlights:
+
+* edges
+* textures
+* patterns
+* shapes
+
+---
+
+# Fully Corrected + Commented Code
+
+```python id="gx4v8m"
+# =========================================================
+# CNN FEATURE MAP VISUALIZATION WITH ACTIVATION FUNCTIONS
+# =========================================================
+
+# Import required libraries
+import tensorflow as tf
+import numpy as np
+import matplotlib.pyplot as plt
+
+# ---------------------------------------------------------
+# STEP 1: Load CIFAR-10 Dataset
+# ---------------------------------------------------------
+
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.cifar10.load_data()
+
+# ---------------------------------------------------------
+# STEP 2: Select One Image
+# ---------------------------------------------------------
+
+# Select first image
+img = x_train[0:1].astype('float32') / 255.0
+
+# ---------------------------------------------------------
+# STEP 3: Create Convolution Layer
+# ---------------------------------------------------------
+
+# Create Conv2D layer with 8 filters
+conv = tf.keras.layers.Conv2D(
+
+    filters=8,
+
+    kernel_size=(3, 3),
+
+    padding='same',
+
+    use_bias=False
+)
+
+# ---------------------------------------------------------
+# STEP 4: Generate Feature Maps
+# ---------------------------------------------------------
+
+# Pass image through convolution layer
+feature_map = conv(img)
+
+# ---------------------------------------------------------
+# STEP 5: Define Activation Functions
+# ---------------------------------------------------------
+
+activations = {
+
+    'ReLU': tf.nn.relu,
+
+    'Sigmoid': tf.nn.sigmoid,
+
+    'Tanh': tf.nn.tanh
+}
+
+# ---------------------------------------------------------
+# STEP 6: Create Subplots
+# ---------------------------------------------------------
+
+fig, axes = plt.subplots(
+
+    3,
+    8,
+
+    figsize=(20, 8)
+)
+
+# ---------------------------------------------------------
+# STEP 7: Apply Activations and Plot Feature Maps
+# ---------------------------------------------------------
+
+for row, (name, fn) in enumerate(activations.items()):
+
+    # Apply activation function
+    out = fn(feature_map)[0]
+
+    # Plot all 8 filters
+    for col in range(8):
+
+        axes[row, col].imshow(
+
+            out[:, :, col],
+
+            cmap='viridis'
+        )
+
+        # Remove axis
+        axes[row, col].axis('off')
+
+        # Add activation label
+        if col == 0:
+
+            axes[row, col].set_ylabel(
+
+                name,
+
+                fontsize=12
+            )
+
+# ---------------------------------------------------------
+# STEP 8: Add Title and Layout
+# ---------------------------------------------------------
+
+plt.suptitle(
+
+    'Feature Maps with Different Activation Functions',
+
+    fontsize=16
+)
+
+plt.tight_layout()
+
+# ---------------------------------------------------------
+# STEP 9: Show Plot
+# ---------------------------------------------------------
+
+plt.show()
+```
+
+---
+
+# Expected Output
+
+You will see:
+
+* 3 rows
+* each row = one activation function
+* 8 feature maps per activation
+
+---
+
+# Interpretation of Results
+
+## ReLU Feature Maps
+
+* sharper
+* sparse activations
+* strong edge highlighting
+
+Negative values become zero.
+
+---
+
+## Sigmoid Feature Maps
+
+* smoother
+* compressed outputs
+* less contrast
+
+Outputs between:
+[
+0 \text{ and } 1
+]
+
+---
+
+## Tanh Feature Maps
+
+* balanced positive/negative responses
+* more centered activations
+
+Outputs between:
+[
+-1 \text{ and } 1
+]
+
+---
+
+# What Does Convolution Do?
+
+Convolution detects:
+
+* edges
+* textures
+* patterns
+
+using filters/kernels.
+
+---
+
+# Mathematical Concepts
+
+## Convolution Operation
+
+(I*K)(x,y)=\sum_m\sum_n I(x-m,y-n)K(m,n)
+
+---
+
+## ReLU
+
+f(x)=\max(0,x)
+
+---
+
+## Sigmoid
+
+\sigma(x)=\frac{1}{1+e^{-x}}
+
+---
+
+## Tanh
+
+\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}
+
+---
+
+# Viva Questions + Answers
+
+## Q1. What is CNN?
+
+CNN = Convolutional Neural Network.
+
+Used mainly for:
+
+* image processing
+* computer vision
+* pattern recognition
+
+---
+
+## Q2. What is a feature map?
+
+The output after convolution + activation.
+
+---
+
+## Q3. Why apply activation after convolution?
+
+To introduce nonlinearity.
+
+Without activation:
+
+* CNN behaves almost linearly.
+
+---
+
+## Q4. Why is ReLU widely used in CNNs?
+
+Because:
+
+* fast computation
+* sparse activations
+* reduces vanishing gradients
+
+---
+
+## Q5. What does a filter/kernel do?
+
+Detects visual patterns such as:
+
+* edges
+* textures
+* corners
+
+---
+
+## Q6. Why are feature maps different for each filter?
+
+Each filter learns different visual features.
+
+---
+
+## Q7. What does `padding='same'` mean?
+
+Output size remains same as input size.
+
+---
+
+## Q8. Why normalize images?
+
+Normalization:
+
+* stabilizes training
+* improves convergence
+* keeps values between 0 and 1
+
+---
+
+## Q9. What happens to negative activations in ReLU?
+
+They become zero.
+
+---
+
+## Q10. Why is Sigmoid less preferred in CNN hidden layers?
+
+Because:
+
+* output saturation
+* vanishing gradients
+* slower learning
+
+---
+
+# Advanced Viva Questions
+
+## Why do CNNs outperform traditional image methods?
+
+Because CNNs automatically learn hierarchical features.
+
+---
+
+## Why are deeper CNN layers more abstract?
+
+Early layers learn:
+
+* edges
+
+Later layers learn:
+
+* shapes
+* objects
+* semantic features
+
+---
+
+## Why are multiple filters needed?
+
+Different filters capture different image patterns.
+
+---
+
+# Common Errors in Jupyter
+
+## Error 1
+
+```python id="v58qsr"
+ModuleNotFoundError: No module named tensorflow
+```
+
+Fix:
+
+```python id="c3m7x7"
+pip install tensorflow
+```
+
+---
+
+## Error 2
+
+Blank feature maps.
+
+Possible reasons:
+
+* random filter initialization
+* weak activations
+
+This is normal.
+
+---
+
+## Error 3
+
+Figure overlap.
+
+Fix:
+
+```python id="w5x7zt"
+plt.tight_layout()
+```
+
+---
+
+# Real-World Applications
+
+CNN feature maps are used in:
+
+* face recognition
+* medical imaging
+* autonomous vehicles
+* object detection
+* surveillance systems
+
+---
+
+# Important Interview Concept
+
+## Why are CNNs translation invariant?
+
+Because filters scan across the entire image.
+
+---
+
+# Difference Between Activations in CNNs
+
+| Activation | Feature Map Style          |
+| ---------- | -------------------------- |
+| ReLU       | Sparse and sharp           |
+| Sigmoid    | Smooth and compressed      |
+| Tanh       | Balanced positive/negative |
+
+---
+
+# Conclusion
+
+This experiment demonstrates:
+
+* how convolution extracts image features
+* how activations modify feature representations
+* why ReLU dominates CNN architectures
+
+It is one of the best practical demonstrations for understanding:
+
+* CNN internals
+* feature extraction
+* visual learning
+* activation behavior in deep vision models

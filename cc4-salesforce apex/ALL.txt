@@ -1,0 +1,538 @@
+# Assignment 4 – Apex Programming Programs with Comments
+
+---
+
+# 1. Display a Welcome Message
+
+## Problem Statement
+
+Write an Apex program to display the message:
+
+```text
+Welcome to Apex Programming
+```
+
+## Solution
+
+```java
+// Class declaration
+public class WelcomeMessage {
+
+    // Static method to display message
+    public static void showMessage() {
+
+        // Print message in debug log
+        System.debug('Welcome to Apex Programming');
+    }
+}
+```
+
+## Output
+
+```text
+Welcome to Apex Programming
+```
+
+---
+
+# 2. Add Two Numbers
+
+## Problem Statement
+
+Write an Apex program to add two numbers and display the result.
+
+## Solution
+
+```java
+// Class for addition program
+public class AdditionProgram {
+
+    // Static method
+    public static void addNumbers() {
+
+        // Declare integer variables
+        Integer a = 10;
+        Integer b = 20;
+
+        // Add numbers
+        Integer sum = a + b;
+
+        // Display result
+        System.debug('Sum = ' + sum);
+    }
+}
+```
+
+## Output
+
+```text
+Sum = 30
+```
+
+---
+
+# 3. Find Whether a Number is Even or Odd
+
+## Problem Statement
+
+Write an Apex program to check whether a number is even or odd.
+
+## Solution
+
+```java
+// Class declaration
+public class EvenOddProgram {
+
+    // Method to check number
+    public static void checkNumber() {
+
+        // Number to check
+        Integer num = 15;
+
+        // Check if divisible by 2
+        if(num % 2 == 0) {
+
+            // Even number
+            System.debug(num + ' is Even');
+
+        } else {
+
+            // Odd number
+            System.debug(num + ' is Odd');
+        }
+    }
+}
+```
+
+## Output
+
+```text
+15 is Odd
+```
+
+---
+
+# 4. Find the Largest of Two Numbers
+
+## Problem Statement
+
+Write an Apex program to find the larger number between two integers.
+
+## Solution
+
+```java
+// Class declaration
+public class LargestNumber {
+
+    // Method to find largest number
+    public static void findLargest() {
+
+        // Declare numbers
+        Integer a = 45;
+        Integer b = 28;
+
+        // Compare numbers
+        if(a > b) {
+
+            // Print larger number
+            System.debug(a + ' is larger');
+
+        } else {
+
+            System.debug(b + ' is larger');
+        }
+    }
+}
+```
+
+## Output
+
+```text
+45 is larger
+```
+
+---
+
+# 5. Print Numbers from 1 to 10
+
+## Problem Statement
+
+Write an Apex program to print numbers from 1 to 10 using a loop.
+
+## Solution
+
+```java
+// Class declaration
+public class PrintNumbers {
+
+    // Method to display numbers
+    public static void showNumbers() {
+
+        // Loop from 1 to 10
+        for(Integer i = 1; i <= 10; i++) {
+
+            // Print current number
+            System.debug(i);
+        }
+    }
+}
+```
+
+## Output
+
+```text
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+```
+
+---
+
+# 6. Find the Factorial of a Number
+
+## Problem Statement
+
+Write an Apex program to find the factorial of a number.
+
+## Solution
+
+```java
+// Class declaration
+public class FactorialProgram {
+
+    // Method to calculate factorial
+    public static void calculateFactorial() {
+
+        // Number for factorial
+        Integer num = 5;
+
+        // Store factorial result
+        Integer fact = 1;
+
+        // Loop from 1 to num
+        for(Integer i = 1; i <= num; i++) {
+
+            // Multiply numbers
+            fact = fact * i;
+        }
+
+        // Print factorial
+        System.debug('Factorial = ' + fact);
+    }
+}
+```
+
+## Output
+
+```text
+Factorial = 120
+```
+
+---
+
+# 7. Reverse a String
+
+## Problem Statement
+
+Write an Apex program to reverse a given string.
+
+## Solution
+
+```java
+// Class declaration
+public class ReverseString {
+
+    // Method to reverse string
+    public static void reverseText() {
+
+        // Original string
+        String str = 'Apex';
+
+        // Empty string to store reverse
+        String rev = '';
+
+        // Loop from last character to first
+        for(Integer i = str.length() - 1; i >= 0; i--) {
+
+            // Add characters in reverse order
+            rev += str.substring(i, i + 1);
+        }
+
+        // Print reversed string
+        System.debug('Reversed String = ' + rev);
+    }
+}
+```
+
+## Output
+
+```text
+Reversed String = xepA
+```
+
+---
+
+# 8. Count the Number of Characters in a String
+
+## Problem Statement
+
+Write an Apex program to count the number of characters in a string.
+
+## Solution
+
+```java
+// Class declaration
+public class CharacterCount {
+
+    // Method to count characters
+    public static void countCharacters() {
+
+        // Input string
+        String text = 'Salesforce';
+
+        // Find string length
+        Integer count = text.length();
+
+        // Print count
+        System.debug('Number of characters = ' + count);
+    }
+}
+```
+
+## Output
+
+```text
+Number of characters = 10
+```
+
+---
+
+# 9. Store and Display Student Names Using List
+
+## Problem Statement
+
+Write an Apex program to store student names in a list and display them.
+
+## Solution
+
+```java
+// Class declaration
+public class StudentListProgram {
+
+    // Method to display student names
+    public static void displayStudents() {
+
+        // Create list of strings
+        List<String> students = new List<String>();
+
+        // Add student names
+        students.add('Rahul');
+        students.add('Priya');
+        students.add('Amit');
+
+        // Loop through list
+        for(String name : students) {
+
+            // Print student name
+            System.debug(name);
+        }
+    }
+}
+```
+
+## Output
+
+```text
+Rahul
+Priya
+Amit
+```
+
+---
+
+# 10. Find the Sum of Elements in a List
+
+## Problem Statement
+
+Write an Apex program to find the sum of all numbers stored in a list.
+
+## Solution
+
+```java
+// Class declaration
+public class SumOfList {
+
+    // Method to calculate total sum
+    public static void calculateSum() {
+
+        // Create integer list
+        List<Integer> numbers =
+            new List<Integer>{10, 20, 30, 40};
+
+        // Variable to store sum
+        Integer sum = 0;
+
+        // Loop through list
+        for(Integer num : numbers) {
+
+            // Add each number
+            sum += num;
+        }
+
+        // Display total sum
+        System.debug('Total Sum = ' + sum);
+    }
+}
+```
+
+## Output
+
+```text
+Total Sum = 100
+```
+
+---
+
+# How to Run These Programs in Salesforce Developer Console
+
+## Step 1: Open Developer Console
+
+Go to:
+
+```text
+Salesforce → Gear Icon → Developer Console
+```
+
+---
+
+## Step 2: Create Apex Class
+
+Click:
+
+```text
+File → New → Apex Class
+```
+
+---
+
+## Step 3: Enter Class Name
+
+Example:
+
+```text
+WelcomeMessage
+```
+
+Click:
+
+```text
+OK
+```
+
+---
+
+## Step 4: Paste the Code
+
+Paste the Apex program code into the editor.
+
+---
+
+## Step 5: Save the File
+
+Shortcut:
+
+```text
+CTRL + S
+```
+
+Or:
+
+```text
+File → Save
+```
+
+---
+
+## Step 6: Open Execute Anonymous Window
+
+Click:
+
+```text
+Debug → Open Execute Anonymous Window
+```
+
+Shortcut:
+
+```text
+CTRL + E
+```
+
+---
+
+## Step 7: Call the Method
+
+Example:
+
+```java
+WelcomeMessage.showMessage();
+```
+
+Other examples:
+
+```java
+AdditionProgram.addNumbers();
+```
+
+```java
+EvenOddProgram.checkNumber();
+```
+
+```java
+FactorialProgram.calculateFactorial();
+```
+
+---
+
+## Step 8: Execute Program
+
+Click:
+
+```text
+Execute
+```
+
+---
+
+## Step 9: Check Output
+
+Go to:
+
+```text
+Logs → Debug Logs
+```
+
+Open latest log and check output.
+
+---
+
+# Example Execute Anonymous Commands
+
+```java
+WelcomeMessage.showMessage();
+AdditionProgram.addNumbers();
+EvenOddProgram.checkNumber();
+LargestNumber.findLargest();
+PrintNumbers.showNumbers();
+FactorialProgram.calculateFactorial();
+ReverseString.reverseText();
+CharacterCount.countCharacters();
+StudentListProgram.displayStudents();
+SumOfList.calculateSum();
+```

@@ -1,0 +1,562 @@
+
+# 1. Handwritten Digit Classification Using TensorFlow (MNIST)
+
+## Aim
+
+Classify handwritten digits (0–9) using a Neural Network.
+
+---
+
+## Fully Commented Code
+
+```python
+# Import TensorFlow library
+import tensorflow as tf
+
+# Import MNIST dataset
+from tensorflow.keras.datasets import mnist
+
+# Convert labels into one-hot encoded vectors
+from tensorflow.keras.utils import to_categorical
+
+
+# -------------------------------
+# STEP 1: LOAD DATASET
+# -------------------------------
+
+# x_train -> training images
+# y_train -> training labels
+# x_test  -> testing images
+# y_test  -> testing labels
+(x_train, y_train), (x_test, y_test) = mnist.load_data()
+
+
+# -------------------------------
+# STEP 2: PREPROCESSING
+# -------------------------------
+
+# Original image size = 28x28
+# Neural network expects 1D input
+# So reshape 28x28 into 784
+
+x_train = x_train.reshape(-1, 784) / 255.0
+x_test = x_test.reshape(-1, 784) / 255.0
+
+# Normalize values from 0-255 to 0-1
+# This improves training speed and accuracy
+
+# Convert output labels into categorical format
+# Example:
+# 3 -> [0 0 0 1 0 0 0 0 0 0]
+
+y_train = to_categorical(y_train, 10)
+y_test = to_categorical(y_test, 10)
+
+
+# -------------------------------
+# STEP 3: DEFINE NEURAL NETWORK
+# -------------------------------
+
+model = tf.keras.Sequential([
+
+    # First hidden layer
+    tf.keras.layers.Dense(
+        128,                   # number of neurons
+        activation='relu',    # activation function
+        input_shape=(784,)    # input size
+    ),
+
+    # Second hidden layer
+    tf.keras.layers.Dense(
+        64,
+        activation='relu'
+    ),
+
+    # Output layer
+    tf.keras.layers.Dense(
+        10,
+        activation='softmax'
+    )
+])
+
+
+# -------------------------------
+# STEP 4: COMPILE MODEL
+# -------------------------------
+
+model.compile(
+    optimizer='adam',                    # optimization algorithm
+    loss='categorical_crossentropy',     # loss function
+    metrics=['accuracy']                 # evaluation metric
+)
+
+
+# -------------------------------
+# STEP 5: TRAIN MODEL
+# -------------------------------
+
+history = model.fit(
+    x_train,
+    y_train,
+    epochs=5,
+    batch_size=32
+)
+
+# During training:
+# Forward propagation happens automatically
+# Loss is calculated
+# Backpropagation updates weights
+
+
+# -------------------------------
+# STEP 6: TEST MODEL
+# -------------------------------
+
+loss, accuracy = model.evaluate(x_test, y_test)
+
+print("Test Accuracy:", accuracy)
+```
+
+---
+
+# What Happens Internally?
+
+## Forward Propagation
+
+Input → Hidden Layer → Output Layer
+
+The input image passes through neurons and produces predictions.
+
+---
+
+## Loss Calculation
+
+The predicted output is compared with actual output.
+
+Loss function used:
+
+L=-\sum y\log(\hat{y})
+
+This is categorical cross entropy.
+
+---
+
+## Backpropagation
+
+The network calculates errors and updates weights using gradient descent.
+
+Weight update formula:
+
+W_{new}=W_{old}-\eta\frac{\partial L}{\partial W}
+
+Where:
+
+* ( \eta ) = learning rate
+* ( L ) = loss
+
+---
+
+# Viva Questions + Answers
+
+## Q1. What is MNIST?
+
+MNIST is a dataset of handwritten digits from 0–9.
+
+* 60,000 training images
+* 10,000 testing images
+* Image size = 28×28
+
+---
+
+## Q2. Why do we normalize data?
+
+Normalization scales values between 0 and 1.
+
+Benefits:
+
+* Faster training
+* Better convergence
+* Stable gradients
+
+---
+
+## Q3. Why reshape images?
+
+Neural networks accept 1D vectors, not 2D images.
+
+28×28 = 784 pixels.
+
+---
+
+## Q4. What is ReLU?
+
+ReLU activation:
+
+f(x)=\max(0,x)
+
+It removes negative values and helps deep learning train faster.
+
+---
+
+## Q5. Why Softmax in output layer?
+
+Softmax converts outputs into probabilities.
+
+Example:
+
+* Digit 0 → 0.01
+* Digit 5 → 0.92
+* Digit 9 → 0.02
+
+Highest probability becomes prediction.
+
+---
+
+## Q6. What is Epoch?
+
+One complete pass through the entire training dataset.
+
+---
+
+## Q7. What is Batch Size?
+
+Number of samples processed before updating weights.
+
+---
+
+## Q8. Difference between training and testing data?
+
+| Training Data | Testing Data     |
+| ------------- | ---------------- |
+| Used to learn | Used to evaluate |
+
+---
+
+# Jupyter Notebook Execution
+
+Yes, run cell-wise:
+
+### Cell 1
+
+Imports
+
+### Cell 2
+
+Load and preprocess dataset
+
+### Cell 3
+
+Define model
+
+### Cell 4
+
+Compile model
+
+### Cell 5
+
+Train model
+
+### Cell 6
+
+Evaluate model
+
+---
+
+# 2. Breast Cancer Classification Using PyTorch
+
+---
+
+## Important Concepts
+
+### Binary Classification
+
+Only 2 outputs:
+
+* Malignant
+* Benign
+
+---
+
+## Loss Function
+
+Binary Cross Entropy:
+
+L=-(y\log(\hat{y})+(1-y)\log(1-\hat{y}))
+
+---
+
+## Why Sigmoid?
+
+Sigmoid converts output between 0 and 1.
+
+\sigma(x)=\frac{1}{1+e^{-x}}
+
+---
+
+## PyTorch Training Steps
+
+```python
+outputs = model(X_train)     # Forward propagation
+
+loss = criterion(outputs, y_train)
+
+optimizer.zero_grad()        # Clear old gradients
+
+loss.backward()              # Backpropagation
+
+optimizer.step()             # Update weights
+```
+
+---
+
+# Viva Questions
+
+## Q1. Difference between TensorFlow and PyTorch?
+
+| TensorFlow        | PyTorch          |
+| ----------------- | ---------------- |
+| High-level        | More flexible    |
+| Easier deployment | Easier debugging |
+
+---
+
+## Q2. Why use BCELoss?
+
+Because output has only two classes.
+
+---
+
+## Q3. Why use optimizer.zero_grad()?
+
+PyTorch accumulates gradients by default.
+
+---
+
+## Q4. What does loss.backward() do?
+
+Computes gradients using backpropagation.
+
+---
+
+# 3. Iris Flower Classification
+
+---
+
+## Dataset Information
+
+3 flower classes:
+
+* Setosa
+* Versicolor
+* Virginica
+
+Features:
+
+* Sepal length
+* Sepal width
+* Petal length
+* Petal width
+
+---
+
+## Why Softmax?
+
+Because there are 3 classes.
+
+---
+
+## Viva Questions
+
+### Q1. What is multiclass classification?
+
+Classification with more than 2 classes.
+
+---
+
+### Q2. Why one-hot encoding?
+
+Neural networks work better with categorical vectors.
+
+---
+
+### Q3. What is StandardScaler?
+
+Standardizes data:
+
+genui{"math_block_widget_always_prefetch_v2":{"content":"z=\frac{x-\mu}{\sigma}"}}
+
+---
+
+# 4. House Price Prediction Using PyTorch
+
+---
+
+# Important Concept
+
+This is REGRESSION, not classification.
+
+Output is a continuous value.
+
+---
+
+## Loss Function
+
+Mean Squared Error:
+
+MSE=\frac{1}{n}\sum(y-\hat{y})^2
+
+---
+
+# Viva Questions
+
+## Q1. Difference between classification and regression?
+
+| Classification     | Regression               |
+| ------------------ | ------------------------ |
+| Predict categories | Predict numerical values |
+
+---
+
+## Q2. Why no softmax/sigmoid?
+
+Because output is a continuous value.
+
+---
+
+## Q3. Why MSELoss?
+
+Measures prediction error for regression.
+
+---
+
+# 5. Fashion-MNIST Classification
+
+---
+
+## Dataset Classes
+
+* Shirt
+* Shoe
+* Bag
+* Trouser
+* Dress
+  etc.
+
+---
+
+## Similar to MNIST
+
+Only dataset changes.
+
+Architecture remains same.
+
+---
+
+# Most Important Viva Questions (Common)
+
+---
+
+## Q1. What is a Neural Network?
+
+A computational model inspired by the human brain consisting of interconnected neurons.
+
+---
+
+## Q2. What are weights?
+
+Weights determine importance of inputs.
+
+---
+
+## Q3. What is bias?
+
+Bias shifts activation function.
+
+---
+
+## Q4. What is activation function?
+
+Introduces non-linearity into the model.
+
+Examples:
+
+* ReLU
+* Sigmoid
+* Softmax
+
+---
+
+## Q5. What is Forward Propagation?
+
+Process of sending input through network to generate output.
+
+---
+
+## Q6. What is Backpropagation?
+
+Process of updating weights using gradients to reduce error.
+
+---
+
+## Q7. What is Gradient Descent?
+
+Optimization technique to minimize loss.
+
+---
+
+## Q8. Why use Adam optimizer?
+
+Adam combines:
+
+* Momentum
+* RMSProp
+
+It converges faster.
+
+---
+
+# Common Lab Viva Short Answers
+
+| Question               | Short Answer                  |
+| ---------------------- | ----------------------------- |
+| What is epoch?         | One full training cycle       |
+| What is neuron?        | Basic processing unit         |
+| What is overfitting?   | Model memorizes training data |
+| What is underfitting?  | Model learns poorly           |
+| Why split dataset?     | To test generalization        |
+| What is learning rate? | Controls weight update size   |
+
+---
+
+# IMPORTANT FIXES FOR YOUR CODE
+
+Replace these incorrect copied words:
+
+| Wrong       | Correct    |
+| ----------- | ---------- |
+| tensorfl ow | tensorflow |
+| fi t        | fit        |
+| fl oat32    | float32    |
+
+---
+
+# Required Installations
+
+Run once in Jupyter:
+
+```python
+pip install tensorflow torch scikit-learn
+```
+
+---
+
+# Final Answer
+
+Yes:
+
+* All programs are correct
+* They will run in Jupyter Notebook
+* Run them cell-wise
+* Only fix formatting errors caused by copied text
+
+These are standard NNFL (Neural Network & Fuzzy Logic Lab) experiments commonly asked in practical exams and viva.

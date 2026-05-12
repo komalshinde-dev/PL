@@ -1,0 +1,536 @@
+# Problem 8 — Custom Activation Function Benchmarking on Regression
+
+## Objective
+
+In this experiment, we:
+
+1. Load the California Housing dataset
+2. Train neural networks using different activation functions:
+
+   * ReLU
+   * Sigmoid
+   * Tanh
+   * SELU
+   * Swish
+3. Compare regression performance using:
+
+   * MAE (Mean Absolute Error)
+4. Plot validation MAE vs epochs
+
+This experiment demonstrates:
+
+* activation function impact on regression
+* convergence behavior
+* optimization performance in deep learning
+
+---
+
+# About California Housing Dataset
+
+The dataset contains:
+
+* housing-related features
+* house price targets
+
+Examples of features:
+
+* median income
+* average rooms
+* population
+* latitude/longitude
+
+Target:
+
+* house price value
+
+---
+
+# Why Use Regression Here?
+
+Because the output is:
+
+* continuous numerical value
+* not class labels
+
+So this is a regression problem.
+
+---
+
+# Fully Corrected + Commented Code
+
+```python id="e8g4km"
+# ==========================================================
+# ACTIVATION FUNCTION BENCHMARKING FOR REGRESSION
+# ==========================================================
+
+# Import required libraries
+import tensorflow as tf
+import matplotlib.pyplot as plt
+import numpy as np
+
+# Import dataset and scaler
+from sklearn.datasets import fetch_california_housing
+from sklearn.preprocessing import StandardScaler
+
+# ----------------------------------------------------------
+# STEP 1: Load Dataset
+# ----------------------------------------------------------
+
+# Load California housing dataset
+data = fetch_california_housing()
+
+# Features and target
+X = data.data
+y = data.target
+
+# ----------------------------------------------------------
+# STEP 2: Normalize Features
+# ----------------------------------------------------------
+
+# Standardize data
+scaler = StandardScaler()
+
+X = scaler.fit_transform(X)
+
+# ----------------------------------------------------------
+# STEP 3: Define Activation Functions
+# ----------------------------------------------------------
+
+activations = [
+
+    'relu',
+
+    'sigmoid',
+
+    'tanh',
+
+    'selu',
+
+    'swish'
+]
+
+# Dictionary to store training histories
+histories = {}
+
+# ----------------------------------------------------------
+# STEP 4: Train Model for Each Activation
+# ----------------------------------------------------------
+
+for act in activations:
+
+    print(f"\nTraining using {act} activation...\n")
+
+    # Create neural network
+    model = tf.keras.Sequential([
+
+        # Hidden layer 1
+        tf.keras.layers.Dense(
+
+            64,
+
+            activation=act,
+
+            input_shape=(X.shape[1],)
+        ),
+
+        # Hidden layer 2
+        tf.keras.layers.Dense(
+
+            32,
+
+            activation=act
+        ),
+
+        # Output layer
+        tf.keras.layers.Dense(1)
+    ])
+
+    # ------------------------------------------------------
+    # STEP 5: Compile Model
+    # ------------------------------------------------------
+
+    model.compile(
+
+        optimizer='adam',
+
+        loss='mse',
+
+        metrics=['mae']
+    )
+
+    # ------------------------------------------------------
+    # STEP 6: Train Model
+    # ------------------------------------------------------
+
+    history = model.fit(
+
+        X,
+        y,
+
+        epochs=50,
+
+        validation_split=0.2,
+
+        verbose=0
+    )
+
+    # Store validation MAE
+    histories[act] = history.history['val_mae']
+
+# ----------------------------------------------------------
+# STEP 7: Plot Results
+# ----------------------------------------------------------
+
+plt.figure(figsize=(10, 6))
+
+for act, mae in histories.items():
+
+    plt.plot(
+
+        mae,
+
+        linewidth=2,
+
+        label=act
+    )
+
+# Labels and title
+plt.xlabel('Epoch')
+
+plt.ylabel('Validation MAE')
+
+plt.title('Regression Performance by Activation Function')
+
+# Grid and legend
+plt.grid(True)
+
+plt.legend()
+
+# ----------------------------------------------------------
+# STEP 8: Show Plot
+# ----------------------------------------------------------
+
+plt.show()
+```
+
+---
+
+# What Is MAE?
+
+MAE = Mean Absolute Error
+
+Measures average prediction error.
+
+Formula:
+
+MAE=\frac{1}{n}\sum |y-\hat{y}|
+
+Smaller MAE = Better model.
+
+---
+
+# Why Use MSE Loss?
+
+MSE = Mean Squared Error
+
+Formula:
+
+MSE=\frac{1}{n}\sum (y-\hat{y})^2
+
+Penalizes large errors strongly.
+
+---
+
+# Activation Functions Used
+
+| Activation | Key Idea                |
+| ---------- | ----------------------- |
+| ReLU       | Fast and sparse         |
+| Sigmoid    | Smooth probability-like |
+| Tanh       | Zero-centered           |
+| SELU       | Self-normalizing        |
+| Swish      | Smooth ReLU-like        |
+
+---
+
+# Important Mathematical Formulas
+
+## ReLU
+
+f(x)=\max(0,x)
+
+---
+
+## Swish
+
+genui{"math_block_widget_always_prefetch_v2":{"content":"f(x)=x\cdot\sigma(x)"}}
+
+---
+
+## SELU
+
+SELU(x)=\lambda\begin{cases}x,&x>0\\alpha(e^x-1),&x\le0\end{cases}
+
+---
+
+# Expected Output Interpretation
+
+## ReLU
+
+Usually:
+
+* fast convergence
+* low MAE
+
+---
+
+## Sigmoid
+
+Usually:
+
+* slower learning
+* higher MAE
+
+due to vanishing gradients.
+
+---
+
+## Tanh
+
+Moderate performance.
+
+---
+
+## SELU
+
+Often stable and smooth convergence.
+
+---
+
+## Swish
+
+Frequently performs very well.
+
+Smooth gradients improve optimization.
+
+---
+
+# Why Swish Is Powerful
+
+Swish:
+
+* smooth
+* non-monotonic
+* better gradient flow
+
+Used in:
+
+* EfficientNet
+* advanced CNNs
+
+---
+
+# Why SELU Is Important
+
+SELU automatically:
+
+* normalizes activations
+* stabilizes deep networks
+
+This is called:
+
+* self-normalization
+
+---
+
+# Viva Questions + Answers
+
+## Q1. Why is this a regression problem?
+
+Because output values are continuous.
+
+---
+
+## Q2. Why use MAE instead of accuracy?
+
+Accuracy is for classification.
+
+Regression requires error metrics.
+
+---
+
+## Q3. Why standardize data?
+
+Standardization:
+
+* stabilizes gradients
+* improves convergence
+* speeds up learning
+
+---
+
+## Q4. Why does Sigmoid perform poorly in deep networks?
+
+Because of vanishing gradients.
+
+---
+
+## Q5. What is Swish activation?
+
+Google-developed activation:
+
+[
+f(x)=x\sigma(x)
+]
+
+---
+
+## Q6. What is self-normalization in SELU?
+
+Activations automatically maintain stable mean and variance.
+
+---
+
+## Q7. Why use validation split?
+
+To evaluate generalization performance.
+
+---
+
+## Q8. Why is MSE preferred during training?
+
+It penalizes large errors more strongly.
+
+---
+
+## Q9. Which activation usually converges fastest?
+
+Typically:
+
+* ReLU
+* Swish
+
+---
+
+## Q10. Why does Tanh outperform Sigmoid sometimes?
+
+Because Tanh is zero-centered.
+
+---
+
+# Advanced Viva Questions
+
+## Why do smooth activations help optimization?
+
+Smooth gradients improve backpropagation stability.
+
+---
+
+## Why is Swish better than ReLU sometimes?
+
+Swish allows small negative outputs instead of hard zero cutoff.
+
+---
+
+## Why are activation functions important in regression?
+
+They control:
+
+* nonlinear learning
+* gradient flow
+* convergence quality
+
+---
+
+# Common Errors in Jupyter
+
+## Error 1
+
+```python id="eh24o1"
+ModuleNotFoundError: No module named tensorflow
+```
+
+Fix:
+
+```python id="d6xhh3"
+pip install tensorflow
+```
+
+---
+
+## Error 2
+
+Long training time.
+
+Fix:
+Reduce epochs:
+
+```python id="yj8g6f"
+epochs=20
+```
+
+---
+
+## Error 3
+
+Memory issue.
+
+Reduce layer size:
+
+```python id="ebx7wd"
+Dense(32)
+```
+
+instead of 64.
+
+---
+
+# Real-World Applications
+
+Regression neural networks are used in:
+
+* house price prediction
+* stock forecasting
+* weather prediction
+* sales forecasting
+* energy demand prediction
+
+---
+
+# Important Interview Concept
+
+## Difference Between Classification and Regression
+
+| Classification   | Regression                 |
+| ---------------- | -------------------------- |
+| Predicts classes | Predicts continuous values |
+| Accuracy metric  | MAE/MSE metric             |
+
+---
+
+# Performance Summary
+
+| Activation | Typical Performance |
+| ---------- | ------------------- |
+| ReLU       | Fast and stable     |
+| Sigmoid    | Slow                |
+| Tanh       | Moderate            |
+| SELU       | Stable              |
+| Swish      | Often best          |
+
+---
+
+# Conclusion
+
+This experiment demonstrates:
+
+* how activation functions affect regression learning
+* optimization behavior in neural networks
+* convergence quality using MAE
+
+It is an excellent practical for:
+
+* ANN regression
+* deep learning optimization
+* activation benchmarking
+* neural network performance analysis

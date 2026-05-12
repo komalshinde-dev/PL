@@ -1,0 +1,114 @@
+bash: /usr/lib/google-cloud-sdk/path.bash.inc: No such file or directory
+admin8@admin8:~$ gcloud --version 
+Google Cloud SDK 565.0.0
+bq 2.1.31
+bundled-python3-unix 3.13.11
+core 2026.04.10
+gcloud-crc32c 1.0.0
+gsutil 5.36
+admin8@admin8:~$ gcloud init
+Welcome! This command will take you through the configuration of gcloud.
+
+Settings from your current configuration [default] are:
+core:
+  account: cocgurucamp02@gmail.com
+  disable_usage_reporting: 'False'
+  project: appengine-demo-2026
+
+Pick configuration to use:
+ [1] Re-initialize this configuration [default] with new settings 
+ [2] Create a new configuration
+ [3] Switch to and re-initialize existing configuration: [student-config]
+Please enter your numeric choice:  2
+
+Enter configuration name. Names start with a lower case letter and contain only 
+lower case letters a-z, digits 0-9, and hyphens '-':  myproject^[[C^[[C^[[C^[[C^^C      
+
+Command killed by keyboard interrupt
+
+
+admin8@admin8:~$ gcloud init
+Welcome! This command will take you through the configuration of gcloud.
+
+Settings from your current configuration [default] are:
+core:
+  account: cocgurucamp02@gmail.com
+  disable_usage_reporting: 'False'
+  project: appengine-demo-2026
+
+Pick configuration to use:
+ [1] Re-initialize this configuration [default] with new settings 
+ [2] Create a new configuration
+ [3] Switch to and re-initialize existing configuration: [student-config]
+Please enter your numeric choice:  2
+
+Enter configuration name. Names start with a lower case letter and contain only 
+lower case letters a-z, digits 0-9, and hyphens '-':  myproject-123
+Your current configuration has been set to: [myproject-123]
+
+You can skip diagnostics next time by using the following flag:
+  gcloud init --skip-diagnostics
+
+Network diagnostic detects and fixes local network connection issues.
+Checking network connection...done.                                            
+Reachability Check passed.
+Network diagnostic passed (1/1 checks passed).
+
+Choose the account you want to use for this configuration.
+To use a federated user account, exit this command and sign in to the gcloud CLI
+ with your login configuration file, then run this command again.
+
+Select an account:
+ [1] akpagar371123@kkwagh.edu.in
+ [2] cocgurucamp02@gmail.com
+ [3] sonawaneyashraj4@gmail.com
+ [4] Sign in with a new Google Account
+ [5] Skip this step
+Please enter your numeric choice:  5
+
+The Google Cloud CLI is configured and ready to use!
+
+* Commands that require authentication will fail until you are authenticated
+Run `gcloud help config` to learn how to change individual settings
+
+This gcloud configuration is called [myproject-123]. You can create additional configurations if you work with multiple accounts and/or projects.
+Run `gcloud topic configurations` to learn more.
+
+Some things to try next:
+
+* Run `gcloud --help` to see the Cloud Platform services you can interact with. And run `gcloud help COMMAND` to get help on any gcloud command.
+* Run `gcloud topic --help` to learn about advanced features of the CLI like arg files and output formatting
+* Run `gcloud cheat-sheet` to see a roster of go-to `gcloud` commands.
+admin8@admin8:~$ nkdir Sakshi33
+Command 'nkdir' not found, did you mean:
+  command 'mkdir' from deb coreutils (8.32-4.1ubuntu1.3)
+  command 'nxdir' from deb nexus-tools (4.4.3-5)
+Try: sudo apt install <deb name>
+admin8@admin8:~$ mkdir Sakshi33
+admin8@admin8:~$ cd Sakshi33
+admin8@admin8:~/Sakshi33$ nano app.yaml
+admin8@admin8:~/Sakshi33$ nono main.py
+Command 'nono' not found, did you mean:
+  command 'nino' from snap nino (1.3.1)
+  command 'nano' from snap nano (7.2+pkg-4057)
+  command 'nodo' from snap nodo (master)
+  command 'nano' from deb nano (6.2-1ubuntu0.1)
+  command 'mono' from deb mono-runtime (6.8.0.105+dfsg-3.2)
+See 'snap info <snapname>' for additional versions.
+admin8@admin8:~/Sakshi33$ nano main.py
+admin8@admin8:~/Sakshi33$ pip install flask
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: flask in /home/admin8/.local/lib/python3.10/site-packages (3.1.2)
+Requirement already satisfied: blinker>=1.9.0 in /home/admin8/.local/lib/python3.10/site-packages (from flask) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in /home/admin8/.local/lib/python3.10/site-packages (from flask) (8.2.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in /home/admin8/.local/lib/python3.10/site-packages (from flask) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in /home/admin8/.local/lib/python3.10/site-packages (from flask) (3.1.5)
+Requirement already satisfied: markupsafe>=2.1.1 in /home/admin8/.local/lib/python3.10/site-packages (from flask) (3.0.2)
+Requirement already satisfied: werkzeug>=3.1.0 in /home/admin8/.local/lib/python3.10/site-packages (from flask) (3.1.3)
+
+[notice] A new release of pip is available: 26.0 -> 26.0.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+admin8@admin8:~/Sakshi33$ python3 main.py
+Hello World
+admin8@admin8:~/Sakshi33$ 
+

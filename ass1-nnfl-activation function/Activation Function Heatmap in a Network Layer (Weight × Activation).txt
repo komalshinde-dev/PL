@@ -1,0 +1,499 @@
+# Problem 9 — Activation Function Heatmap in a Network Layer (Weight × Activation)
+
+## Objective
+
+In this experiment, we:
+
+1. Load the Wine Quality dataset
+2. Train a neural network using:
+
+   * ReLU
+   * Sigmoid
+3. Extract activations from the first hidden layer
+4. Visualize neuron activations using a heatmap
+
+This helps analyze:
+
+* neuron firing behavior
+* dead neurons
+* activation intensity
+* hidden layer learning patterns
+
+---
+
+# What Is a Heatmap?
+
+A heatmap is a color-based visualization.
+
+In this experiment:
+
+* brighter colors → stronger neuron activation
+* darker colors → weaker neuron activation
+
+---
+
+# What Is Neuron Activation?
+
+Activation = output produced by a neuron after applying:
+
+1. weights
+2. bias
+3. activation function
+
+Formula:
+
+a=f(Wx+b)
+
+---
+
+# Fully Corrected + Commented Code
+
+```python id="4m6b7x"
+# ==========================================================
+# ACTIVATION FUNCTION HEATMAP VISUALIZATION
+# ==========================================================
+
+# Import required libraries
+import pandas as pd
+import numpy as np
+import tensorflow as tf
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Import scaler
+from sklearn.preprocessing import StandardScaler
+
+# ----------------------------------------------------------
+# STEP 1: Load Dataset
+# ----------------------------------------------------------
+
+# Load Wine Quality dataset
+# Make sure file exists in current directory
+
+df = pd.read_csv(
+
+    'winequality-red.csv',
+
+    sep=';'
+)
+
+# ----------------------------------------------------------
+# STEP 2: Split Features and Target
+# ----------------------------------------------------------
+
+X = df.drop('quality', axis=1).values
+
+y = df['quality'].values
+
+# ----------------------------------------------------------
+# STEP 3: Normalize Features
+# ----------------------------------------------------------
+
+scaler = StandardScaler()
+
+X = scaler.fit_transform(X)
+
+# ----------------------------------------------------------
+# STEP 4: Compare Activations
+# ----------------------------------------------------------
+
+for activation in ['relu', 'sigmoid']:
+
+    print(f"\nTraining using {activation} activation...\n")
+
+    # ------------------------------------------------------
+    # STEP 5: Create Neural Network
+    # ------------------------------------------------------
+
+    model = tf.keras.Sequential([
+
+        # Hidden layer
+        tf.keras.layers.Dense(
+
+            16,
+
+            activation=activation,
+
+            input_shape=(X.shape[1],)
+        ),
+
+        # Output layer
+        tf.keras.layers.Dense(1)
+    ])
+
+    # ------------------------------------------------------
+    # STEP 6: Compile Model
+    # ------------------------------------------------------
+
+    model.compile(
+
+        optimizer='adam',
+
+        loss='mse'
+    )
+
+    # ------------------------------------------------------
+    # STEP 7: Train Model
+    # ------------------------------------------------------
+
+    model.fit(
+
+        X,
+        y,
+
+        epochs=20,
+
+        verbose=0
+    )
+
+    # ------------------------------------------------------
+    # STEP 8: Create Intermediate Model
+    # ------------------------------------------------------
+
+    # Extract outputs from first hidden layer
+    layer_model = tf.keras.Model(
+
+        inputs=model.input,
+
+        outputs=model.layers[0].output
+    )
+
+    # ------------------------------------------------------
+    # STEP 9: Generate Activations
+    # ------------------------------------------------------
+
+    activations_out = layer_model.predict(
+
+        X[:50]
+    )
+
+    # ------------------------------------------------------
+    # STEP 10: Plot Heatmap
+    # ------------------------------------------------------
+
+    plt.figure(figsize=(10, 6))
+
+    sns.heatmap(
+
+        activations_out,
+
+        cmap='RdYlGn'
+    )
+
+    # Title
+    plt.title(
+
+        f'Neuron Activations — {activation.upper()}'
+    )
+
+    # Labels
+    plt.xlabel('Neuron Index')
+
+    plt.ylabel('Sample Index')
+
+    # Show heatmap
+    plt.show()
+```
+
+---
+
+# Dataset Requirement
+
+Download dataset:
+
+[Wine Quality Dataset (UCI)](https://archive.ics.uci.edu/ml/datasets/wine+quality?utm_source=chatgpt.com)
+
+Save file as:
+
+```python id="c2fdh0"
+winequality-red.csv
+```
+
+inside your Jupyter working folder.
+
+---
+
+# Expected Output
+
+You will see:
+
+* 2 heatmaps
+* one for ReLU
+* one for Sigmoid
+
+Each row:
+
+* one input sample
+
+Each column:
+
+* one neuron
+
+---
+
+# Interpretation of Heatmaps
+
+## ReLU Heatmap
+
+Usually:
+
+* many zeros
+* sparse activations
+* some dead neurons
+
+Dark regions indicate:
+[
+0
+]
+activation.
+
+---
+
+## Sigmoid Heatmap
+
+Usually:
+
+* smoother activations
+* values compressed between:
+  [
+  0 \text{ and } 1
+  ]
+
+Less sparsity.
+
+---
+
+# What Is a Dead Neuron?
+
+A neuron that outputs:
+[
+0
+]
+for almost all inputs.
+
+Common in ReLU.
+
+---
+
+# Why Visualize Activations?
+
+To analyze:
+
+* neuron behavior
+* saturation
+* sparsity
+* hidden layer learning
+
+---
+
+# Mathematical Concepts
+
+## ReLU
+
+f(x)=\max(0,x)
+
+---
+
+## Sigmoid
+
+\sigma(x)=\frac{1}{1+e^{-x}}
+
+---
+
+## Neural Layer Equation
+
+z=Wx+b
+
+---
+
+## Activation Output
+
+a=f(z)
+
+---
+
+# Viva Questions + Answers
+
+## Q1. What does a heatmap represent?
+
+A color visualization of neuron activation intensity.
+
+---
+
+## Q2. What are neuron activations?
+
+Outputs produced after applying activation functions.
+
+---
+
+## Q3. Why are some ReLU neurons dark?
+
+Because ReLU outputs:
+[
+0
+]
+for negative inputs.
+
+---
+
+## Q4. What is a dead neuron?
+
+A neuron permanently producing zero output.
+
+---
+
+## Q5. Why does Sigmoid create smoother heatmaps?
+
+Because outputs are continuously compressed between:
+[
+0 \text{ and } 1
+]
+
+---
+
+## Q6. Why normalize input data?
+
+Normalization:
+
+* stabilizes training
+* improves convergence
+* prevents exploding values
+
+---
+
+## Q7. Why use intermediate models?
+
+To inspect hidden layer outputs.
+
+---
+
+## Q8. What does sparse activation mean?
+
+Only a few neurons activate strongly.
+
+---
+
+## Q9. Why is sparsity useful?
+
+It improves:
+
+* efficiency
+* feature selectivity
+* representation learning
+
+---
+
+## Q10. What is hidden layer representation?
+
+Features learned internally by the network.
+
+---
+
+# Advanced Viva Questions
+
+## Why are activation visualizations important?
+
+They help debug:
+
+* dead neurons
+* saturation
+* weak learning
+
+---
+
+## Why can ReLU cause dead neurons?
+
+Negative inputs always produce:
+[
+0
+]
+
+If weights update poorly, neurons may never recover.
+
+---
+
+## Why are hidden layers called feature extractors?
+
+They automatically learn useful patterns from data.
+
+---
+
+# Common Errors in Jupyter
+
+## Error 1
+
+```python id="v6r8b2"
+FileNotFoundError
+```
+
+Fix:
+Place dataset in notebook directory.
+
+---
+
+## Error 2
+
+```python id="cf8rxs"
+ModuleNotFoundError: seaborn
+```
+
+Fix:
+
+```python id="8qk7n0"
+pip install seaborn
+```
+
+---
+
+## Error 3
+
+TensorFlow warning messages.
+
+Usually safe to ignore.
+
+---
+
+# Real-World Applications
+
+Activation heatmaps are used in:
+
+* CNN interpretability
+* medical AI
+* explainable AI (XAI)
+* feature analysis
+* debugging neural networks
+
+---
+
+# Important Interview Concept
+
+## Difference Between Weights and Activations
+
+| Weights            | Activations          |
+| ------------------ | -------------------- |
+| Learned parameters | Neuron outputs       |
+| Stored permanently | Computed dynamically |
+
+---
+
+# What This Experiment Proves
+
+This experiment demonstrates:
+
+* how neurons respond differently
+* ReLU sparsity
+* Sigmoid smooth activations
+* internal hidden-layer behavior
+
+---
+
+# Conclusion
+
+This practical is excellent for understanding:
+
+* hidden layer learning
+* neuron activation patterns
+* sparse representations
+* explainable deep learning
+
+It is one of the BEST experiments for ANN/CNN visualization and viva discussions.

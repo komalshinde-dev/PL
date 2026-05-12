@@ -1,0 +1,486 @@
+# Problem 4 — Training a Neural Network with Different Activation Functions on MNIST
+
+## Objective
+
+In this experiment, we:
+
+1. Load the MNIST handwritten digits dataset
+2. Train a neural network using:
+
+   * Sigmoid
+   * ReLU
+   * Tanh
+3. Compare validation accuracy across epochs
+4. Visualize convergence speed and performance
+
+This experiment helps understand:
+
+* effect of activation functions on learning
+* convergence speed
+* deep learning optimization behavior
+
+---
+
+# About MNIST Dataset
+
+MNIST contains:
+
+* 70,000 grayscale handwritten digit images
+* Digits from 0–9
+* Image size:
+  [
+  28 \times 28
+  ]
+
+Each image is flattened into:
+[
+784
+]
+features.
+
+---
+
+# Fully Corrected + Commented Code
+
+```python id="9v7kr3"
+# =========================================================
+# ACTIVATION FUNCTION COMPARISON ON MNIST DATASET
+# =========================================================
+
+# Import required libraries
+import tensorflow as tf
+import matplotlib.pyplot as plt
+import numpy as np
+
+# ---------------------------------------------------------
+# STEP 1: Load MNIST Dataset
+# ---------------------------------------------------------
+
+# Load training and testing data
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+
+# ---------------------------------------------------------
+# STEP 2: Preprocess Data
+# ---------------------------------------------------------
+
+# Reshape images from 28x28 to 784-dimensional vectors
+x_train = x_train.reshape(-1, 784)
+
+x_test = x_test.reshape(-1, 784)
+
+# Normalize pixel values between 0 and 1
+x_train = x_train / 255.0
+
+x_test = x_test / 255.0
+
+# ---------------------------------------------------------
+# STEP 3: Store Training Histories
+# ---------------------------------------------------------
+
+histories = {}
+
+# Activation functions to compare
+activations = ['sigmoid', 'relu', 'tanh']
+
+# ---------------------------------------------------------
+# STEP 4: Train Model for Each Activation
+# ---------------------------------------------------------
+
+for activation in activations:
+
+    print(f"\nTraining with {activation} activation...\n")
+
+    # Create neural network model
+    model = tf.keras.Sequential([
+
+        # Input + Hidden Layer 1
+        tf.keras.layers.Dense(
+            128,
+            activation=activation,
+            input_shape=(784,)
+        ),
+
+        # Hidden Layer 2
+        tf.keras.layers.Dense(
+            64,
+            activation=activation
+        ),
+
+        # Output Layer
+        tf.keras.layers.Dense(
+            10,
+            activation='softmax'
+        )
+    ])
+
+    # -----------------------------------------------------
+    # STEP 5: Compile Model
+    # -----------------------------------------------------
+
+    model.compile(
+
+        optimizer='adam',
+
+        loss='sparse_categorical_crossentropy',
+
+        metrics=['accuracy']
+    )
+
+    # -----------------------------------------------------
+    # STEP 6: Train Model
+    # -----------------------------------------------------
+
+    history = model.fit(
+
+        x_train,
+        y_train,
+
+        epochs=10,
+
+        validation_split=0.1,
+
+        verbose=1
+    )
+
+    # Store validation accuracy
+    histories[activation] = history.history['val_accuracy']
+
+# ---------------------------------------------------------
+# STEP 7: Plot Accuracy Comparison
+# ---------------------------------------------------------
+
+plt.figure(figsize=(10, 6))
+
+for name, acc in histories.items():
+
+    plt.plot(
+        acc,
+        marker='o',
+        linewidth=2,
+        label=name
+    )
+
+# Labels and title
+plt.xlabel('Epoch')
+
+plt.ylabel('Validation Accuracy')
+
+plt.title('Activation Function Comparison on MNIST')
+
+# Grid and legend
+plt.grid(True)
+
+plt.legend()
+
+# Show plot
+plt.show()
+```
+
+---
+
+# Expected Output
+
+Usually:
+
+* ReLU converges fastest
+* Tanh performs moderately well
+* Sigmoid converges slowly
+
+Typical trend:
+
+| Activation | Performance |
+| ---------- | ----------- |
+| ReLU       | Best        |
+| Tanh       | Moderate    |
+| Sigmoid    | Slow        |
+
+---
+
+# Important Concepts
+
+## What Is an Epoch?
+
+One complete pass through the entire training dataset.
+
+---
+
+## What Is Validation Accuracy?
+
+Accuracy measured on unseen validation data during training.
+
+---
+
+# Neural Network Architecture
+
+Input Layer:
+[
+784
+]
+
+Hidden Layers:
+[
+128 \rightarrow 64
+]
+
+Output Layer:
+[
+10
+]
+(classes 0–9)
+
+---
+
+# Why Use Softmax in Output Layer?
+
+Softmax converts outputs into probabilities.
+
+P(y_i)=\frac{e^{z_i}}{\sum_j e^{z_j}}
+
+All probabilities sum to:
+[
+1
+]
+
+---
+
+# Why Use Sparse Categorical Crossentropy?
+
+Because labels are integers:
+[
+0,1,2,...,9
+]
+
+instead of one-hot vectors.
+
+---
+
+# Why ReLU Usually Performs Best
+
+ReLU:
+
+* avoids severe vanishing gradients
+* trains faster
+* computationally efficient
+
+Formula:
+
+f(x)=\max(0,x)
+
+---
+
+# Why Sigmoid Is Slower
+
+Sigmoid saturates at:
+
+* very large positive values
+* very large negative values
+
+Derivative becomes tiny.
+
+---
+
+# Important Mathematical Formulas
+
+## Sigmoid
+
+\sigma(x)=\frac{1}{1+e^{-x}}
+
+---
+
+## Tanh
+
+\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}
+
+---
+
+## Cross Entropy Loss
+
+L=-\sum y\log(\hat{y})
+
+---
+
+# Viva Questions + Answers
+
+## Q1. What is MNIST?
+
+A handwritten digit classification dataset.
+
+Contains digits:
+[
+0-9
+]
+
+---
+
+## Q2. Why normalize images?
+
+Normalization:
+
+* improves convergence
+* stabilizes gradients
+* speeds up learning
+
+---
+
+## Q3. Why reshape images?
+
+Dense layers require 1D vectors instead of 2D images.
+
+---
+
+## Q4. Why use softmax?
+
+To convert outputs into probabilities.
+
+---
+
+## Q5. What is Adam optimizer?
+
+Adaptive optimization algorithm combining:
+
+* momentum
+* adaptive learning rate
+
+---
+
+## Q6. Why does ReLU train faster?
+
+Because gradients remain stronger.
+
+---
+
+## Q7. Why is Sigmoid less preferred in deep networks?
+
+Because of vanishing gradient problem.
+
+---
+
+## Q8. Why use validation split?
+
+To evaluate generalization during training.
+
+---
+
+## Q9. What is overfitting?
+
+Model memorizes training data and performs poorly on unseen data.
+
+---
+
+## Q10. What is convergence?
+
+When model loss stabilizes and learning improves minimally.
+
+---
+
+# Common Errors in Jupyter
+
+## Error 1
+
+```python id="q7o6mx"
+ModuleNotFoundError: No module named tensorflow
+```
+
+Fix:
+
+```python id="lk03uq"
+pip install tensorflow
+```
+
+---
+
+## Error 2
+
+GPU warnings.
+
+Safe to ignore if using CPU.
+
+---
+
+## Error 3
+
+Memory issue.
+
+Reduce batch size:
+
+```python id="vz9xmt"
+batch_size=32
+```
+
+inside `fit()`.
+
+---
+
+# Expected Graph Interpretation
+
+## ReLU Curve
+
+* rises quickly
+* reaches high accuracy early
+
+## Tanh Curve
+
+* moderate convergence
+
+## Sigmoid Curve
+
+* slower improvement
+
+---
+
+# Advanced Viva Questions
+
+## Why are deep networks difficult with Sigmoid?
+
+Because repeated small gradients vanish exponentially.
+
+---
+
+## Why is ReLU sparse?
+
+Negative inputs become zero.
+
+Many neurons remain inactive.
+
+---
+
+## Why is Tanh zero-centered?
+
+Output range:
+[
+(-1,1)
+]
+
+This improves optimization dynamics.
+
+---
+
+# Real-World Importance
+
+This experiment demonstrates why modern AI systems prefer:
+
+* ReLU
+* GELU
+* Swish
+
+instead of Sigmoid.
+
+Used in:
+
+* CNNs
+* Transformers
+* Computer Vision
+* NLP systems
+
+---
+
+# Conclusion
+
+This experiment shows:
+
+* activation functions significantly affect learning speed
+* ReLU generally provides fastest convergence
+* Sigmoid suffers from vanishing gradients
+* activation choice is critical in deep learning design
+
+This is one of the MOST IMPORTANT practical experiments in neural networks.

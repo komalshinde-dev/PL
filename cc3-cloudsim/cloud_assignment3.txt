@@ -1,0 +1,860 @@
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ sudo apt update
+sudo apt upgrade -y
+[sudo] password for pl3: 
+Hit:1 https://packages.microsoft.com/repos/code stable InRelease
+Hit:2 http://in.archive.ubuntu.com/ubuntu jammy InRelease                      
+Hit:3 http://in.archive.ubuntu.com/ubuntu jammy-updates InRelease              
+Hit:4 http://security.ubuntu.com/ubuntu jammy-security InRelease               
+Hit:5 http://in.archive.ubuntu.com/ubuntu jammy-backports InRelease            
+Hit:6 https://packages.cloud.google.com/apt cloud-sdk InRelease     
+Ign:7 https://ppa.launchpadcontent.net/webupd8team/java/ubuntu jammy InRelease
+Err:8 https://ppa.launchpadcontent.net/webupd8team/java/ubuntu jammy Release
+  404  Not Found [IP: 185.125.190.80 443]
+Reading package lists... Done
+E: The repository 'https://ppa.launchpadcontent.net/webupd8team/java/ubuntu jammy Release' does not have a Release file.
+N: Updating from such a repository can't be done securely, and is therefore disabled by default.
+N: See apt-secure(8) manpage for repository creation and user configuration details.
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Calculating upgrade... Done
+Get more security updates through Ubuntu Pro with 'esm-apps' enabled:
+  python3-jupyter-core libcmark-gfm-extensions0.29.0.gfm.3 python3-tornado
+  jupyter libjs-jquery-ui python3-scipy jupyter-notebook python3-fonttools
+  jupyter-core libcmark-gfm0.29.0.gfm.3 python3-notebook
+Learn more about Ubuntu Pro at https://ubuntu.com/pro
+The following packages have been kept back:
+  network-manager-openvpn network-manager-openvpn-gnome wpasupplicant
+The following packages will be upgraded:
+  google-cloud-cli google-cloud-cli-anthoscli
+2 upgraded, 0 newly installed, 0 to remove and 3 not upgraded.
+Need to get 180 MB of archives.
+After this operation, 1,078 kB of additional disk space will be used.
+Get:1 https://packages.cloud.google.com/apt cloud-sdk/main amd64 google-cloud-cli-anthoscli amd64 559.0.0-0 [35.8 MB]
+Get:2 https://packages.cloud.google.com/apt cloud-sdk/main amd64 google-cloud-cli amd64 559.0.0-0 [144 MB]
+Fetched 180 MB in 48s (3,762 kB/s)                                             
+(Reading database ... 303678 files and directories currently installed.)
+Preparing to unpack .../google-cloud-cli-anthoscli_559.0.0-0_amd64.deb ...
+Unpacking google-cloud-cli-anthoscli (559.0.0-0) over (557.0.0-0) ...
+Preparing to unpack .../google-cloud-cli_559.0.0-0_amd64.deb ...
+Unpacking google-cloud-cli (559.0.0-0) over (557.0.0-0) ...
+Setting up google-cloud-cli (559.0.0-0) ...
+Setting up google-cloud-cli-anthoscli (559.0.0-0) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.13) ...
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ sudo apt install openjdk-8-jdk openjdk-8-jre -y
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  ca-certificates-java fonts-dejavu-extra java-common libatk-wrapper-java
+  libatk-wrapper-java-jni libice-dev libpthread-stubs0-dev libsm-dev
+  libx11-dev libxau-dev libxcb1-dev libxdmcp-dev libxt-dev
+  openjdk-8-jdk-headless openjdk-8-jre-headless x11proto-dev
+  xorg-sgml-doctools xtrans-dev
+Suggested packages:
+  default-jre libice-doc libsm-doc libx11-doc libxcb-doc libxt-doc
+  openjdk-8-demo openjdk-8-source visualvm fonts-nanum fonts-ipafont-gothic
+  fonts-ipafont-mincho fonts-wqy-microhei fonts-wqy-zenhei
+The following NEW packages will be installed:
+  ca-certificates-java fonts-dejavu-extra java-common libatk-wrapper-java
+  libatk-wrapper-java-jni libice-dev libpthread-stubs0-dev libsm-dev
+  libx11-dev libxau-dev libxcb1-dev libxdmcp-dev libxt-dev openjdk-8-jdk
+  openjdk-8-jdk-headless openjdk-8-jre openjdk-8-jre-headless x11proto-dev
+  xorg-sgml-doctools xtrans-dev
+0 upgraded, 20 newly installed, 0 to remove and 3 not upgraded.
+Need to get 48.1 MB of archives.
+After this operation, 164 MB of additional disk space will be used.
+Get:1 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 java-common all 0.72build2 [6,782 B]
+Get:2 http://in.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 openjdk-8-jre-headless amd64 8u482-ga~us1-0ubuntu1~22.04 [30.8 MB]
+Get:3 http://in.archive.ubuntu.com/ubuntu jammy-updates/main amd64 ca-certificates-java all 20190909ubuntu1.2 [12.1 kB]
+Get:4 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 fonts-dejavu-extra all 2.37-2build1 [2,041 kB]
+Get:5 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libatk-wrapper-java all 0.38.0-5build1 [53.1 kB]
+Get:6 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libatk-wrapper-java-jni amd64 0.38.0-5build1 [49.0 kB]
+Get:7 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 xorg-sgml-doctools all 1:1.11-1.1 [10.9 kB]
+Get:8 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 x11proto-dev all 2021.5-1 [604 kB]
+Get:9 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libice-dev amd64 2:1.0.10-1build2 [51.4 kB]
+Get:10 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libpthread-stubs0-dev amd64 0.4-1build2 [5,516 B]
+Get:11 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libsm-dev amd64 2:1.2.3-1build2 [18.1 kB]
+Get:12 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libxau-dev amd64 1:1.0.9-1build5 [9,724 B]
+Get:13 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libxdmcp-dev amd64 1:1.1.3-0ubuntu5 [26.5 kB]
+Get:14 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 xtrans-dev all 1.4.0-1 [68.9 kB]
+Get:15 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libxcb1-dev amd64 1.14-3ubuntu3 [86.5 kB]
+Get:16 http://in.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libx11-dev amd64 2:1.7.5-1ubuntu0.3 [744 kB]
+Get:17 http://in.archive.ubuntu.com/ubuntu jammy/main amd64 libxt-dev amd64 1:1.2.1-1 [396 kB]
+Get:18 http://in.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 openjdk-8-jre amd64 8u482-ga~us1-0ubuntu1~22.04 [75.3 kB]
+Get:19 http://in.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 openjdk-8-jdk-headless amd64 8u482-ga~us1-0ubuntu1~22.04 [8,867 kB]
+Get:20 http://in.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 openjdk-8-jdk amd64 8u482-ga~us1-0ubuntu1~22.04 [4,104 kB]
+Fetched 48.1 MB in 26s (1,841 kB/s)                                            
+Selecting previously unselected package java-common.
+(Reading database ... 304238 files and directories currently installed.)
+Preparing to unpack .../00-java-common_0.72build2_all.deb ...
+Unpacking java-common (0.72build2) ...
+Selecting previously unselected package openjdk-8-jre-headless:amd64.
+Preparing to unpack .../01-openjdk-8-jre-headless_8u482-ga~us1-0ubuntu1~22.04_am
+d64.deb ...
+Unpacking openjdk-8-jre-headless:amd64 (8u482-ga~us1-0ubuntu1~22.04) ...
+Selecting previously unselected package ca-certificates-java.
+Preparing to unpack .../02-ca-certificates-java_20190909ubuntu1.2_all.deb ...
+Unpacking ca-certificates-java (20190909ubuntu1.2) ...
+Selecting previously unselected package fonts-dejavu-extra.
+Preparing to unpack .../03-fonts-dejavu-extra_2.37-2build1_all.deb ...
+Unpacking fonts-dejavu-extra (2.37-2build1) ...
+Selecting previously unselected package libatk-wrapper-java.
+Preparing to unpack .../04-libatk-wrapper-java_0.38.0-5build1_all.deb ...
+Unpacking libatk-wrapper-java (0.38.0-5build1) ...
+Selecting previously unselected package libatk-wrapper-java-jni:amd64.
+Preparing to unpack .../05-libatk-wrapper-java-jni_0.38.0-5build1_amd64.deb ...
+Unpacking libatk-wrapper-java-jni:amd64 (0.38.0-5build1) ...
+Selecting previously unselected package xorg-sgml-doctools.
+Preparing to unpack .../06-xorg-sgml-doctools_1%3a1.11-1.1_all.deb ...
+Unpacking xorg-sgml-doctools (1:1.11-1.1) ...
+Selecting previously unselected package x11proto-dev.
+Preparing to unpack .../07-x11proto-dev_2021.5-1_all.deb ...
+Unpacking x11proto-dev (2021.5-1) ...
+Selecting previously unselected package libice-dev:amd64.
+Preparing to unpack .../08-libice-dev_2%3a1.0.10-1build2_amd64.deb ...
+Unpacking libice-dev:amd64 (2:1.0.10-1build2) ...
+Selecting previously unselected package libpthread-stubs0-dev:amd64.
+Preparing to unpack .../09-libpthread-stubs0-dev_0.4-1build2_amd64.deb ...
+Unpacking libpthread-stubs0-dev:amd64 (0.4-1build2) ...
+Selecting previously unselected package libsm-dev:amd64.
+Preparing to unpack .../10-libsm-dev_2%3a1.2.3-1build2_amd64.deb ...
+Unpacking libsm-dev:amd64 (2:1.2.3-1build2) ...
+Selecting previously unselected package libxau-dev:amd64.
+Preparing to unpack .../11-libxau-dev_1%3a1.0.9-1build5_amd64.deb ...
+Unpacking libxau-dev:amd64 (1:1.0.9-1build5) ...
+Selecting previously unselected package libxdmcp-dev:amd64.
+Preparing to unpack .../12-libxdmcp-dev_1%3a1.1.3-0ubuntu5_amd64.deb ...
+Unpacking libxdmcp-dev:amd64 (1:1.1.3-0ubuntu5) ...
+Selecting previously unselected package xtrans-dev.
+Preparing to unpack .../13-xtrans-dev_1.4.0-1_all.deb ...
+Unpacking xtrans-dev (1.4.0-1) ...
+Selecting previously unselected package libxcb1-dev:amd64.
+Preparing to unpack .../14-libxcb1-dev_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb1-dev:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libx11-dev:amd64.
+Preparing to unpack .../15-libx11-dev_2%3a1.7.5-1ubuntu0.3_amd64.deb ...
+Unpacking libx11-dev:amd64 (2:1.7.5-1ubuntu0.3) ...
+Selecting previously unselected package libxt-dev:amd64.
+Preparing to unpack .../16-libxt-dev_1%3a1.2.1-1_amd64.deb ...
+Unpacking libxt-dev:amd64 (1:1.2.1-1) ...
+Selecting previously unselected package openjdk-8-jre:amd64.
+Preparing to unpack .../17-openjdk-8-jre_8u482-ga~us1-0ubuntu1~22.04_amd64.deb .
+..
+Unpacking openjdk-8-jre:amd64 (8u482-ga~us1-0ubuntu1~22.04) ...
+Selecting previously unselected package openjdk-8-jdk-headless:amd64.
+Preparing to unpack .../18-openjdk-8-jdk-headless_8u482-ga~us1-0ubuntu1~22.04_am
+d64.deb ...
+Unpacking openjdk-8-jdk-headless:amd64 (8u482-ga~us1-0ubuntu1~22.04) ...
+Selecting previously unselected package openjdk-8-jdk:amd64.
+Preparing to unpack .../19-openjdk-8-jdk_8u482-ga~us1-0ubuntu1~22.04_amd64.deb .
+..
+Unpacking openjdk-8-jdk:amd64 (8u482-ga~us1-0ubuntu1~22.04) ...
+Setting up java-common (0.72build2) ...
+Setting up libpthread-stubs0-dev:amd64 (0.4-1build2) ...
+Setting up xtrans-dev (1.4.0-1) ...
+Setting up fonts-dejavu-extra (2.37-2build1) ...
+Setting up xorg-sgml-doctools (1:1.11-1.1) ...
+Setting up libatk-wrapper-java (0.38.0-5build1) ...
+Setting up libatk-wrapper-java-jni:amd64 (0.38.0-5build1) ...
+Setting up openjdk-8-jre-headless:amd64 (8u482-ga~us1-0ubuntu1~22.04) ...
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java to pro
+vide /usr/bin/java (java) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/jjs to prov
+ide /usr/bin/jjs (jjs) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/keytool to 
+provide /usr/bin/keytool (keytool) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/pack200 to 
+provide /usr/bin/pack200 (pack200) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/rmid to pro
+vide /usr/bin/rmid (rmid) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/rmiregistry
+ to provide /usr/bin/rmiregistry (rmiregistry) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/unpack200 t
+o provide /usr/bin/unpack200 (unpack200) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/orbd to pro
+vide /usr/bin/orbd (orbd) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/servertool 
+to provide /usr/bin/servertool (servertool) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/tnameserv t
+o provide /usr/bin/tnameserv (tnameserv) in auto mode
+Setting up ca-certificates-java (20190909ubuntu1.2) ...
+head: cannot open '/etc/ssl/certs/java/cacerts' for reading: No such file or dir
+ectory
+Adding debian:BJCA_Global_Root_CA1.pem
+Adding debian:DigiCert_Assured_ID_Root_G3.pem
+Adding debian:TrustAsia_Global_Root_CA_G4.pem
+Adding debian:QuoVadis_Root_CA_2_G3.pem
+Adding debian:DigiCert_TLS_RSA4096_Root_G5.pem
+Adding debian:Secure_Global_CA.pem
+Adding debian:Atos_TrustedRoot_2011.pem
+Adding debian:Atos_TrustedRoot_Root_CA_RSA_TLS_2021.pem
+Adding debian:ePKI_Root_Certification_Authority.pem
+Adding debian:e-Szigno_Root_CA_2017.pem
+Adding debian:Buypass_Class_3_Root_CA.pem
+Adding debian:certSIGN_ROOT_CA.pem
+Adding debian:Amazon_Root_CA_2.pem
+Adding debian:SSL.com_Root_Certification_Authority_RSA.pem
+Adding debian:GlobalSign_Root_R46.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_ECC.pem
+Adding debian:Microsec_e-Szigno_Root_CA_2009.pem
+Adding debian:DigiCert_Trusted_Root_G4.pem
+Adding debian:GTS_Root_R4.pem
+Adding debian:Trustwave_Global_Certification_Authority.pem
+Adding debian:Starfield_Services_Root_Certificate_Authority_-_G2.pem
+Adding debian:ISRG_Root_X1.pem
+Adding debian:GlobalSign_Root_CA.pem
+Adding debian:vTrus_Root_CA.pem
+Adding debian:USERTrust_RSA_Certification_Authority.pem
+Adding debian:Entrust_Root_Certification_Authority_-_G4.pem
+Adding debian:emSign_ECC_Root_CA_-_C3.pem
+Adding debian:OISTE_WISeKey_Global_Root_GB_CA.pem
+Adding debian:GlobalSign_Root_CA_-_R6.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_EV_2009.pem
+Adding debian:DigiCert_Global_Root_G3.pem
+Adding debian:Trustwave_Global_ECC_P256_Certification_Authority.pem
+Adding debian:Certigna_Root_CA.pem
+Adding debian:DigiCert_Global_Root_G2.pem
+Adding debian:ssl-cert-snakeoil.pem
+Adding debian:GlobalSign_Root_CA_-_R3.pem
+Adding debian:Amazon_Root_CA_4.pem
+Adding debian:HARICA_TLS_ECC_Root_CA_2021.pem
+Adding debian:TeliaSonera_Root_CA_v1.pem
+Adding debian:Security_Communication_ECC_RootCA1.pem
+Adding debian:QuoVadis_Root_CA_2.pem
+Adding debian:GTS_Root_R1.pem
+Adding debian:SZAFIR_ROOT_CA2.pem
+Adding debian:CFCA_EV_ROOT.pem
+Adding debian:HiPKI_Root_CA_-_G1.pem
+Adding debian:Certum_EC-384_CA.pem
+Adding debian:Microsoft_ECC_Root_Certificate_Authority_2017.pem
+Adding debian:Buypass_Class_2_Root_CA.pem
+Adding debian:COMODO_Certification_Authority.pem
+Adding debian:UCA_Global_G2_Root.pem
+Adding debian:DigiCert_TLS_ECC_P384_Root_G5.pem
+Adding debian:Go_Daddy_Class_2_CA.pem
+Adding debian:Comodo_AAA_Services_root.pem
+Adding debian:SSL.com_TLS_RSA_Root_CA_2022.pem
+Adding debian:AffirmTrust_Premium.pem
+Adding debian:USERTrust_ECC_Certification_Authority.pem
+Adding debian:Starfield_Root_Certificate_Authority_-_G2.pem
+Adding debian:Amazon_Root_CA_1.pem
+Adding debian:emSign_ECC_Root_CA_-_G3.pem
+Adding debian:AffirmTrust_Premium_ECC.pem
+Adding debian:TWCA_Global_Root_CA.pem
+Adding debian:GLOBALTRUST_2020.pem
+Adding debian:Starfield_Class_2_CA.pem
+Adding debian:ANF_Secure_Server_Root_CA.pem
+Adding debian:CommScope_Public_Trust_RSA_Root-02.pem
+Adding debian:COMODO_ECC_Certification_Authority.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R4.pem
+Adding debian:Certainly_Root_R1.pem
+Adding debian:CA_Disig_Root_R2.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_ECC_RootCA_2015.pem
+Adding debian:CommScope_Public_Trust_ECC_Root-01.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_E46.pem
+Adding debian:TWCA_Root_Certification_Authority.pem
+Adding debian:Actalis_Authentication_Root_CA.pem
+Adding debian:SecureTrust_CA.pem
+Adding debian:Certainly_Root_E1.pem
+Adding debian:AC_RAIZ_FNMT-RCM_SERVIDORES_SEGUROS.pem
+Adding debian:Certum_Trusted_Network_CA.pem
+Adding debian:SSL.com_EV_Root_Certification_Authority_RSA_R2.pem
+Adding debian:GlobalSign_Root_E46.pem
+Adding debian:QuoVadis_Root_CA_3_G3.pem
+Adding debian:TUBITAK_Kamu_SM_SSL_Kok_Sertifikasi_-_Surum_1.pem
+Adding debian:Security_Communication_RootCA2.pem
+Adding debian:TunTrust_Root_CA.pem
+Adding debian:ISRG_Root_X2.pem
+Adding debian:Hellenic_Academic_and_Research_Institutions_RootCA_2015.pem
+Adding debian:Certum_Trusted_Network_CA_2.pem
+Adding debian:GTS_Root_R2.pem
+Adding debian:emSign_Root_CA_-_C1.pem
+Adding debian:Autoridad_de_Certificacion_Firmaprofesional_CIF_A62634068.pem
+Adding debian:GDCA_TrustAUTH_R5_ROOT.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_2.pem
+Adding debian:CommScope_Public_Trust_RSA_Root-01.pem
+Adding debian:D-TRUST_Root_Class_3_CA_2_2009.pem
+Adding debian:ACCVRAIZ1.pem
+Adding debian:UCA_Extended_Validation_Root.pem
+Adding debian:XRamp_Global_CA_Root.pem
+Adding debian:Entrust.net_Premium_2048_Secure_Server_CA.pem
+Adding debian:D-TRUST_EV_Root_CA_1_2020.pem
+Adding debian:D-TRUST_BR_Root_CA_1_2020.pem
+Adding debian:NAVER_Global_Root_Certification_Authority.pem
+Adding debian:SSL.com_TLS_ECC_Root_CA_2022.pem
+Adding debian:DigiCert_Assured_ID_Root_G2.pem
+Adding debian:Atos_TrustedRoot_Root_CA_ECC_TLS_2021.pem
+Adding debian:IdenTrust_Commercial_Root_CA_1.pem
+Adding debian:DigiCert_Global_Root_CA.pem
+Adding debian:Certum_Trusted_Root_CA.pem
+Adding debian:Hongkong_Post_Root_CA_3.pem
+Adding debian:Entrust_Root_Certification_Authority_-_EC1.pem
+Adding debian:CommScope_Public_Trust_ECC_Root-02.pem
+Adding debian:Microsoft_RSA_Root_Certificate_Authority_2017.pem
+Adding debian:DigiCert_High_Assurance_EV_Root_CA.pem
+Adding debian:OISTE_WISeKey_Global_Root_GC_CA.pem
+Adding debian:SwissSign_Silver_CA_-_G2.pem
+Adding debian:Security_Communication_Root_CA.pem
+Adding debian:BJCA_Global_Root_CA2.pem
+Adding debian:Sectigo_Public_Server_Authentication_Root_R46.pem
+Adding debian:certSIGN_Root_CA_G2.pem
+Adding debian:emSign_Root_CA_-_G1.pem
+Adding debian:Telia_Root_CA_v2.pem
+Adding debian:NetLock_Arany_=Class_Gold=_Főtanúsítvány.pem
+Adding debian:SecureSign_RootCA11.pem
+Adding debian:IdenTrust_Public_Sector_Root_CA_1.pem
+Adding debian:TrustAsia_Global_Root_CA_G3.pem
+Adding debian:Certigna.pem
+Adding debian:Izenpe.com.pem
+Adding debian:Security_Communication_RootCA3.pem
+Adding debian:DigiCert_Assured_ID_Root_CA.pem
+Adding debian:QuoVadis_Root_CA_3.pem
+Adding debian:COMODO_RSA_Certification_Authority.pem
+Adding debian:Trustwave_Global_ECC_P384_Certification_Authority.pem
+Adding debian:vTrus_ECC_Root_CA.pem
+Adding debian:Entrust_Root_Certification_Authority.pem
+Adding debian:AffirmTrust_Networking.pem
+Adding debian:GTS_Root_R3.pem
+Adding debian:QuoVadis_Root_CA_1_G3.pem
+Adding debian:Amazon_Root_CA_3.pem
+Adding debian:T-TeleSec_GlobalRoot_Class_3.pem
+Adding debian:Baltimore_CyberTrust_Root.pem
+Adding debian:SwissSign_Gold_CA_-_G2.pem
+Adding debian:AffirmTrust_Commercial.pem
+Adding debian:HARICA_TLS_RSA_Root_CA_2021.pem
+Adding debian:AC_RAIZ_FNMT-RCM.pem
+Adding debian:Go_Daddy_Root_Certificate_Authority_-_G2.pem
+Adding debian:GlobalSign_ECC_Root_CA_-_R5.pem
+Adding debian:Entrust_Root_Certification_Authority_-_G2.pem
+Adding debian:SSL.com_Root_Certification_Authority_ECC.pem
+done.
+Setting up openjdk-8-jre:amd64 (8u482-ga~us1-0ubuntu1~22.04) ...
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/jre/bin/policytool 
+to provide /usr/bin/policytool (policytool) in auto mode
+Setting up openjdk-8-jdk-headless:amd64 (8u482-ga~us1-0ubuntu1~22.04) ...
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/clhsdb to provi
+de /usr/bin/clhsdb (clhsdb) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/extcheck to pro
+vide /usr/bin/extcheck (extcheck) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/hsdb to provide
+ /usr/bin/hsdb (hsdb) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/idlj to provide
+ /usr/bin/idlj (idlj) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jar to provide 
+/usr/bin/jar (jar) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jarsigner to pr
+ovide /usr/bin/jarsigner (jarsigner) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/javac to provid
+e /usr/bin/javac (javac) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/javadoc to prov
+ide /usr/bin/javadoc (javadoc) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/javah to provid
+e /usr/bin/javah (javah) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/javap to provid
+e /usr/bin/javap (javap) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jcmd to provide
+ /usr/bin/jcmd (jcmd) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jdb to provide 
+/usr/bin/jdb (jdb) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jdeps to provid
+e /usr/bin/jdeps (jdeps) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jfr to provide 
+/usr/bin/jfr (jfr) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jhat to provide
+ /usr/bin/jhat (jhat) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jinfo to provid
+e /usr/bin/jinfo (jinfo) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jmap to provide
+ /usr/bin/jmap (jmap) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jps to provide 
+/usr/bin/jps (jps) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jrunscript to p
+rovide /usr/bin/jrunscript (jrunscript) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jsadebugd to pr
+ovide /usr/bin/jsadebugd (jsadebugd) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jstack to provi
+de /usr/bin/jstack (jstack) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jstat to provid
+e /usr/bin/jstat (jstat) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jstatd to provi
+de /usr/bin/jstatd (jstatd) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/native2ascii to
+ provide /usr/bin/native2ascii (native2ascii) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/rmic to provide
+ /usr/bin/rmic (rmic) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/schemagen to pr
+ovide /usr/bin/schemagen (schemagen) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/serialver to pr
+ovide /usr/bin/serialver (serialver) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/wsgen to provid
+e /usr/bin/wsgen (wsgen) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/wsimport to pro
+vide /usr/bin/wsimport (wsimport) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/xjc to provide 
+/usr/bin/xjc (xjc) in auto mode
+Setting up openjdk-8-jdk:amd64 (8u482-ga~us1-0ubuntu1~22.04) ...
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/appletviewer to
+ provide /usr/bin/appletviewer (appletviewer) in auto mode
+update-alternatives: using /usr/lib/jvm/java-8-openjdk-amd64/bin/jconsole to pro
+vide /usr/bin/jconsole (jconsole) in auto mode
+Processing triggers for mailcap (3.70+nmu1ubuntu1) ...
+Processing triggers for fontconfig (2.13.1-4.2ubuntu5) ...
+Processing triggers for desktop-file-utils (0.26-1ubuntu3) ...
+Processing triggers for hicolor-icon-theme (0.17-2) ...
+Processing triggers for gnome-menus (3.36.0-1ubuntu3) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.13) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for ca-certificates (20240203~22.04.1) ...
+Updating certificates in /etc/ssl/certs...
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+
+done.
+done.
+Processing triggers for sgml-base (1.30) ...
+Setting up x11proto-dev (2021.5-1) ...
+Setting up libxau-dev:amd64 (1:1.0.9-1build5) ...
+Setting up libice-dev:amd64 (2:1.0.10-1build2) ...
+Setting up libsm-dev:amd64 (2:1.2.3-1build2) ...
+Setting up libxdmcp-dev:amd64 (1:1.1.3-0ubuntu5) ...
+Setting up libxcb1-dev:amd64 (1.14-3ubuntu3) ...
+Setting up libx11-dev:amd64 (2:1.7.5-1ubuntu0.3) ...
+Setting up libxt-dev:amd64 (1:1.2.1-1) ...
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ java -version
+javac -version
+openjdk version "1.8.0_482"
+OpenJDK Runtime Environment (build 1.8.0_482-8u482-ga~us1-0ubuntu1~22.04-b08)
+OpenJDK 64-Bit Server VM (build 25.482-b08, mixed mode)
+javac 1.8.0_482
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ readlink -f $(which java)
+/usr/lib/jvm/java-8-openjdk-amd64/jre/bin/java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ sudo nano /etc/environment
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ source /etc/environment
+echo $JAVA_HOME
+/usr/lib/jvm/java-8-openjdk-amd64
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ cd ~/Desktop
+wget https://github.com/Cloudslab/cloudsim/releases/download/cloudsim-4.0/cloudsim-4.0.zip
+bash: cd: /home/pl3/Desktop: No such file or directory
+--2026-03-04 11:16:41--  https://github.com/Cloudslab/cloudsim/releases/download/cloudsim-4.0/cloudsim-4.0.zip
+Resolving github.com (github.com)... 20.205.243.166
+Connecting to github.com (github.com)|20.205.243.166|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://release-assets.githubusercontent.com/github-production-release-asset/32447381/6c7b54d8-21b4-11e6-929f-b742f9f44705?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-03-04T06%3A37%3A41Z&rscd=attachment%3B+filename%3Dcloudsim-4.0.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-03-04T05%3A36%3A44Z&ske=2026-03-04T06%3A37%3A41Z&sks=b&skv=2018-11-09&sig=9ov7KYjmdrNQwgIM5%2FxcGXTXQNk66pfoFci9xq1lCnY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc3MjYwMzUwMiwibmJmIjoxNzcyNjAzMjAyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.A6QHzL2oG11QNFbdF6Z5Vga_mb5nzqm-vhlEor4xNUs&response-content-disposition=attachment%3B%20filename%3Dcloudsim-4.0.zip&response-content-type=application%2Foctet-stream [following]
+--2026-03-04 11:16:42--  https://release-assets.githubusercontent.com/github-production-release-asset/32447381/6c7b54d8-21b4-11e6-929f-b742f9f44705?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-03-04T06%3A37%3A41Z&rscd=attachment%3B+filename%3Dcloudsim-4.0.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-03-04T05%3A36%3A44Z&ske=2026-03-04T06%3A37%3A41Z&sks=b&skv=2018-11-09&sig=9ov7KYjmdrNQwgIM5%2FxcGXTXQNk66pfoFci9xq1lCnY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc3MjYwMzUwMiwibmJmIjoxNzcyNjAzMjAyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.A6QHzL2oG11QNFbdF6Z5Vga_mb5nzqm-vhlEor4xNUs&response-content-disposition=attachment%3B%20filename%3Dcloudsim-4.0.zip&response-content-type=application%2Foctet-stream
+Resolving release-assets.githubusercontent.com (release-assets.githubusercontent.com)... 185.199.110.133, 185.199.111.133, 185.199.108.133, ...
+Connecting to release-assets.githubusercontent.com (release-assets.githubusercontent.com)|185.199.110.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 3644893 (3.5M) [application/octet-stream]
+Saving to: ‘cloudsim-4.0.zip’
+
+cloudsim-4.0.zip    100%[===================>]   3.48M  1.98MB/s    in 1.8s    
+
+2026-03-04 11:16:44 (1.98 MB/s) - ‘cloudsim-4.0.zip’ saved [3644893/3644893]
+
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ unzip cloudsim-4.0.zip
+Archive:  cloudsim-4.0.zip
+   creating: cloudsim-4.0/
+   creating: cloudsim-4.0/jars/
+  inflating: cloudsim-4.0/jars/cloudsim-4.0.jar  
+  inflating: cloudsim-4.0/jars/cloudsim-examples-4.0.jar  
+  inflating: cloudsim-4.0/readme.txt  
+  inflating: cloudsim-4.0/build.xml  
+  inflating: cloudsim-4.0/changelog.txt  
+  inflating: cloudsim-4.0/pom.xml    
+  inflating: cloudsim-4.0/examples.txt  
+  inflating: cloudsim-4.0/license.txt  
+  inflating: cloudsim-4.0/release_notes.txt  
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ nano ~/.bashrc
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ echo $CLASSPATH
+
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ cd ~/Desktop/cloudsim-4.0/examples
+bash: cd: /home/pl3/Desktop/cloudsim-4.0/examples: No such file or directory
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ javac org/cloudbus/cloudsim/examples/CloudSimExample1.java
+javac: file not found: org/cloudbus/cloudsim/examples/CloudSimExample1.java
+Usage: javac <options> <source files>
+use -help for a list of possible options
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ ^C
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~$ cd ~/cloudsim-4.0
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" \
+org.cloudbus.cloudsim.examples.CloudSimExample1
+Starting CloudSimExample1...
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: Sending cloudlet 0 to VM #0
+400.1: Broker: Cloudlet 0 received
+400.1: Broker: All Cloudlets executed. Finishing...
+400.1: Broker: Destroying VM #0
+Broker is shutting down...
+Simulation: No more future events
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== OUTPUT ==========
+Cloudlet ID    STATUS    Data center ID    VM ID    Time    Start Time    Finish Time
+    0        SUCCESS        2            0        400        0.1        400.1
+CloudSimExample1 finished!
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -version
+openjdk version "1.8.0_482"
+OpenJDK Runtime Environment (build 1.8.0_482-8u482-ga~us1-0ubuntu1~22.04-b08)
+OpenJDK 64-Bit Server VM (build 25.482-b08, mixed mode)
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" org.cloudbus.cloudsim.examples.CloudSimExample1
+Starting CloudSimExample1...
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: Sending cloudlet 0 to VM #0
+400.1: Broker: Cloudlet 0 received
+400.1: Broker: All Cloudlets executed. Finishing...
+400.1: Broker: Destroying VM #0
+Broker is shutting down...
+Simulation: No more future events
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== OUTPUT ==========
+Cloudlet ID    STATUS    Data center ID    VM ID    Time    Start Time    Finish Time
+    0        SUCCESS        2            0        400        0.1        400.1
+CloudSimExample1 finished!
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano RoundRobinExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ javac -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" RoundRobinExample.java
+RoundRobinExample.java:81: error: cannot find symbol
+        peList.add(new Pe(0, new PeProvisionerSimple(mips)));
+                                 ^
+  symbol:   class PeProvisionerSimple
+  location: class RoundRobinExample
+RoundRobinExample.java:91: error: cannot find symbol
+                        new RamProvisionerSimple(ram),
+                            ^
+  symbol:   class RamProvisionerSimple
+  location: class RoundRobinExample
+RoundRobinExample.java:92: error: cannot find symbol
+                        new BwProvisionerSimple(bw),
+                            ^
+  symbol:   class BwProvisionerSimple
+  location: class RoundRobinExample
+3 errors
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp ".:jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" RoundRobinExample
+Error: Could not find or load main class RoundRobinExample
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano RoundRobinExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ javac -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" RoundRobinExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp ".:jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" RoundRobinExample
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.0: Broker: Trying to Create VM #1 in Datacenter_0
+[VmScheduler.vmCreate] Allocation of VM #1 to Host #0 failed by MIPS
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: Creation of VM #1 failed in Datacenter #2
+0.1: Broker: Sending cloudlet 0 to VM #0
+0.1: Broker: Postponing execution of cloudlet 1: bount VM not available
+0.1: Broker: Sending cloudlet 2 to VM #0
+0.1: Broker: Postponing execution of cloudlet 3: bount VM not available
+0.1: Broker: Sending cloudlet 4 to VM #0
+0.1: Broker: Postponing execution of cloudlet 5: bount VM not available
+120.09800000000001: Broker: Cloudlet 0 received
+120.09800000000001: Broker: Cloudlet 2 received
+120.09800000000001: Broker: Cloudlet 4 received
+120.09800000000001: Broker: Destroying VM #0
+120.09800000000001: Broker: Trying to Create VM #1 in CloudSimShutdown
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== OUTPUT ==========
+Cloudlet ID    VM ID    Start Time    Finish Time
+0    0    0.1    120.09800000000001
+2    0    0.1    120.09800000000001
+4    0    0.1    120.09800000000001
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano RoundRobinExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano RoundRobinExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ javac -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" RoundRobinExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp ".:jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" RoundRobinExample
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.0: Broker: Trying to Create VM #1 in Datacenter_0
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: VM #1 has been created in Datacenter #2, Host #0
+0.1: Broker: Sending cloudlet 0 to VM #0
+0.1: Broker: Sending cloudlet 1 to VM #1
+0.1: Broker: Sending cloudlet 2 to VM #0
+0.1: Broker: Sending cloudlet 3 to VM #1
+0.1: Broker: Sending cloudlet 4 to VM #0
+0.1: Broker: Sending cloudlet 5 to VM #1
+120.09800000000001: Broker: Cloudlet 0 received
+120.09800000000001: Broker: Cloudlet 2 received
+120.09800000000001: Broker: Cloudlet 4 received
+120.09800000000001: Broker: Cloudlet 1 received
+120.09800000000001: Broker: Cloudlet 3 received
+120.09800000000001: Broker: Cloudlet 5 received
+120.09800000000001: Broker: All Cloudlets executed. Finishing...
+120.09800000000001: Broker: Destroying VM #0
+120.09800000000001: Broker: Destroying VM #1
+Broker is shutting down...
+Simulation: No more future events
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== OUTPUT ==========
+Cloudlet ID    VM ID    Start Time    Finish Time
+0    0    0.1    120.09800000000001
+2    0    0.1    120.09800000000001
+4    0    0.1    120.09800000000001
+1    1    0.1    120.09800000000001
+3    1    0.1    120.09800000000001
+5    1    0.1    120.09800000000001
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano SJFExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ javac -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" SJFExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp ".:jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" SJFExample
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.0: Broker: Trying to Create VM #1 in Datacenter_0
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: VM #1 has been created in Datacenter #2, Host #0
+0.1: Broker: Sending cloudlet 0 to VM #0
+0.1: Broker: Sending cloudlet 4 to VM #1
+0.1: Broker: Sending cloudlet 2 to VM #0
+0.1: Broker: Sending cloudlet 5 to VM #1
+0.1: Broker: Sending cloudlet 3 to VM #0
+0.1: Broker: Sending cloudlet 1 to VM #1
+30.098: Broker: Cloudlet 0 received
+45.098: Broker: Cloudlet 4 received
+50.098: Broker: Cloudlet 2 received
+60.098: Broker: Cloudlet 3 received
+65.098: Broker: Cloudlet 5 received
+80.098: Broker: Cloudlet 1 received
+80.098: Broker: All Cloudlets executed. Finishing...
+80.098: Broker: Destroying VM #0
+80.098: Broker: Destroying VM #1
+Broker is shutting down...
+Simulation: No more future events
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== OUTPUT ==========
+Cloudlet ID    Length    Finish Time
+0    10000    30.098
+4    15000    45.098
+2    20000    50.098
+3    30000    60.098
+5    25000    65.098
+1    40000    80.098
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano PriorityExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ javac -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" PriorityExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp ".:jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" PriorityExample
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.0: Broker: Trying to Create VM #1 in Datacenter_0
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: VM #1 has been created in Datacenter #2, Host #0
+0.1: Broker: Sending cloudlet 5 to VM #0
+0.1: Broker: Sending cloudlet 1 to VM #1
+0.1: Broker: Sending cloudlet 4 to VM #0
+0.1: Broker: Sending cloudlet 2 to VM #1
+0.1: Broker: Sending cloudlet 3 to VM #0
+0.1: Broker: Sending cloudlet 0 to VM #1
+60.098: Broker: Cloudlet 5 received
+60.098: Broker: Cloudlet 4 received
+60.098: Broker: Cloudlet 3 received
+60.098: Broker: Cloudlet 1 received
+60.098: Broker: Cloudlet 2 received
+60.098: Broker: Cloudlet 0 received
+60.098: Broker: All Cloudlets executed. Finishing...
+60.098: Broker: Destroying VM #0
+60.098: Broker: Destroying VM #1
+Broker is shutting down...
+Simulation: No more future events
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== OUTPUT ==========
+Cloudlet ID    Priority    Finish Time
+5        6        60.098
+4        4        60.098
+3        2        60.098
+1        5        60.098
+2        3        60.098
+0        1        60.098
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano GAExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ javac -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" GAExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp ".:jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" GAExample
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.0: Broker: Trying to Create VM #1 in Datacenter_0
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: VM #1 has been created in Datacenter #2, Host #0
+0.1: Broker: Sending cloudlet 0 to VM #0
+0.1: Broker: Sending cloudlet 1 to VM #0
+0.1: Broker: Sending cloudlet 2 to VM #1
+0.1: Broker: Sending cloudlet 3 to VM #1
+0.1: Broker: Sending cloudlet 4 to VM #1
+0.1: Broker: Sending cloudlet 5 to VM #0
+30.098: Broker: Cloudlet 0 received
+45.098: Broker: Cloudlet 2 received
+50.098: Broker: Cloudlet 1 received
+51.098: Broker: Cloudlet 4 received
+52.098: Broker: Cloudlet 5 received
+58.098: Broker: Cloudlet 3 received
+58.098: Broker: All Cloudlets executed. Finishing...
+58.098: Broker: Destroying VM #0
+58.098: Broker: Destroying VM #1
+Broker is shutting down...
+Simulation: No more future events
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== GA OUTPUT ==========
+Cloudlet ID    VM ID    Finish Time
+0        0        30.098
+2        1        45.098
+1        0        50.098
+4        1        51.098
+5        0        52.098
+3        1        58.098
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano ACOExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ javac -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" ACOExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp ".:jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" ACOExample
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.0: Broker: Trying to Create VM #1 in Datacenter_0
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: VM #1 has been created in Datacenter #2, Host #0
+0.1: Broker: Sending cloudlet 0 to VM #0
+0.1: Broker: Sending cloudlet 1 to VM #0
+0.1: Broker: Sending cloudlet 2 to VM #1
+0.1: Broker: Sending cloudlet 3 to VM #0
+0.1: Broker: Sending cloudlet 4 to VM #1
+0.1: Broker: Sending cloudlet 5 to VM #1
+30.098: Broker: Cloudlet 0 received
+45.098: Broker: Cloudlet 2 received
+50.098: Broker: Cloudlet 1 received
+51.098: Broker: Cloudlet 4 received
+55.098: Broker: Cloudlet 3 received
+55.098: Broker: Cloudlet 5 received
+55.098: Broker: All Cloudlets executed. Finishing...
+55.098: Broker: Destroying VM #0
+55.098: Broker: Destroying VM #1
+Broker is shutting down...
+Simulation: No more future events
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== ACO OUTPUT ==========
+Cloudlet ID    VM ID    Finish Time
+0        0        30.098
+2        1        45.098
+1        0        50.098
+4        1        51.098
+3        0        55.098
+5        1        55.098
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ nano FCFSExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ javac -cp "jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" FCFSExample.java
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ java -cp ".:jars/cloudsim-4.0.jar:jars/cloudsim-examples-4.0.jar" FCFSExample
+Initialising...
+Starting CloudSim version 3.0
+Datacenter_0 is starting...
+Broker is starting...
+Entities started.
+0.0: Broker: Cloud Resource List received with 1 resource(s)
+0.0: Broker: Trying to Create VM #0 in Datacenter_0
+0.0: Broker: Trying to Create VM #1 in Datacenter_0
+0.1: Broker: VM #0 has been created in Datacenter #2, Host #0
+0.1: Broker: VM #1 has been created in Datacenter #2, Host #0
+0.1: Broker: Sending cloudlet 0 to VM #0
+0.1: Broker: Sending cloudlet 1 to VM #1
+0.1: Broker: Sending cloudlet 2 to VM #0
+0.1: Broker: Sending cloudlet 3 to VM #1
+0.1: Broker: Sending cloudlet 4 to VM #0
+0.1: Broker: Sending cloudlet 5 to VM #1
+30.098: Broker: Cloudlet 0 received
+40.098: Broker: Cloudlet 2 received
+43.098: Broker: Cloudlet 4 received
+60.099000000000004: Broker: Cloudlet 1 received
+64.099: Broker: Cloudlet 5 received
+67.09899999999999: Broker: Cloudlet 3 received
+67.09899999999999: Broker: All Cloudlets executed. Finishing...
+67.09899999999999: Broker: Destroying VM #0
+67.09899999999999: Broker: Destroying VM #1
+Broker is shutting down...
+Simulation: No more future events
+CloudInformationService: Notify all CloudSim entities for shutting down.
+Datacenter_0 is shutting down...
+Broker is shutting down...
+Simulation completed.
+Simulation completed.
+
+========== FCFS OUTPUT ==========
+Cloudlet ID    VM ID    Finish Time
+0        0        30.098
+2        0        40.098
+4        0        43.098
+1        1        60.099000000000004
+5        1        64.099
+3        1        67.09899999999999
+pl3@pl3-HP-Pro-Tower-280-G9-PCI-Desktop-PC:~/cloudsim-4.0$ 
+
+

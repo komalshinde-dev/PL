@@ -1,0 +1,403 @@
+# Problem 3 — Effect of Activation Functions on Gradient Flow (Vanishing Gradient)
+
+## Objective
+
+This experiment demonstrates how gradients:
+
+* vanish
+* remain stable
+* explode
+
+across multiple neural network layers when using different activation functions.
+
+We compare:
+
+* Sigmoid
+* Tanh
+* ReLU
+
+This is one of the MOST IMPORTANT concepts in Deep Learning.
+
+---
+
+# Theory Behind the Experiment
+
+During backpropagation:
+
+[
+\frac{\partial L}{\partial w}
+]
+
+gradients are multiplied layer by layer.
+
+If derivatives are:
+
+* very small → gradients vanish
+* very large → gradients explode
+
+This affects training speed and learning quality.
+
+---
+
+# Fully Corrected + Commented Code
+
+```python id="xt2dxi"
+# =====================================================
+# EFFECT OF ACTIVATION FUNCTIONS ON GRADIENT FLOW
+# =====================================================
+
+# Import required libraries
+import numpy as np
+import matplotlib.pyplot as plt
+
+# -----------------------------------------------------
+# STEP 1: Define Activation Functions
+# -----------------------------------------------------
+
+# Sigmoid activation
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+# Derivative of Sigmoid
+def sigmoid_grad(x):
+    s = sigmoid(x)
+    return s * (1 - s)
+
+# Derivative of Tanh
+def tanh_grad(x):
+    return 1 - np.tanh(x)**2
+
+# Derivative of ReLU
+def relu_grad(x):
+    return (x > 0).astype(float)
+
+# -----------------------------------------------------
+# STEP 2: Define Network Depth
+# -----------------------------------------------------
+
+# Number of layers in the deep network
+layers = 10
+
+# Dictionary to store gradients
+grads = {
+    'Sigmoid': [],
+    'Tanh': [],
+    'ReLU': []
+}
+
+# Store derivative functions
+grad_fns = {
+    'Sigmoid': sigmoid_grad,
+    'Tanh': tanh_grad,
+    'ReLU': relu_grad
+}
+
+# -----------------------------------------------------
+# STEP 3: Simulate Gradient Flow
+# -----------------------------------------------------
+
+for name, gfn in grad_fns.items():
+
+    # Initial gradient value
+    g = 1.0
+
+    # Pass through each layer
+    for layer in range(layers):
+
+        # Random inputs for neurons
+        x = np.random.randn(100)
+
+        # Mean derivative magnitude
+        grad_mean = np.mean(np.abs(gfn(x)))
+
+        # Simulate backpropagation
+        g *= grad_mean
+
+        # Store gradient magnitude
+        grads[name].append(g)
+
+# -----------------------------------------------------
+# STEP 4: Plot Results
+# -----------------------------------------------------
+
+plt.figure(figsize=(10, 6))
+
+for name, g_list in grads.items():
+
+    plt.plot(
+        range(1, layers + 1),
+        g_list,
+        marker='o',
+        linewidth=2,
+        label=name
+    )
+
+# Labels
+plt.xlabel('Layer Depth')
+
+plt.ylabel('Gradient Magnitude')
+
+plt.title('Vanishing Gradient Across Layers')
+
+# Grid and legend
+plt.grid(True)
+
+plt.legend()
+
+# Show plot
+plt.show()
+```
+
+---
+
+# Expected Output Interpretation
+
+## Sigmoid
+
+Gradient decreases rapidly.
+
+Reason:
+[
+\sigma'(x) \leq 0.25
+]
+
+Repeated multiplication shrinks gradients exponentially.
+
+---
+
+## Tanh
+
+Performs better than Sigmoid but still gradually vanishes.
+
+---
+
+## ReLU
+
+Gradients remain stronger because derivative is:
+
+[
+1 \text{ for } x > 0
+]
+
+f'(x)=\begin{cases}1,&x>0\0,&x\le0\end{cases}
+
+---
+
+# Key Mathematical Concepts
+
+## Backpropagation Rule
+
+Gradient update:
+
+\frac{\partial L}{\partial w}=\frac{\partial L}{\partial a}\cdot\frac{\partial a}{\partial z}\cdot\frac{\partial z}{\partial w}
+
+---
+
+## Sigmoid Derivative
+
+\sigma'(x)=\sigma(x)(1-\sigma(x))
+
+Maximum value:
+[
+0.25
+]
+
+This causes vanishing gradients.
+
+---
+
+## Tanh Derivative
+
+\frac{d}{dx}\tanh(x)=1-\tanh^2(x)
+
+---
+
+# What Is Vanishing Gradient?
+
+When gradients become extremely small in deep networks.
+
+Effects:
+
+* slow training
+* poor learning
+* early layers stop updating
+
+---
+
+# What Is Exploding Gradient?
+
+When gradients become extremely large.
+
+Effects:
+
+* unstable training
+* huge weight updates
+* NaN loss values
+
+---
+
+# Why ReLU Became Popular
+
+Because it reduces vanishing gradients.
+
+Advantages:
+
+* faster training
+* sparse activation
+* computational efficiency
+
+---
+
+# Viva Questions + Answers
+
+## Q1. What is gradient flow?
+
+Flow of gradients from output layer back to earlier layers during backpropagation.
+
+---
+
+## Q2. What is vanishing gradient problem?
+
+When gradients shrink toward zero in deep networks.
+
+---
+
+## Q3. Why does Sigmoid cause vanishing gradients?
+
+Because its derivative is always less than or equal to 0.25.
+
+Repeated multiplication:
+[
+0.25 \times 0.25 \times 0.25 ...
+]
+
+becomes very small.
+
+---
+
+## Q4. Why is ReLU better for deep learning?
+
+Because:
+
+* derivative is 1 for positive inputs
+* gradients survive deeper layers
+
+---
+
+## Q5. What is dead neuron problem?
+
+In ReLU:
+
+* negative inputs give zero output
+* neuron may permanently stop learning
+
+---
+
+## Q6. Why is Tanh better than Sigmoid?
+
+Tanh is zero-centered:
+[
+(-1,1)
+]
+
+This improves optimization.
+
+---
+
+## Q7. What happens if gradients explode?
+
+Weights become excessively large causing unstable training.
+
+---
+
+## Q8. How can exploding gradients be prevented?
+
+Using:
+
+* gradient clipping
+* batch normalization
+* proper initialization
+
+---
+
+## Q9. Why are deep networks harder to train?
+
+Because gradients must travel through many layers.
+
+---
+
+## Q10. Which activation is most resistant to vanishing gradients?
+
+ReLU and its variants:
+
+* Leaky ReLU
+* ELU
+* SELU
+
+---
+
+# Important Practical Concepts
+
+| Activation | Gradient Behavior  | Problem       |
+| ---------- | ------------------ | ------------- |
+| Sigmoid    | Vanishes quickly   | Slow training |
+| Tanh       | Moderate vanishing | Saturation    |
+| ReLU       | Stable gradients   | Dead neurons  |
+
+---
+
+# Interview-Level Questions
+
+## Why do modern CNNs use ReLU?
+
+Because:
+
+* efficient computation
+* stable gradients
+* faster convergence
+
+---
+
+## Why was Sigmoid used historically?
+
+It resembles biological neuron firing probability.
+
+---
+
+## Why do transformers rarely use Sigmoid?
+
+Because:
+
+* poor gradient propagation
+* slower optimization
+
+Modern networks prefer:
+
+* ReLU
+* GELU
+* Swish
+
+---
+
+# Expected Graph Shape
+
+| Activation | Graph Trend             |
+| ---------- | ----------------------- |
+| Sigmoid    | Sharp exponential decay |
+| Tanh       | Slower decay            |
+| ReLU       | Nearly stable           |
+
+---
+
+# Conclusion
+
+This experiment proves:
+
+* activation functions strongly affect gradient propagation
+* Sigmoid suffers severe vanishing gradients
+* ReLU enables deep neural networks to train effectively
+
+This is one of the foundational reasons why:
+
+* deep CNNs became successful
+* modern AI systems use ReLU-family activations

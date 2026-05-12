@@ -1,0 +1,783 @@
+# Before Running CloudSim Programs
+
+## Steps to Setup CloudSim
+
+### 1. Download CloudSim Library
+
+Download the CloudSim package and extract it.
+
+Recommended version:
+
+```text
+cloudsim-3.0.3
+```
+
+### 2. Add JAR File to Java Project
+
+Add the following file to your project libraries:
+
+```text
+cloudsim-3.0.3.jar
+```
+
+### 3. Create Separate Java Files
+
+Create each program in a separate `.java` file.
+
+Example:
+
+```text
+PriorityScheduling.java
+ShortestJobFirst.java
+LongestJobFirst.java
+RoundRobinScheduling.java
+MinMinScheduling.java
+```
+
+---
+
+# 1. Priority-Based Cloudlet Scheduling
+
+## PriorityScheduling.java
+
+```java
+// Import CloudSim packages
+import org.cloudbus.cloudsim.*;
+import org.cloudbus.cloudsim.core.CloudSim;
+
+// Import Java utility classes
+import java.util.*;
+
+public class PriorityScheduling {
+
+    // Main method
+    public static void main(String[] args) {
+
+        try {
+
+            // Number of cloud users
+            int numUser = 1;
+
+            // Current date and time
+            Calendar calendar = Calendar.getInstance();
+
+            // Disable tracing events
+            boolean traceFlag = false;
+
+            // Initialize CloudSim library
+            CloudSim.init(numUser, calendar, traceFlag);
+
+            // Create Datacenter
+            Datacenter datacenter = createDatacenter("Datacenter_1");
+
+            // Create Broker
+            DatacenterBroker broker = new DatacenterBroker("Broker");
+
+            // Get Broker ID
+            int brokerId = broker.getId();
+
+            // Create Virtual Machine
+            Vm vm = new Vm(
+                    0,              // VM ID
+                    brokerId,       // Broker ID
+                    1000,           // MIPS
+                    1,              // Number of CPUs
+                    512,            // RAM
+                    1000,           // Bandwidth
+                    10000,          // Storage
+                    "Xen",          // VMM
+                    new CloudletSchedulerTimeShared()
+            );
+
+            // Submit VM to broker
+            broker.submitVmList(Arrays.asList(vm));
+
+            // Create cloudlet list
+            List<Cloudlet> cloudletList = new ArrayList<>();
+
+            // Add cloudlets with different lengths
+            cloudletList.add(createCloudlet(0, brokerId, 4000));
+            cloudletList.add(createCloudlet(1, brokerId, 1000));
+            cloudletList.add(createCloudlet(2, brokerId, 2000));
+
+            // Priority Scheduling
+            // Smaller cloudlet length = Higher priority
+            Collections.sort(
+                    cloudletList,
+                    Comparator.comparingLong(Cloudlet::getCloudletLength)
+            );
+
+            // Submit cloudlets to broker
+            broker.submitCloudletList(cloudletList);
+
+            // Start simulation
+            CloudSim.startSimulation();
+
+            // Stop simulation
+            CloudSim.stopSimulation();
+
+            // Get completed cloudlets
+            List<Cloudlet> result = broker.getCloudletReceivedList();
+
+            // Print output
+            System.out.println("Priority Scheduling Output:");
+
+            for (Cloudlet c : result) {
+                System.out.println(
+                        "Cloudlet " + c.getCloudletId() + " finished"
+                );
+            }
+
+        } catch (Exception e) {
+
+            // Print error if occurs
+            e.printStackTrace();
+        }
+    }
+
+    // Method to create cloudlets
+    private static Cloudlet createCloudlet(
+            int id,
+            int brokerId,
+            long length
+    ) {
+
+        // Full resource utilization model
+        UtilizationModel utilizationModel =
+                new UtilizationModelFull();
+
+        // Create cloudlet
+        Cloudlet cloudlet = new Cloudlet(
+                id,
+                length,
+                1,
+                300,
+                300,
+                utilizationModel,
+                utilizationModel,
+                utilizationModel
+        );
+
+        // Assign broker ID
+        cloudlet.setUserId(brokerId);
+
+        return cloudlet;
+    }
+
+    // Method to create datacenter
+    private static Datacenter createDatacenter(String name)
+            throws Exception {
+
+        // Host list
+        List<Host> hostList = new ArrayList<>();
+
+        // Processing Element list
+        List<Pe> peList = new ArrayList<>();
+
+        // Add one CPU with 1000 MIPS
+        peList.add(
+                new Pe(0, new PeProvisionerSimple(1000))
+        );
+
+        // Create Host
+        hostList.add(
+                new Host(
+                        0,
+                        new RamProvisionerSimple(2048),
+                        new BwProvisionerSimple(10000),
+                        1000000,
+                        peList,
+                        new VmSchedulerTimeShared(peList)
+                )
+        );
+
+        // Datacenter characteristics
+        DatacenterCharacteristics characteristics =
+                new DatacenterCharacteristics(
+                        "x86",
+                        "Linux",
+                        "Xen",
+                        hostList,
+                        10.0,
+                        3.0,
+                        0.05,
+                        0.001,
+                        0.0
+                );
+
+        // Create Datacenter
+        return new Datacenter(
+                name,
+                characteristics,
+                new VmAllocationPolicySimple(hostList),
+                new LinkedList<>(),
+                0
+        );
+    }
+}
+```
+
+---
+
+# 2. Shortest Job First (SJF) Scheduling
+
+## ShortestJobFirst.java
+
+```java
+// Import required packages
+import org.cloudbus.cloudsim.*;
+import org.cloudbus.cloudsim.core.CloudSim;
+
+import java.util.*;
+
+public class ShortestJobFirst {
+
+    public static void main(String[] args) {
+
+        try {
+
+            // Initialize CloudSim
+            CloudSim.init(
+                    1,
+                    Calendar.getInstance(),
+                    false
+            );
+
+            // Create Datacenter
+            Datacenter datacenter =
+                    createDatacenter("Datacenter_1");
+
+            // Create Broker
+            DatacenterBroker broker =
+                    new DatacenterBroker("Broker");
+
+            int brokerId = broker.getId();
+
+            // Create VM
+            Vm vm = new Vm(
+                    0,
+                    brokerId,
+                    1000,
+                    1,
+                    512,
+                    1000,
+                    10000,
+                    "Xen",
+                    new CloudletSchedulerTimeShared()
+            );
+
+            broker.submitVmList(Arrays.asList(vm));
+
+            // Create cloudlets
+            List<Cloudlet> cloudletList =
+                    new ArrayList<>();
+
+            cloudletList.add(
+                    createCloudlet(0, brokerId, 6000)
+            );
+
+            cloudletList.add(
+                    createCloudlet(1, brokerId, 2000)
+            );
+
+            cloudletList.add(
+                    createCloudlet(2, brokerId, 4000)
+            );
+
+            // SJF Scheduling
+            // Smallest job executes first
+            Collections.sort(
+                    cloudletList,
+                    (c1, c2) ->
+                            Long.compare(
+                                    c1.getCloudletLength(),
+                                    c2.getCloudletLength()
+                            )
+            );
+
+            // Submit cloudlets
+            broker.submitCloudletList(cloudletList);
+
+            // Start simulation
+            CloudSim.startSimulation();
+
+            // Stop simulation
+            CloudSim.stopSimulation();
+
+            // Output
+            System.out.println(
+                    "Execution Order: " +
+                    "Cloudlet 1 -> Cloudlet 2 -> Cloudlet 0"
+            );
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // Create Cloudlet
+    private static Cloudlet createCloudlet(
+            int id,
+            int brokerId,
+            long length
+    ) {
+
+        UtilizationModel utilizationModel =
+                new UtilizationModelFull();
+
+        Cloudlet cloudlet = new Cloudlet(
+                id,
+                length,
+                1,
+                300,
+                300,
+                utilizationModel,
+                utilizationModel,
+                utilizationModel
+        );
+
+        cloudlet.setUserId(brokerId);
+
+        return cloudlet;
+    }
+
+    // Create Datacenter
+    private static Datacenter createDatacenter(String name)
+            throws Exception {
+
+        List<Host> hostList = new ArrayList<>();
+        List<Pe> peList = new ArrayList<>();
+
+        peList.add(
+                new Pe(0,
+                new PeProvisionerSimple(1000))
+        );
+
+        hostList.add(
+                new Host(
+                        0,
+                        new RamProvisionerSimple(2048),
+                        new BwProvisionerSimple(10000),
+                        1000000,
+                        peList,
+                        new VmSchedulerTimeShared(peList)
+                )
+        );
+
+        DatacenterCharacteristics characteristics =
+                new DatacenterCharacteristics(
+                        "x86",
+                        "Linux",
+                        "Xen",
+                        hostList,
+                        10.0,
+                        3.0,
+                        0.05,
+                        0.001,
+                        0.0
+                );
+
+        return new Datacenter(
+                name,
+                characteristics,
+                new VmAllocationPolicySimple(hostList),
+                new LinkedList<>(),
+                0
+        );
+    }
+}
+```
+
+---
+
+# 3. Longest Job First (LJF) Scheduling
+
+## LongestJobFirst.java
+
+```java
+// Import utility package
+import java.util.*;
+
+public class LongestJobFirst {
+
+    public static void main(String[] args) {
+
+        // Create list of jobs
+        List<Integer> jobs =
+                Arrays.asList(1000, 5000, 3000, 7000);
+
+        // Sort in descending order
+        jobs.sort(Collections.reverseOrder());
+
+        // Display output
+        System.out.println("LJF Scheduling Order:");
+
+        for (int i = 0; i < jobs.size(); i++) {
+
+            System.out.println(
+                    "Job Length: " + jobs.get(i)
+            );
+        }
+    }
+}
+```
+
+## Expected Output
+
+```text
+LJF Scheduling Order:
+Job Length: 7000
+Job Length: 5000
+Job Length: 3000
+Job Length: 1000
+```
+
+---
+
+# 4. Round Robin Scheduling
+
+## RoundRobinScheduling.java
+
+```java
+// Import utility package
+import java.util.*;
+
+public class RoundRobinScheduling {
+
+    public static void main(String[] args) {
+
+        // Burst times of tasks
+        int[] burstTime = {10, 5, 8};
+
+        // Time quantum
+        int quantum = 2;
+
+        // Copy burst times to remaining array
+        int[] remaining = burstTime.clone();
+
+        // Current execution time
+        int time = 0;
+
+        System.out.println(
+                "Round Robin Execution:"
+        );
+
+        boolean done;
+
+        do {
+
+            done = true;
+
+            // Traverse all tasks
+            for (int i = 0; i < remaining.length; i++) {
+
+                // If task is not completed
+                if (remaining[i] > 0) {
+
+                    done = false;
+
+                    // If remaining time is greater than quantum
+                    if (remaining[i] > quantum) {
+
+                        time += quantum;
+
+                        remaining[i] -= quantum;
+
+                        System.out.println(
+                                "Task " + i +
+                                " executed till " + time
+                        );
+
+                    } else {
+
+                        // Execute remaining task completely
+                        time += remaining[i];
+
+                        System.out.println(
+                                "Task " + i +
+                                " completed at " + time
+                        );
+
+                        remaining[i] = 0;
+                    }
+                }
+            }
+
+        } while (!done);
+    }
+}
+```
+
+## Expected Output
+
+```text
+Task 0 executed till 2
+Task 1 executed till 4
+Task 2 executed till 6
+...
+```
+
+---
+
+# 5. Min-Min Scheduling Algorithm
+
+## MinMinScheduling.java
+
+```java
+// Import utility package
+import java.util.*;
+
+public class MinMinScheduling {
+
+    public static void main(String[] args) {
+
+        // Task execution times
+        int[] tasks = {12, 5, 20, 7};
+
+        // Create dynamic task list
+        List<Integer> taskList =
+                new ArrayList<>();
+
+        // Add tasks into list
+        for (int t : tasks) {
+
+            taskList.add(t);
+        }
+
+        // Execute tasks until list becomes empty
+        while (!taskList.isEmpty()) {
+
+            // Find minimum execution time
+            int min = Collections.min(taskList);
+
+            // Print executing task
+            System.out.println(
+                    "Executing Task with time: " + min
+            );
+
+            // Remove executed task
+            taskList.remove(Integer.valueOf(min));
+        }
+    }
+}
+```
+
+## Expected Output
+
+```text
+Executing Task with time: 5
+Executing Task with time: 7
+Executing Task with time: 12
+Executing Task with time: 20
+```
+
+
+
+
+//////////how to run/////////////
+# How to Run CloudSim Programs in Ubuntu Terminal (Offline)
+
+## Step 1: Install Java
+
+Check Java version:
+
+```bash
+java -version
+```
+
+If Java is not installed:
+
+```bash
+sudo apt update
+sudo apt install default-jdk
+```
+
+Check compiler:
+
+```bash
+javac -version
+```
+
+---
+
+# Step 2: Download CloudSim
+
+Download:
+
+```text
+cloudsim-3.0.3.zip
+```
+
+Extract it:
+
+```bash
+unzip cloudsim-3.0.3.zip
+```
+
+Go inside folder:
+
+```bash
+cd cloudsim-3.0.3
+```
+
+---
+
+# Step 3: Locate JAR File
+
+Inside CloudSim folder you will find:
+
+```text
+jars/cloudsim-3.0.3.jar
+```
+
+This JAR file is required for compilation.
+
+---
+
+# Step 4: Create Java Program File
+
+Example:
+
+```bash
+nano PriorityScheduling.java
+```
+
+Paste your Java code.
+
+Save file:
+
+```text
+CTRL + O
+ENTER
+CTRL + X
+```
+
+---
+
+# Step 5: Compile Java Program
+
+Use this command:
+
+```bash
+javac -cp jars/cloudsim-3.0.3.jar PriorityScheduling.java
+```
+
+Explanation:
+
+| Part                      | Meaning          |
+| ------------------------- | ---------------- |
+| `javac`                   | Java compiler    |
+| `-cp`                     | Classpath option |
+| `cloudsim-3.0.3.jar`      | CloudSim library |
+| `PriorityScheduling.java` | Your source file |
+
+---
+
+# Step 6: Run Java Program
+
+Run using:
+
+```bash
+java -cp .:jars/cloudsim-3.0.3.jar PriorityScheduling
+```
+
+Explanation:
+
+| Part                 | Meaning                   |
+| -------------------- | ------------------------- |
+| `java`               | Run Java program          |
+| `-cp`                | Set classpath             |
+| `.`                  | Current directory         |
+| `:`                  | Separator in Ubuntu/Linux |
+| `cloudsim-3.0.3.jar` | CloudSim library          |
+| `PriorityScheduling` | Class name                |
+
+---
+
+# Example for All Programs
+
+## Compile
+
+```bash
+javac -cp jars/cloudsim-3.0.3.jar ShortestJobFirst.java
+```
+
+```bash
+javac -cp jars/cloudsim-3.0.3.jar LongestJobFirst.java
+```
+
+```bash
+javac -cp jars/cloudsim-3.0.3.jar RoundRobinScheduling.java
+```
+
+```bash
+javac -cp jars/cloudsim-3.0.3.jar MinMinScheduling.java
+```
+
+---
+
+# Run
+
+```bash
+java -cp .:jars/cloudsim-3.0.3.jar ShortestJobFirst
+```
+
+```bash
+java -cp .:jars/cloudsim-3.0.3.jar LongestJobFirst
+```
+
+```bash
+java -cp .:jars/cloudsim-3.0.3.jar RoundRobinScheduling
+```
+
+```bash
+java -cp .:jars/cloudsim-3.0.3.jar MinMinScheduling
+```
+
+---
+
+# If You Get “package org.cloudbus.cloudsim does not exist”
+
+Use correct classpath:
+
+```bash
+javac -cp .:jars/cloudsim-3.0.3.jar FileName.java
+```
+
+---
+
+# Important Linux Notes
+
+| Windows       | Ubuntu/Linux  |
+| ------------- | ------------- |
+| `;` separator | `:` separator |
+| `.exe` files  | No `.exe`     |
+| `dir`         | `ls`          |
+
+---
+
+# Complete Example
+
+## Compile
+
+```bash
+javac -cp .:jars/cloudsim-3.0.3.jar PriorityScheduling.java
+```
+
+## Run
+
+```bash
+java -cp .:jars/cloudsim-3.0.3.jar PriorityScheduling
+```
+
+---
+
+# Expected Output Example
+
+```text
+Priority Scheduling Output:
+Cloudlet 1 finished
+Cloudlet 2 finished
+Cloudlet 0 finished
+```

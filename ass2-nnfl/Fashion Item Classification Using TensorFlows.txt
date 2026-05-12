@@ -1,0 +1,539 @@
+# Fashion Item Classification Using TensorFlow
+
+## Aim
+
+To build a Neural Network using TensorFlow for classifying fashion items from the Fashion-MNIST dataset.
+
+The model classifies fashion products such as:
+
+* Shirt
+* Shoe
+* Bag
+* Dress
+* Trouser
+  etc.
+
+The program demonstrates:
+
+* Forward Propagation
+* Loss Calculation
+* Backpropagation
+* Weight Optimization
+
+---
+
+# Fully Commented Program
+
+```python
+# --------------------------------------------------
+# IMPORT REQUIRED LIBRARIES
+# --------------------------------------------------
+
+import tensorflow as tf
+
+from tensorflow.keras.datasets import fashion_mnist
+from tensorflow.keras.utils import to_categorical
+
+
+# --------------------------------------------------
+# STEP 1 : LOAD DATASET
+# --------------------------------------------------
+
+# Load Fashion-MNIST dataset
+(x_train, y_train), (x_test, y_test) = fashion_mnist.load_data()
+
+
+# --------------------------------------------------
+# STEP 2 : PREPROCESSING
+# --------------------------------------------------
+
+# Original image size = 28 x 28
+# Neural networks require 1D input
+# Convert 28x28 images into 784-dimensional vectors
+
+x_train = x_train.reshape(-1, 784) / 255.0
+x_test = x_test.reshape(-1, 784) / 255.0
+
+# Normalize pixel values from:
+# 0-255 -> 0-1
+
+
+# --------------------------------------------------
+# STEP 3 : ONE-HOT ENCODING
+# --------------------------------------------------
+
+# Convert labels into categorical format
+
+# Example:
+# 2 -> [0 0 1 0 0 0 0 0 0 0]
+
+y_train = to_categorical(y_train, 10)
+y_test = to_categorical(y_test, 10)
+
+
+# --------------------------------------------------
+# STEP 4 : DEFINE NEURAL NETWORK
+# --------------------------------------------------
+
+model = tf.keras.Sequential([
+
+    # First hidden layer
+    tf.keras.layers.Dense(
+        128,
+        activation='relu',
+        input_shape=(784,)
+    ),
+
+    # Second hidden layer
+    tf.keras.layers.Dense(
+        64,
+        activation='relu'
+    ),
+
+    # Output layer
+    tf.keras.layers.Dense(
+        10,
+        activation='softmax'
+    )
+])
+
+
+# --------------------------------------------------
+# STEP 5 : COMPILE MODEL
+# --------------------------------------------------
+
+model.compile(
+    optimizer='adam',
+    loss='categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+
+# --------------------------------------------------
+# STEP 6 : TRAIN MODEL
+# --------------------------------------------------
+
+model.fit(
+    x_train,
+    y_train,
+    epochs=5,
+    batch_size=64
+)
+
+# During training:
+# 1. Forward propagation occurs
+# 2. Loss is calculated
+# 3. Backpropagation updates weights
+
+
+# --------------------------------------------------
+# STEP 7 : EVALUATE MODEL
+# --------------------------------------------------
+
+loss, accuracy = model.evaluate(x_test, y_test)
+
+print("Accuracy:", accuracy)
+```
+
+---
+
+# Dataset Information
+
+Fashion-MNIST dataset contains:
+
+* 60,000 training images
+* 10,000 testing images
+* 10 fashion categories
+
+Image size:
+
+* 28 × 28 grayscale images
+
+Classes include:
+
+* T-shirt/top
+* Trouser
+* Pullover
+* Dress
+* Coat
+* Sandal
+* Shirt
+* Sneaker
+* Bag
+* Ankle boot
+
+---
+
+# Explanation of Each Step
+
+---
+
+# 1. Loading Dataset
+
+```python
+fashion_mnist.load_data()
+```
+
+Loads training and testing images.
+
+---
+
+# 2. Reshaping Images
+
+Original shape:
+
+28 × 28
+
+Neural networks require:
+
+1D vector input
+
+So:
+
+28 × 28 = 784
+
+```python
+reshape(-1, 784)
+```
+
+---
+
+# 3. Normalization
+
+```python
+/255.0
+```
+
+Converts pixel values:
+
+0–255 → 0–1
+
+Benefits:
+
+* Faster training
+* Better convergence
+* Stable learning
+
+---
+
+# 4. One-Hot Encoding
+
+```python
+to_categorical()
+```
+
+Converts labels into categorical vectors.
+
+Example:
+
+| Label | Encoded Form          |
+| ----- | --------------------- |
+| 0     | [1 0 0 0 0 0 0 0 0 0] |
+| 3     | [0 0 0 1 0 0 0 0 0 0] |
+
+---
+
+# 5. Neural Network Architecture
+
+## Input Layer
+
+784 neurons
+
+## Hidden Layer 1
+
+128 neurons + ReLU
+
+## Hidden Layer 2
+
+64 neurons + ReLU
+
+## Output Layer
+
+10 neurons + Softmax
+
+---
+
+# 6. Forward Propagation
+
+Input passes through layers to generate predictions.
+
+Flow:
+
+Input → Hidden Layer → Output Layer
+
+Implemented automatically during:
+
+```python
+model.fit()
+```
+
+---
+
+# 7. Activation Functions
+
+## ReLU
+
+Formula:
+
+f(x) = max(0, x)
+
+Advantages:
+
+* Fast computation
+* Helps deep learning
+* Prevents vanishing gradient
+
+---
+
+## Softmax
+
+Converts outputs into probabilities.
+
+Example:
+
+[2.5, 1.2, 0.3]
+
+becomes:
+
+[0.72, 0.20, 0.08]
+
+Highest probability is selected.
+
+---
+
+# 8. Loss Function
+
+```python
+loss='categorical_crossentropy'
+```
+
+Used for multiclass classification.
+
+Measures error between:
+
+* Predicted outputs
+* Actual outputs
+
+---
+
+# 9. Backpropagation
+
+During training:
+
+* Error is calculated
+* Gradients are computed
+* Weights are updated
+
+This process is called backpropagation.
+
+---
+
+# 10. Optimizer
+
+```python
+optimizer='adam'
+```
+
+Adam optimizer:
+
+* Fast
+* Efficient
+* Adaptive learning rate
+
+---
+
+# Important Viva Questions with Answers
+
+---
+
+## Q1. What is Fashion-MNIST?
+
+Fashion-MNIST is a dataset of fashion product images used for image classification.
+
+---
+
+## Q2. What type of problem is this?
+
+It is a multiclass classification problem.
+
+---
+
+## Q3. Why reshape images?
+
+Neural networks require 1D vector inputs.
+
+28 × 28 images are converted into 784-dimensional vectors.
+
+---
+
+## Q4. Why normalize data?
+
+Normalization:
+
+* Speeds up training
+* Improves convergence
+* Stabilizes learning
+
+---
+
+## Q5. What is one-hot encoding?
+
+Converting labels into binary categorical vectors.
+
+---
+
+## Q6. Why use Softmax activation?
+
+Softmax converts outputs into probabilities for multiple classes.
+
+---
+
+## Q7. Why use categorical_crossentropy?
+
+Because the dataset has multiple output classes.
+
+---
+
+## Q8. What is Forward Propagation?
+
+Passing input through the network to generate predictions.
+
+---
+
+## Q9. What is Backpropagation?
+
+Updating weights using gradients to reduce error.
+
+---
+
+## Q10. What is ReLU?
+
+ReLU is an activation function:
+
+f(x) = max(0, x)
+
+---
+
+## Q11. What is Epoch?
+
+One complete pass through the training dataset.
+
+---
+
+## Q12. What is Batch Size?
+
+Number of samples processed before updating weights.
+
+---
+
+## Q13. What is Accuracy?
+
+Accuracy measures correct predictions.
+
+Formula:
+
+Accuracy = Correct Predictions / Total Predictions
+
+---
+
+## Q14. What is TensorFlow?
+
+TensorFlow is an open-source deep learning framework developed by Google.
+
+---
+
+## Q15. What is a Neural Network?
+
+A computational model inspired by the human brain.
+
+---
+
+## Q16. What is an Optimizer?
+
+Optimizer updates weights to minimize loss.
+
+---
+
+## Q17. What is Overfitting?
+
+Model performs well on training data but poorly on testing data.
+
+---
+
+## Q18. What is Underfitting?
+
+Model fails to learn patterns properly.
+
+---
+
+## Q19. Why use Adam optimizer?
+
+Adam:
+
+* Fast convergence
+* Adaptive learning rate
+* Efficient optimization
+
+---
+
+## Q20. Difference between MNIST and Fashion-MNIST?
+
+| MNIST          | Fashion-MNIST        |
+| -------------- | -------------------- |
+| Digit images   | Fashion item images  |
+| Easier dataset | More complex dataset |
+
+---
+
+# Expected Output
+
+```python
+Epoch 1/5
+...
+Epoch 5/5
+
+Accuracy: 0.88
+```
+
+Accuracy may vary slightly each run.
+
+---
+
+# How to Run in Jupyter Notebook
+
+## Cell 1
+
+Import libraries
+
+## Cell 2
+
+Load and preprocess dataset
+
+## Cell 3
+
+Define neural network
+
+## Cell 4
+
+Compile model
+
+## Cell 5
+
+Train model
+
+## Cell 6
+
+Evaluate model
+
+---
+
+# Conclusion
+
+The Neural Network successfully classifies fashion items using:
+
+* Forward propagation
+* Loss calculation
+* Backpropagation
+* Weight optimization
+
+using the TensorFlow deep learning framework.

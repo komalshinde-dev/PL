@@ -1,0 +1,575 @@
+# Problem 1 — Basic Activation Function Visualizer
+
+## Objective
+
+In this experiment, we:
+
+1. Generate input values from:
+   [
+   -10 \text{ to } 10
+   ]
+2. Plot 6 common activation functions:
+
+* Sigmoid
+* Tanh
+* ReLU
+* Leaky ReLU
+* ELU
+* Softplus
+
+3. Plot their derivatives
+4. Compare their behavior visually
+
+This experiment helps understand:
+
+* activation ranges
+* gradient behavior
+* saturation
+* nonlinear learning
+
+---
+
+# Why Are Activation Functions Important?
+
+Without activation functions:
+
+* neural networks become linear models
+* they cannot learn complex patterns
+
+Activation functions introduce:
+[
+\text{Nonlinearity}
+]
+
+which enables deep learning.
+
+---
+
+# Fully Corrected + Commented Code
+
+```python id="v7m2qf"
+# ==========================================================
+# BASIC ACTIVATION FUNCTION VISUALIZER
+# ==========================================================
+
+# Import required libraries
+import numpy as np
+import matplotlib.pyplot as plt
+
+# ----------------------------------------------------------
+# STEP 1: Generate Input Values
+# ----------------------------------------------------------
+
+# Generate values from -10 to 10
+x = np.linspace(-10, 10, 500)
+
+# ----------------------------------------------------------
+# STEP 2: Define Activation Functions
+# ----------------------------------------------------------
+
+# ---------------- SIGMOID ----------------
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+# Derivative of Sigmoid
+def sigmoid_derivative(x):
+
+    s = sigmoid(x)
+
+    return s * (1 - s)
+
+# ---------------- TANH ----------------
+
+def tanh(x):
+    return np.tanh(x)
+
+# Derivative of Tanh
+def tanh_derivative(x):
+
+    return 1 - np.tanh(x)**2
+
+# ---------------- RELU ----------------
+
+def relu(x):
+    return np.maximum(0, x)
+
+# Derivative of ReLU
+def relu_derivative(x):
+
+    return np.where(x > 0, 1, 0)
+
+# ---------------- LEAKY RELU ----------------
+
+def leaky_relu(x, alpha=0.1):
+
+    return np.where(x > 0, x, alpha * x)
+
+# Derivative of Leaky ReLU
+def leaky_relu_derivative(x, alpha=0.1):
+
+    return np.where(x > 0, 1, alpha)
+
+# ---------------- ELU ----------------
+
+def elu(x, alpha=1.0):
+
+    return np.where(x > 0, x, alpha * (np.exp(x) - 1))
+
+# Derivative of ELU
+def elu_derivative(x, alpha=1.0):
+
+    return np.where(x > 0, 1, alpha * np.exp(x))
+
+# ---------------- SOFTPLUS ----------------
+
+def softplus(x):
+
+    return np.log1p(np.exp(x))
+
+# Derivative of Softplus
+def softplus_derivative(x):
+
+    return sigmoid(x)
+
+# ----------------------------------------------------------
+# STEP 3: Store Functions in a List
+# ----------------------------------------------------------
+
+functions = [
+
+    (sigmoid, sigmoid_derivative, 'Sigmoid'),
+
+    (tanh, tanh_derivative, 'Tanh'),
+
+    (relu, relu_derivative, 'ReLU'),
+
+    (leaky_relu, leaky_relu_derivative, 'Leaky ReLU'),
+
+    (elu, elu_derivative, 'ELU'),
+
+    (softplus, softplus_derivative, 'Softplus')
+]
+
+# ----------------------------------------------------------
+# STEP 4: Create Subplots
+# ----------------------------------------------------------
+
+fig, axes = plt.subplots(
+
+    2,
+    3,
+
+    figsize=(16, 10)
+)
+
+# ----------------------------------------------------------
+# STEP 5: Plot Functions and Derivatives
+# ----------------------------------------------------------
+
+for ax, (fn, dfn, name) in zip(axes.flat, functions):
+
+    # Compute activation output
+    y = fn(x)
+
+    # Compute derivative
+    dy = dfn(x)
+
+    # Plot activation function
+    ax.plot(
+
+        x,
+        y,
+
+        label='Function',
+
+        color='blue',
+
+        linewidth=2
+    )
+
+    # Plot derivative
+    ax.plot(
+
+        x,
+        dy,
+
+        label='Derivative',
+
+        color='red',
+
+        linestyle='--'
+    )
+
+    # Draw X-axis and Y-axis
+    ax.axhline(
+
+        0,
+
+        color='black',
+
+        linewidth=0.5
+    )
+
+    ax.axvline(
+
+        0,
+
+        color='black',
+
+        linewidth=0.5
+    )
+
+    # Add title
+    ax.set_title(name)
+
+    # Add legend
+    ax.legend()
+
+    # Add grid
+    ax.grid(True)
+
+# ----------------------------------------------------------
+# STEP 6: Adjust Layout
+# ----------------------------------------------------------
+
+plt.tight_layout()
+
+# ----------------------------------------------------------
+# STEP 7: Show Plot
+# ----------------------------------------------------------
+
+plt.show()
+```
+
+---
+
+# Expected Output
+
+You will see:
+
+* 6 subplots
+* each subplot contains:
+
+  * activation curve
+  * derivative curve
+
+---
+
+# Activation Function Interpretation
+
+---
+
+# 1. Sigmoid
+
+Formula:
+
+\sigma(x)=\frac{1}{1+e^{-x}}
+
+Range:
+[
+(0,1)
+]
+
+Properties:
+
+* smooth
+* probability-like output
+* suffers vanishing gradients
+
+---
+
+# 2. Tanh
+
+Formula:
+
+\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}
+
+Range:
+[
+(-1,1)
+]
+
+Properties:
+
+* zero-centered
+* better than sigmoid
+* still saturates
+
+---
+
+# 3. ReLU
+
+Formula:
+
+f(x)=\max(0,x)
+
+Properties:
+
+* fast
+* sparse activations
+* most widely used
+
+Problem:
+
+* dead neurons
+
+---
+
+# 4. Leaky ReLU
+
+Formula:
+
+f(x)=\begin{cases}x,&x>0\\alpha x,&x\le0\end{cases}
+
+Properties:
+
+* fixes dead neuron problem
+* allows small negative gradients
+
+---
+
+# 5. ELU
+
+Formula:
+
+ELU(x)=\begin{cases}x,&x>0\\alpha(e^x-1),&x\le0\end{cases}
+
+Properties:
+
+* smooth negative outputs
+* better gradient flow
+
+---
+
+# 6. Softplus
+
+Formula:
+
+genui{"math_block_widget_always_prefetch_v2":{"content":"f(x)=\log(1+e^x)"}}
+
+Properties:
+
+* smooth ReLU
+* differentiable everywhere
+
+---
+
+# Why Plot Derivatives?
+
+Derivatives determine:
+
+* gradient flow
+* learning speed
+* backpropagation behavior
+
+---
+
+# What Is Vanishing Gradient?
+
+When derivatives become very small:
+[
+0.00001
+]
+
+learning slows dramatically.
+
+Common in:
+
+* Sigmoid
+* Tanh
+
+---
+
+# What Is Dead Neuron Problem?
+
+In ReLU:
+
+* negative inputs give:
+  [
+  0
+  ]
+* neurons may stop learning permanently
+
+---
+
+# Viva Questions + Answers
+
+## Q1. What is an activation function?
+
+A mathematical function introducing nonlinearity into neural networks.
+
+---
+
+## Q2. Why are activation functions necessary?
+
+Without them:
+
+* neural networks behave like linear regression.
+
+---
+
+## Q3. What is the range of Sigmoid?
+
+[
+0 \text{ to } 1
+]
+
+---
+
+## Q4. Why does Sigmoid suffer from vanishing gradients?
+
+Its derivative is very small for large positive/negative values.
+
+---
+
+## Q5. Why is Tanh preferred over Sigmoid?
+
+Because Tanh is zero-centered.
+
+Range:
+[
+-1 \text{ to } 1
+]
+
+---
+
+## Q6. What is ReLU?
+
+Rectified Linear Unit.
+
+Outputs:
+
+* positive input → same value
+* negative input → zero
+
+---
+
+## Q7. What is the dead neuron problem?
+
+ReLU neurons may permanently output zero.
+
+---
+
+## Q8. Why is Leaky ReLU better than ReLU?
+
+It allows small gradients for negative inputs.
+
+---
+
+## Q9. Why is Softplus called smooth ReLU?
+
+Because it approximates ReLU smoothly without sharp corners.
+
+---
+
+## Q10. Which activation is most commonly used today?
+
+ReLU and its variants.
+
+---
+
+# Advanced Viva Questions
+
+## Why are nonlinear activations important?
+
+They allow networks to learn:
+
+* curves
+* patterns
+* complex decision boundaries
+
+---
+
+## Why are derivatives important in deep learning?
+
+Backpropagation uses derivatives to update weights.
+
+---
+
+## Why do deep networks prefer ReLU-family activations?
+
+Because gradients remain stronger.
+
+---
+
+# Common Errors in Jupyter
+
+## Error 1
+
+```python id="6q0ocd"
+ModuleNotFoundError
+```
+
+Fix:
+
+```python id="fif8y4"
+pip install numpy matplotlib
+```
+
+---
+
+## Error 2
+
+```python id="94ht4p"
+overflow encountered in exp
+```
+
+Usually harmless for large values.
+
+Optional safer version:
+
+```python id="5rz43h"
+np.exp(np.clip(x, -100, 100))
+```
+
+---
+
+# Real-World Applications
+
+Activation functions are used in:
+
+* CNNs
+* Transformers
+* GANs
+* RNNs
+* recommendation systems
+* speech recognition
+* medical AI
+
+---
+
+# Important Interview Concept
+
+## Difference Between Linear and Nonlinear Activation
+
+| Linear                        | Nonlinear               |
+| ----------------------------- | ----------------------- |
+| Cannot learn complex patterns | Learns complex patterns |
+| Simple mapping                | Powerful representation |
+
+---
+
+# Comparison Table
+
+| Activation | Range  | Main Advantage     | Main Problem         |
+| ---------- | ------ | ------------------ | -------------------- |
+| Sigmoid    | (0,1)  | Smooth             | Vanishing gradient   |
+| Tanh       | (-1,1) | Zero-centered      | Saturation           |
+| ReLU       | [0,∞)  | Fast               | Dead neurons         |
+| Leaky ReLU | (-∞,∞) | Fixes dead neurons | Small negative slope |
+| ELU        | (-α,∞) | Smooth negatives   | More computation     |
+| Softplus   | (0,∞)  | Smooth ReLU        | Slower               |
+
+---
+
+# Conclusion
+
+This experiment demonstrates:
+
+* behavior of major activation functions
+* gradient characteristics
+* saturation effects
+* importance of nonlinear transformations
+
+It is one of the MOST IMPORTANT foundational practicals in deep learning and neural networks.

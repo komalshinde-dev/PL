@@ -1,0 +1,365 @@
+# Problem 2 — Activation Functions on Real Data Distribution
+
+## Objective
+
+In this experiment, we:
+
+1. Load the Iris dataset
+2. Extract the **petal length** feature
+3. Normalize the data between `-1` and `1`
+4. Apply different activation functions
+5. Compare how each activation transforms the data distribution using histograms
+
+This helps visualize:
+
+* squashing effects
+* nonlinear transformations
+* activation output ranges
+
+---
+
+# Fully Corrected + Commented Code
+
+```python id="kk7yrx"
+# ============================================
+# ACTIVATION FUNCTIONS ON REAL DATA DISTRIBUTION
+# ============================================
+
+# Import required libraries
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Import Iris dataset
+from sklearn.datasets import load_iris
+
+# Import MinMaxScaler for normalization
+from sklearn.preprocessing import MinMaxScaler
+
+# --------------------------------------------
+# STEP 1: Load Iris Dataset
+# --------------------------------------------
+
+iris = load_iris()
+
+# Extract only petal length feature
+# Column index 2 = petal length
+X = iris.data[:, 2].reshape(-1, 1)
+
+# --------------------------------------------
+# STEP 2: Normalize Data
+# --------------------------------------------
+
+# Scale data between -1 and 1
+scaler = MinMaxScaler(feature_range=(-1, 1))
+
+# Fit and transform data
+x = scaler.fit_transform(X).flatten()
+
+# --------------------------------------------
+# STEP 3: Define Activation Functions
+# --------------------------------------------
+
+activations = {
+
+    # Sigmoid Activation
+    'Sigmoid': lambda x: 1 / (1 + np.exp(-x)),
+
+    # Tanh Activation
+    'Tanh': np.tanh,
+
+    # ReLU Activation
+    'ReLU': lambda x: np.maximum(0, x),
+
+    # ELU Activation
+    'ELU': lambda x: np.where(x > 0, x, np.exp(x) - 1),
+
+    # Softplus Activation
+    'Softplus': lambda x: np.log1p(np.exp(x))
+}
+
+# --------------------------------------------
+# STEP 4: Create Subplots
+# --------------------------------------------
+
+fig, axes = plt.subplots(2, 3, figsize=(16, 10))
+
+# --------------------------------------------
+# STEP 5: Plot Original Distribution
+# --------------------------------------------
+
+axes[0, 0].hist(x, bins=20, color='gray', edgecolor='black')
+
+axes[0, 0].set_title('Original Normalized Data')
+
+axes[0, 0].set_xlabel('Feature Value')
+
+axes[0, 0].set_ylabel('Frequency')
+
+# --------------------------------------------
+# STEP 6: Apply Activation Functions
+# --------------------------------------------
+
+# Skip first subplot because original data is already plotted
+for ax, (name, fn) in zip(axes.flat[1:], activations.items()):
+
+    # Apply activation function
+    transformed = fn(x)
+
+    # Plot histogram
+    ax.hist(transformed, bins=20, edgecolor='black')
+
+    # Set title
+    ax.set_title(f'After {name}')
+
+    # Axis labels
+    ax.set_xlabel('Transformed Value')
+    ax.set_ylabel('Frequency')
+
+# --------------------------------------------
+# STEP 7: Adjust Layout
+# --------------------------------------------
+
+plt.tight_layout()
+
+# --------------------------------------------
+# STEP 8: Show Plot
+# --------------------------------------------
+
+plt.show()
+```
+
+---
+
+# What You Will Observe
+
+| Activation | Observation                       |
+| ---------- | --------------------------------- |
+| Sigmoid    | Compresses values between 0 and 1 |
+| Tanh       | Compresses between -1 and 1       |
+| ReLU       | Removes negative values           |
+| ELU        | Keeps small negative outputs      |
+| Softplus   | Smooth version of ReLU            |
+
+---
+
+# Mathematical Formulas
+
+## Sigmoid
+
+\sigma(x)=\frac{1}{1+e^{-x}}
+
+Range:
+[
+(0,1)
+]
+
+---
+
+## Tanh
+
+\tanh(x)=\frac{e^x-e^{-x}}{e^x+e^{-x}}
+
+Range:
+[
+(-1,1)
+]
+
+---
+
+## ReLU
+
+f(x)=\max(0,x)
+
+---
+
+## Softplus
+
+genui{"math_block_widget_always_prefetch_v2":{"content":"f(x)=\log(1+e^x)"}}
+
+---
+
+# Viva Questions with Answers
+
+## Q1. Why do we normalize data before applying activation functions?
+
+Normalization:
+
+* stabilizes learning
+* prevents exploding values
+* improves convergence speed
+
+---
+
+## Q2. Why is petal length used?
+
+Petal length is:
+
+* continuous numerical data
+* useful for observing transformations clearly
+
+---
+
+## Q3. Why use histograms?
+
+Histograms help visualize:
+
+* data distribution
+* skewness
+* spread of transformed outputs
+
+---
+
+## Q4. What happens to negative values in ReLU?
+
+Negative values become zero.
+
+Example:
+
+[
+f(-5)=0
+]
+
+---
+
+## Q5. Which activation squashes data the most?
+
+Sigmoid strongly compresses values into:
+[
+0 \text{ to } 1
+]
+
+---
+
+## Q6. Why is Softplus called smooth ReLU?
+
+Because:
+
+* ReLU has a sharp corner at 0
+* Softplus changes smoothly
+
+---
+
+## Q7. Which activation keeps negative information?
+
+* Tanh
+* ELU
+
+ReLU removes all negatives.
+
+---
+
+## Q8. Why is Tanh preferred over Sigmoid sometimes?
+
+Because Tanh is zero-centered.
+
+Range:
+[
+-1 \text{ to } 1
+]
+
+This improves optimization.
+
+---
+
+## Q9. What is feature scaling?
+
+Transforming features into a fixed range for stable ML training.
+
+---
+
+## Q10. Which activation is most biologically inspired?
+
+Sigmoid was originally inspired by neuron firing behavior.
+
+---
+
+# Expected Output Interpretation
+
+### Original Distribution
+
+Shows actual normalized petal length values.
+
+### Sigmoid Output
+
+Most values shift near:
+[
+0.3 \text{ to } 0.8
+]
+
+### Tanh Output
+
+Values spread around zero.
+
+### ReLU Output
+
+All negative values disappear.
+
+### ELU Output
+
+Negative values remain but smoothly compressed.
+
+### Softplus Output
+
+Behaves similarly to ReLU but smoother.
+
+---
+
+# Common Errors in Jupyter
+
+## Error 1
+
+```python id="3qjn8q"
+ModuleNotFoundError
+```
+
+Fix:
+
+```python id="cyh5hx"
+pip install scikit-learn matplotlib numpy
+```
+
+---
+
+## Error 2
+
+```python id="o8wy0s"
+AttributeError: 'numpy.ndarray' object has no attribute 'flatten'
+```
+
+Usually typo issue.
+
+Correct:
+
+```python id="e53qqd"
+.flatten()
+```
+
+---
+
+# Important Viva Summary
+
+| Activation | Range  | Main Advantage     | Main Problem       |
+| ---------- | ------ | ------------------ | ------------------ |
+| Sigmoid    | (0,1)  | Probability output | Vanishing gradient |
+| Tanh       | (-1,1) | Zero-centered      | Saturation         |
+| ReLU       | [0,∞)  | Fast training      | Dead neurons       |
+| ELU        | (-α,∞) | Smooth negatives   | Slightly expensive |
+| Softplus   | (0,∞)  | Smooth ReLU        | Slower             |
+
+---
+
+# Conclusion
+
+This experiment demonstrates:
+
+* how activations reshape data
+* nonlinear transformations
+* compression/saturation effects
+* why activation choice matters in neural networks
+
+It is an excellent practical for:
+
+* ANN lab
+* Deep Learning practicals
+* viva demonstrations
+* activation function comparison studies

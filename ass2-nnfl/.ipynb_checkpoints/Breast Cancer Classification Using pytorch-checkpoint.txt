@@ -1,0 +1,596 @@
+# Breast Cancer Classification Using PyTorch
+
+## Aim
+
+To build a Neural Network using PyTorch for binary classification of breast cancer tumors as:
+
+* Malignant (Cancerous)
+* Benign (Non-cancerous)
+
+The program demonstrates:
+
+* Forward Propagation
+* Loss Calculation
+* Backpropagation
+* Weight Update
+
+---
+
+# Fully Commented Program
+
+```python
+# --------------------------------------------------
+# IMPORT REQUIRED LIBRARIES
+# --------------------------------------------------
+
+import torch
+import torch.nn as nn
+import torch.optim as optim
+
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+
+# --------------------------------------------------
+# STEP 1 : LOAD DATASET
+# --------------------------------------------------
+
+# Load breast cancer dataset from sklearn
+cancer = load_breast_cancer()
+
+# Input features
+X = cancer.data
+
+# Output labels
+# 0 -> malignant
+# 1 -> benign
+Y = cancer.target
+
+
+# --------------------------------------------------
+# STEP 2 : NORMALIZE DATA
+# --------------------------------------------------
+
+# StandardScaler converts data into standard form
+# Mean = 0
+# Standard deviation = 1
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+
+
+# --------------------------------------------------
+# STEP 3 : SPLIT DATASET
+# --------------------------------------------------
+
+# 80% training data
+# 20% testing data
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    Y,
+    test_size=0.2,
+    random_state=42
+)
+
+
+# --------------------------------------------------
+# STEP 4 : CONVERT NUMPY ARRAYS TO TENSORS
+# --------------------------------------------------
+
+# PyTorch works with tensors
+
+X_train = torch.tensor(X_train, dtype=torch.float32)
+y_train = torch.tensor(y_train, dtype=torch.float32).view(-1, 1)
+
+X_test = torch.tensor(X_test, dtype=torch.float32)
+y_test = torch.tensor(y_test, dtype=torch.float32).view(-1, 1)
+
+
+# --------------------------------------------------
+# STEP 5 : DEFINE NEURAL NETWORK
+# --------------------------------------------------
+
+class NeuralNet(nn.Module):
+
+    def __init__(self):
+        super(NeuralNet, self).__init__()
+
+        # First fully connected layer
+        # Input = 30 features
+        # Output = 16 neurons
+        self.fc1 = nn.Linear(30, 16)
+
+        # ReLU activation function
+        self.relu = nn.ReLU()
+
+        # Output layer
+        # Input = 16
+        # Output = 1
+        self.fc2 = nn.Linear(16, 1)
+
+        # Sigmoid activation for binary classification
+        self.sigmoid = nn.Sigmoid()
+
+
+    # Forward propagation
+    def forward(self, x):
+
+        # Pass input through first layer
+        x = self.fc1(x)
+
+        # Apply activation function
+        x = self.relu(x)
+
+        # Pass through output layer
+        x = self.fc2(x)
+
+        # Convert output into probability
+        x = self.sigmoid(x)
+
+        return x
+
+
+# Create model object
+model = NeuralNet()
+
+
+# --------------------------------------------------
+# STEP 6 : DEFINE LOSS FUNCTION AND OPTIMIZER
+# --------------------------------------------------
+
+# Binary Cross Entropy Loss
+criterion = nn.BCELoss()
+
+# Adam optimizer
+optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+
+# --------------------------------------------------
+# STEP 7 : TRAIN THE MODEL
+# --------------------------------------------------
+
+for epoch in range(100):
+
+    # ------------------------------------------
+    # FORWARD PROPAGATION
+    # ------------------------------------------
+
+    outputs = model(X_train)
+
+
+    # ------------------------------------------
+    # LOSS CALCULATION
+    # ------------------------------------------
+
+    loss = criterion(outputs, y_train)
+
+
+    # ------------------------------------------
+    # CLEAR PREVIOUS GRADIENTS
+    # ------------------------------------------
+
+    optimizer.zero_grad()
+
+
+    # ------------------------------------------
+    # BACKPROPAGATION
+    # ------------------------------------------
+
+    loss.backward()
+
+
+    # ------------------------------------------
+    # UPDATE WEIGHTS
+    # ------------------------------------------
+
+    optimizer.step()
+
+
+    # Print loss after every 10 epochs
+    if (epoch + 1) % 10 == 0:
+        print(f"Epoch [{epoch+1}/100], Loss: {loss.item():.4f}")
+
+
+# --------------------------------------------------
+# STEP 8 : TEST MODEL
+# --------------------------------------------------
+
+with torch.no_grad():
+
+    # Predict outputs
+    predicted = model(X_test)
+
+    # Convert probabilities into 0 or 1
+    predicted = (predicted > 0.5).float()
+
+    # Calculate accuracy
+    accuracy = (predicted.eq(y_test).sum() / y_test.shape[0]).item()
+
+print("Accuracy:", accuracy)
+```
+
+---
+
+# Explanation of Each Step
+
+---
+
+# 1. Loading Dataset
+
+```python
+cancer = load_breast_cancer()
+```
+
+This dataset contains:
+
+* 569 samples
+* 30 input features
+* 2 output classes
+
+Classes:
+
+* 0 = Malignant
+* 1 = Benign
+
+---
+
+# 2. Data Normalization
+
+```python
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
+```
+
+Normalization improves:
+
+* Training speed
+* Accuracy
+* Stability
+
+Formula:
+
+z = (x - mean) / standard deviation
+
+---
+
+# 3. Train-Test Split
+
+```python
+train_test_split()
+```
+
+Purpose:
+
+* Training data → used for learning
+* Testing data → used for evaluation
+
+---
+
+# 4. Tensor Conversion
+
+PyTorch works only with tensors.
+
+```python
+torch.tensor()
+```
+
+is used to convert NumPy arrays into tensors.
+
+---
+
+# 5. Neural Network Architecture
+
+## Input Layer
+
+30 neurons
+
+## Hidden Layer
+
+16 neurons with ReLU activation
+
+## Output Layer
+
+1 neuron with Sigmoid activation
+
+---
+
+# 6. Forward Propagation
+
+Input passes through layers.
+
+Flow:
+
+Input → Hidden Layer → Output Layer
+
+Implemented in:
+
+```python
+outputs = model(X_train)
+```
+
+---
+
+# 7. Activation Functions
+
+## ReLU
+
+Formula:
+
+f(x) = max(0, x)
+
+Purpose:
+
+* Removes negative values
+* Speeds up training
+
+---
+
+## Sigmoid
+
+Formula:
+
+σ(x) = 1 / (1 + e^(-x))
+
+Purpose:
+
+* Converts output between 0 and 1
+* Useful for binary classification
+
+---
+
+# 8. Loss Function
+
+```python
+criterion = nn.BCELoss()
+```
+
+BCELoss = Binary Cross Entropy Loss
+
+Used for:
+
+* Binary classification problems
+
+Measures error between:
+
+* Predicted output
+* Actual output
+
+---
+
+# 9. Backpropagation
+
+```python
+loss.backward()
+```
+
+Purpose:
+
+* Computes gradients
+* Finds contribution of each weight to error
+
+---
+
+# 10. Weight Update
+
+```python
+optimizer.step()
+```
+
+Purpose:
+
+* Updates weights
+* Reduces loss
+* Improves predictions
+
+---
+
+# 11. Optimizer
+
+```python
+optim.Adam()
+```
+
+Adam optimizer:
+
+* Fast convergence
+* Adaptive learning rate
+* Most commonly used optimizer
+
+---
+
+# Important Viva Questions with Answers
+
+---
+
+## Q1. What is PyTorch?
+
+PyTorch is an open-source deep learning framework developed by Meta (Facebook).
+
+---
+
+## Q2. What is a Neural Network?
+
+A Neural Network is a computational model inspired by the human brain consisting of interconnected neurons.
+
+---
+
+## Q3. What is Binary Classification?
+
+Binary classification means predicting one of two classes.
+
+Example:
+
+* Malignant
+* Benign
+
+---
+
+## Q4. Why is Sigmoid used in the output layer?
+
+Sigmoid produces output between 0 and 1, which can be interpreted as probability.
+
+---
+
+## Q5. Why use BCELoss?
+
+BCELoss is specially designed for binary classification problems.
+
+---
+
+## Q6. What is Forward Propagation?
+
+The process of passing input through the network to generate output.
+
+---
+
+## Q7. What is Backpropagation?
+
+The process of calculating gradients and updating weights to minimize error.
+
+---
+
+## Q8. What is Gradient?
+
+Gradient indicates how much weights should change to reduce loss.
+
+---
+
+## Q9. Why use optimizer.zero_grad()?
+
+PyTorch accumulates gradients by default.
+
+zero_grad() clears previous gradients before new calculations.
+
+---
+
+## Q10. What is Epoch?
+
+One complete pass through the entire training dataset.
+
+---
+
+## Q11. What is Learning Rate?
+
+Learning rate controls how much weights are updated.
+
+---
+
+## Q12. What is Tensor?
+
+A tensor is a multidimensional array used in PyTorch.
+
+---
+
+## Q13. Difference between TensorFlow and PyTorch?
+
+| TensorFlow                   | PyTorch                |
+| ---------------------------- | ---------------------- |
+| More deployment oriented     | More research oriented |
+| Static graph                 | Dynamic graph          |
+| Easier production deployment | Easier debugging       |
+
+---
+
+## Q14. What happens if learning rate is too high?
+
+The model may overshoot the minimum loss and training becomes unstable.
+
+---
+
+## Q15. What happens if learning rate is too low?
+
+Training becomes very slow.
+
+---
+
+## Q16. Why normalize data?
+
+Normalization:
+
+* Improves convergence
+* Prevents large feature domination
+* Speeds up training
+
+---
+
+## Q17. What is Overfitting?
+
+When model performs well on training data but poorly on testing data.
+
+---
+
+## Q18. What is Underfitting?
+
+When model fails to learn patterns from training data.
+
+---
+
+## Q19. What is Accuracy?
+
+Accuracy measures correct predictions.
+
+Formula:
+
+Accuracy = Correct Predictions / Total Predictions
+
+---
+
+## Q20. Why use train_test_split()?
+
+To evaluate how well the model generalizes to unseen data.
+
+---
+
+# Expected Output
+
+```python
+Epoch [10/100], Loss: 0.58
+Epoch [20/100], Loss: 0.43
+...
+Accuracy: 0.96
+```
+
+Accuracy may vary slightly each run.
+
+---
+
+# How to Run in Jupyter Notebook
+
+## Cell 1
+
+Import libraries
+
+## Cell 2
+
+Load and preprocess dataset
+
+## Cell 3
+
+Define neural network
+
+## Cell 4
+
+Define loss function and optimizer
+
+## Cell 5
+
+Training loop
+
+## Cell 6
+
+Testing and accuracy
+
+---
+
+# Conclusion
+
+The neural network successfully classifies breast cancer tumors using:
+
+* Forward propagation
+* Loss calculation
+* Backpropagation
+* Weight optimization
+
+using the PyTorch deep learning framework.

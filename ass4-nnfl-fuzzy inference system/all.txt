@@ -1,0 +1,653 @@
+# Assignment 4 – Neural Networks & Fuzzy Logic Lab
+
+# Fuzzy Inference Systems with Explanation and Viva Questions
+
+---
+
+# Program 1: Washing Machine Speed Controller
+
+## Aim
+
+To design a fuzzy inference system for controlling washing machine speed based on:
+
+* Cloth dirtiness
+* Load weight
+
+---
+
+# Fully Commented Program
+
+```python
+# Import NumPy library
+import numpy as np
+
+
+# ------------------------------------------
+# INPUT VALUES
+# ------------------------------------------
+
+# Dirtiness level of clothes
+# Range: 0 to 100
+
+dirtiness = 70
+
+# Load weight in kg
+load_weight = 6
+
+
+# ------------------------------------------
+# MEMBERSHIP FUNCTIONS FOR DIRTINESS
+# ------------------------------------------
+
+# Low dirt membership
+low_dirt = max(0, min(1, (50 - dirtiness) / 50))
+
+# Medium dirt membership
+medium_dirt = max(
+    0,
+    min((dirtiness - 30) / 20,
+        (80 - dirtiness) / 30)
+)
+
+# High dirt membership
+high_dirt = max(0, min(1, (dirtiness - 60) / 40))
+
+
+# ------------------------------------------
+# MEMBERSHIP FUNCTIONS FOR LOAD WEIGHT
+# ------------------------------------------
+
+# Light load membership
+light_load = max(0, min(1, (5 - load_weight) / 5))
+
+# Heavy load membership
+heavy_load = max(0, min(1, (load_weight - 3) / 7))
+
+
+# ------------------------------------------
+# FUZZY RULES
+# ------------------------------------------
+
+# Rule 1:
+# IF dirt is low AND load is light
+# THEN speed is slow
+
+slow_speed = max(
+    min(low_dirt, light_load),
+    min(medium_dirt, light_load)
+)
+
+
+# Rule 2:
+# IF dirt is medium AND load is heavy
+# THEN speed is medium
+
+medium_speed = min(medium_dirt, heavy_load)
+
+
+# Rule 3:
+# IF dirt is high
+# THEN speed is fast
+
+fast_speed = max(
+    min(high_dirt, light_load),
+    min(high_dirt, heavy_load)
+)
+
+
+# ------------------------------------------
+# DEFUZZIFICATION
+# ------------------------------------------
+
+speed = (
+    slow_speed * 30 +
+    medium_speed * 60 +
+    fast_speed * 90
+) / (
+    slow_speed +
+    medium_speed +
+    fast_speed
+)
+
+
+# ------------------------------------------
+# DISPLAY RESULT
+# ------------------------------------------
+
+print("Washing Machine Speed:", round(speed, 2))
+```
+
+---
+
+# Explanation
+
+This fuzzy system:
+
+* Takes dirtiness and load weight as inputs
+* Applies fuzzy rules
+* Produces washing speed output
+
+---
+
+# Viva Questions
+
+## Q1. What is fuzzification?
+
+Converting crisp values into fuzzy membership values.
+
+## Q2. What is defuzzification?
+
+Converting fuzzy output into crisp numerical value.
+
+## Q3. Why use fuzzy logic in washing machines?
+
+To handle uncertain conditions intelligently.
+
+---
+
+# Program 2: Restaurant Tip Prediction
+
+## Aim
+
+To determine restaurant tip percentage using food quality and service quality.
+
+---
+
+# Fully Commented Program
+
+```python
+# ------------------------------------------
+# INPUT VALUES
+# ------------------------------------------
+
+food_quality = 8
+service_quality = 6
+
+
+# ------------------------------------------
+# MEMBERSHIP FUNCTIONS FOR FOOD QUALITY
+# ------------------------------------------
+
+poor_food = max(0, min(1, (5 - food_quality) / 5))
+
+good_food = max(
+    0,
+    min((food_quality - 3) / 3,
+        (9 - food_quality) / 3)
+)
+
+excellent_food = max(0, min(1, (food_quality - 7) / 3))
+
+
+# ------------------------------------------
+# MEMBERSHIP FUNCTIONS FOR SERVICE QUALITY
+# ------------------------------------------
+
+poor_service = max(0, min(1, (5 - service_quality) / 5))
+
+good_service = max(
+    0,
+    min((service_quality - 3) / 3,
+        (9 - service_quality) / 3)
+)
+
+excellent_service = max(0, min(1, (service_quality - 7) / 3))
+
+
+# ------------------------------------------
+# FUZZY RULES
+# ------------------------------------------
+
+# Low tip rule
+low_tip = max(poor_food, poor_service)
+
+# Medium tip rule
+medium_tip = max(
+    min(good_food, good_service),
+    min(excellent_food, good_service)
+)
+
+# High tip rule
+high_tip = max(excellent_food, excellent_service)
+
+
+# ------------------------------------------
+# DEFUZZIFICATION
+# ------------------------------------------
+
+tip = (
+    low_tip * 5 +
+    medium_tip * 15 +
+    high_tip * 25
+) / (
+    low_tip +
+    medium_tip +
+    high_tip
+)
+
+
+# ------------------------------------------
+# DISPLAY RESULT
+# ------------------------------------------
+
+print("Suggested Tip Percentage:", round(tip, 2), "%")
+```
+
+---
+
+# Explanation
+
+The system:
+
+* Evaluates food and service quality
+* Applies fuzzy rules
+* Suggests appropriate tip percentage
+
+---
+
+# Viva Questions
+
+## Q1. What is a fuzzy rule?
+
+An IF-THEN rule used in fuzzy inference systems.
+
+Example:
+IF food is excellent THEN tip is high.
+
+## Q2. Why use fuzzy systems in restaurants?
+
+To model human-like decision making.
+
+---
+
+# Program 3: Room Heater Controller
+
+## Aim
+
+To control room heater level based on:
+
+* Room temperature
+* Outside temperature
+
+---
+
+# Fully Commented Program
+
+```python
+# ------------------------------------------
+# INPUT VALUES
+# ------------------------------------------
+
+room_temp = 18
+outside_temp = 10
+
+
+# ------------------------------------------
+# MEMBERSHIP FUNCTIONS
+# ------------------------------------------
+
+# Cold room membership
+cold_room = max(0, min(1, (22 - room_temp) / 10))
+
+# Warm room membership
+warm_room = max(
+    0,
+    min((room_temp - 15) / 5,
+        (30 - room_temp) / 10)
+)
+
+# Cold outside membership
+cold_outside = max(0, min(1, (20 - outside_temp) / 20))
+
+# Mild outside membership
+mild_outside = max(
+    0,
+    min((outside_temp - 10) / 10,
+        (30 - outside_temp) / 10)
+)
+
+
+# ------------------------------------------
+# FUZZY RULES
+# ------------------------------------------
+
+# Low heater level
+low_heat = warm_room
+
+# Medium heater level
+medium_heat = min(cold_room, mild_outside)
+
+# High heater level
+high_heat = min(cold_room, cold_outside)
+
+
+# ------------------------------------------
+# DEFUZZIFICATION
+# ------------------------------------------
+
+heater = (
+    low_heat * 20 +
+    medium_heat * 50 +
+    high_heat * 90
+) / (
+    low_heat +
+    medium_heat +
+    high_heat
+)
+
+
+# ------------------------------------------
+# DISPLAY RESULT
+# ------------------------------------------
+
+print("Heater Level:", round(heater, 2))
+```
+
+---
+
+# Explanation
+
+This system automatically adjusts heater level using fuzzy reasoning.
+
+---
+
+# Viva Questions
+
+## Q1. Why fuzzy logic is useful in temperature control?
+
+Because temperature conditions are uncertain and gradual.
+
+## Q2. What is linguistic variable?
+
+Variables described using words like:
+
+* Cold
+* Warm
+* Hot
+
+---
+
+# Program 4: Student Performance Prediction
+
+## Aim
+
+To estimate student performance using:
+
+* Attendance
+* Assignment completion
+
+---
+
+# Fully Commented Program
+
+```python
+# ------------------------------------------
+# INPUT VALUES
+# ------------------------------------------
+
+attendance = 82
+assignment = 75
+
+
+# ------------------------------------------
+# MEMBERSHIP FUNCTIONS
+# ------------------------------------------
+
+# Low attendance membership
+low_attendance = max(0, min(1, (60 - attendance) / 60))
+
+# Good attendance membership
+good_attendance = max(
+    0,
+    min((attendance - 50) / 20,
+        (100 - attendance) / 30)
+)
+
+# Low assignment membership
+low_assignment = max(0, min(1, (60 - assignment) / 60))
+
+# Good assignment membership
+good_assignment = max(
+    0,
+    min((assignment - 50) / 20,
+        (100 - assignment) / 30)
+)
+
+
+# ------------------------------------------
+# FUZZY RULES
+# ------------------------------------------
+
+# Poor performance
+poor_performance = max(low_attendance, low_assignment)
+
+# Average performance
+average_performance = min(good_attendance, low_assignment)
+
+# Excellent performance
+excellent_performance = min(good_attendance, good_assignment)
+
+
+# ------------------------------------------
+# DEFUZZIFICATION
+# ------------------------------------------
+
+performance = (
+    poor_performance * 40 +
+    average_performance * 70 +
+    excellent_performance * 95
+) / (
+    poor_performance +
+    average_performance +
+    excellent_performance
+)
+
+
+# ------------------------------------------
+# DISPLAY RESULT
+# ------------------------------------------
+
+print("Student Performance Score:", round(performance, 2))
+```
+
+---
+
+# Explanation
+
+The system predicts student performance using fuzzy rules based on:
+
+* Attendance
+* Assignment submission
+
+---
+
+# Viva Questions
+
+## Q1. Why use fuzzy logic in education systems?
+
+Because student performance cannot always be measured exactly.
+
+## Q2. What is fuzzy inference?
+
+Process of applying fuzzy rules to make decisions.
+
+---
+
+# Program 5: Traffic Signal Duration Controller
+
+## Aim
+
+To determine traffic signal duration based on:
+
+* Traffic density
+* Waiting time
+
+---
+
+# Fully Commented Program
+
+```python
+# ------------------------------------------
+# INPUT VALUES
+# ------------------------------------------
+
+traffic_density = 80
+waiting_time = 50
+
+
+# ------------------------------------------
+# MEMBERSHIP FUNCTIONS
+# ------------------------------------------
+
+# Low traffic density
+low_density = max(0, min(1, (50 - traffic_density) / 50))
+
+# High traffic density
+high_density = max(0, min(1, (traffic_density - 30) / 70))
+
+# Short waiting time
+short_wait = max(0, min(1, (30 - waiting_time) / 30))
+
+# Long waiting time
+long_wait = max(0, min(1, (waiting_time - 20) / 40))
+
+
+# ------------------------------------------
+# FUZZY RULES
+# ------------------------------------------
+
+# Short signal duration
+short_signal = min(low_density, short_wait)
+
+# Medium signal duration
+medium_signal = max(
+    min(high_density, short_wait),
+    min(low_density, long_wait)
+)
+
+# Long signal duration
+long_signal = min(high_density, long_wait)
+
+
+# ------------------------------------------
+# DEFUZZIFICATION
+# ------------------------------------------
+
+signal_duration = (
+    short_signal * 20 +
+    medium_signal * 45 +
+    long_signal * 70
+) / (
+    short_signal +
+    medium_signal +
+    long_signal
+)
+
+
+# ------------------------------------------
+# DISPLAY RESULT
+# ------------------------------------------
+
+print("Traffic Signal Duration:", round(signal_duration, 2), "seconds")
+```
+
+---
+
+# Explanation
+
+The fuzzy system:
+
+* Evaluates traffic conditions
+* Dynamically changes signal duration
+* Helps reduce traffic congestion
+
+---
+
+# Viva Questions
+
+## Q1. Why use fuzzy logic in traffic systems?
+
+To handle uncertain and changing traffic conditions.
+
+## Q2. What are advantages of fuzzy systems?
+
+* Human-like reasoning
+* Handles uncertainty
+* Flexible decision making
+
+---
+
+# Common Viva Questions for Assignment 4
+
+## Q1. What is fuzzy logic?
+
+Fuzzy logic is a logic system where truth values range between 0 and 1.
+
+---
+
+## Q2. Difference between crisp and fuzzy logic?
+
+| Crisp Logic  | Fuzzy Logic            |
+| ------------ | ---------------------- |
+| Exact values | Approximate values     |
+| Only 0 or 1  | Values between 0 and 1 |
+
+---
+
+## Q3. What are steps in fuzzy inference system?
+
+1. Fuzzification
+2. Rule Evaluation
+3. Defuzzification
+
+---
+
+## Q4. What is centroid method?
+
+A defuzzification method used to calculate crisp output.
+
+---
+
+## Q5. What is membership value?
+
+Degree to which an element belongs to a fuzzy set.
+
+---
+
+## Q6. What are applications of fuzzy logic?
+
+* Washing machines
+* Air conditioners
+* Traffic control
+* Medical diagnosis
+* Decision support systems
+
+---
+
+# How to Run in Jupyter Notebook
+
+## Cell 1
+
+Write imports (if required)
+
+## Cell 2
+
+Write program code
+
+## Cell 3
+
+Run and observe output
+
+---
+
+# Conclusion
+
+These programs demonstrate practical applications of fuzzy inference systems for:
+
+* Home appliances
+* Smart control systems
+* Traffic management
+* Educational evaluation
+* Decision making
+
+using Python programming and fuzzy logic concepts.
