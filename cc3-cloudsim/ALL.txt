@@ -4,6 +4,328 @@
 
 ### 1. Download CloudSim Library
 
+
+# Exact Steps to Run CloudSim Program in Ubuntu Terminal
+
+This is the complete procedure you can follow in your college lab exam.
+
+---
+
+# STEP 1 — Open Terminal
+
+Shortcut:
+
+```text id="qvjlwm"
+CTRL + ALT + T
+```
+
+---
+
+# STEP 2 — Check Java
+
+Check Java version:
+
+```bash id="jlwm9d"
+java -version
+```
+
+Check compiler:
+
+```bash id="wt8j3s"
+javac -version
+```
+
+---
+
+# STEP 3 — Install Java (If Not Installed)
+
+```bash id="1jlwmr"
+sudo apt update
+sudo apt install default-jdk
+```
+
+---
+
+# STEP 4 — Go to Downloads Folder
+
+Suppose CloudSim ZIP is in Downloads.
+
+```bash id="jlwm2v"
+cd ~/Downloads
+```
+
+Check files:
+
+```bash id="jlwm1g"
+ls
+```
+
+You should see:
+
+```text id="jlwm3q"
+cloudsim-3.0.3.zip
+```
+
+---
+
+# STEP 5 — Extract CloudSim
+
+```bash id="jlwm8n"
+unzip cloudsim-3.0.3.zip
+```
+
+---
+
+# STEP 6 — Enter CloudSim Folder
+
+```bash id="jlwm5z"
+cd cloudsim-3.0.3
+```
+
+If another folder exists inside:
+
+```bash id="jlwm7y"
+cd cloudsim-3.0.3
+```
+
+Now check:
+
+```bash id="jlwm4p"
+ls
+```
+
+You should see:
+
+```text id="jlwm6t"
+examples
+jars
+sources
+```
+
+---
+
+# STEP 7 — Go to Examples Folder
+
+```bash id="jlwm0m"
+cd examples/org/cloudbus/cloudsim/examples
+```
+
+---
+
+# STEP 8 — Create Java File
+
+Create file:
+
+```bash id="jlwmys"
+nano PriorityScheduling.java
+```
+
+---
+
+# STEP 9 — Paste FULL CODE
+
+Paste your final working code.
+
+IMPORTANT:
+
+First line must be:
+
+```java id="jlwmxj"
+package org.cloudbus.cloudsim.examples;
+```
+
+---
+
+# STEP 10 — Save File in Nano
+
+Press:
+
+```text id="jlwmd5"
+CTRL + O
+```
+
+Press:
+
+```text id="jlwm9m"
+ENTER
+```
+
+Then exit:
+
+```text id="jlwmw0"
+CTRL + X
+```
+
+---
+
+# STEP 11 — Return to Main CloudSim Folder
+
+VERY IMPORTANT.
+
+Go back to main folder:
+
+```bash id="jlwm6c"
+cd ~/Downloads/cloudsim-3.0.3/cloudsim-3.0.3
+```
+
+(Adjust path if needed.)
+
+---
+
+# STEP 12 — Compile Program
+
+Compile using:
+
+```bash id="jlwm4e"
+javac -classpath jars/cloudsim-3.0.3.jar:examples examples/org/cloudbus/cloudsim/examples/PriorityScheduling.java
+```
+
+---
+
+# HOW TO EXPLAIN THIS COMMAND
+
+| Part                      | Meaning           |
+| ------------------------- | ----------------- |
+| `javac`                   | Java compiler     |
+| `-classpath`              | Sets library path |
+| `jars/cloudsim-3.0.3.jar` | CloudSim library  |
+| `:`                       | Linux separator   |
+| `examples`                | Examples folder   |
+| `PriorityScheduling.java` | Source file       |
+
+---
+
+# STEP 13 — Run Program
+
+```bash id="jlwm3h"
+java -classpath jars/cloudsim-3.0.3.jar:examples org.cloudbus.cloudsim.examples.PriorityScheduling
+```
+
+---
+
+# EXPECTED OUTPUT
+
+```text id="jlwm0r"
+Priority Scheduling Output:
+Cloudlet 1 finished
+Cloudlet 2 finished
+Cloudlet 0 finished
+```
+
+---
+
+# IMPORTANT UBUNTU DIFFERENCES
+
+| Windows   | Ubuntu |
+| --------- | ------ |
+| `;`       | `:`    |
+| `\`       | `/`    |
+| `notepad` | `nano` |
+
+---
+
+# VERY IMPORTANT EXAM POINT
+
+## WHERE SHOULD TERMINAL BE?
+
+Before compile/run command, terminal MUST be inside:
+
+```text id="jlwmf2"
+cloudsim-3.0.3/
+```
+
+Check using:
+
+```bash id="jlwmz1"
+pwd
+```
+
+Example output:
+
+```text id="jlwmc8"
+/home/student/Downloads/cloudsim-3.0.3/cloudsim-3.0.3
+```
+
+---
+
+# HOW TO CHECK FILE EXISTS
+
+```bash id="jlwmm6"
+ls examples/org/cloudbus/cloudsim/examples
+```
+
+You should see:
+
+```text id="jlwmt9"
+PriorityScheduling.java
+```
+
+---
+
+# IF YOU GET ERROR
+
+## Error
+
+```text id="jlwmv4"
+package org.cloudbus.cloudsim does not exist
+```
+
+Use correct compile command:
+
+```bash id="jlwmn7"
+javac -classpath jars/cloudsim-3.0.3.jar:examples examples/org/cloudbus/cloudsim/examples/PriorityScheduling.java
+```
+
+---
+
+# COMPLETE FLOW FOR EXAM
+
+## Open Terminal
+
+```bash id="jlwmp0"
+cd ~/Downloads/cloudsim-3.0.3/cloudsim-3.0.3
+```
+
+## Create File
+
+```bash id="jlwmu3"
+nano examples/org/cloudbus/cloudsim/examples/PriorityScheduling.java
+```
+
+## Compile
+
+```bash id="jlwmk5"
+javac -classpath jars/cloudsim-3.0.3.jar:examples examples/org/cloudbus/cloudsim/examples/PriorityScheduling.java
+```
+
+## Run
+
+```bash id="jlwmq8"
+java -classpath jars/cloudsim-3.0.3.jar:examples org.cloudbus.cloudsim.examples.PriorityScheduling
+```
+
+---
+
+# SHORT MEMORY TRICK
+
+## Ubuntu Uses
+
+```text id="jlwmr1"
+: and /
+```
+
+## Windows Uses
+
+```text id="jwjlwm"
+; and \
+```
+
+
+
+
+
+
+
 Download the CloudSim package and extract it.
 
 Recommended version:
@@ -822,3 +1144,471 @@ Examiner may ask:
 “Can you take input dynamically?”
 
 Answer: YES using Scanner.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Perfect — your program is now running correctly. 🎉
+
+Your output confirms that:
+
+* CloudSim initialized successfully
+* Datacenter was created
+* VM was created
+* Cloudlets were scheduled correctly
+* Priority scheduling worked properly
+
+---
+
+# HOW TO EXPLAIN THIS OUTPUT IN EXAM
+
+When examiner asks:
+
+> “Explain the output.”
+
+Say this:
+
+---
+
+## Step 1 — CloudSim Initialization
+
+```text id="nzgj5h"
+Initialising...
+Starting CloudSim version 3.0
+```
+
+Explain:
+
+> “CloudSim simulation environment is initialized.”
+
+---
+
+## Step 2 — Datacenter and Broker Start
+
+```text id="wjlwm0"
+Datacenter_1 is starting...
+Broker is starting...
+```
+
+Explain:
+
+> “Datacenter and broker entities are created and activated.”
+
+---
+
+## Step 3 — VM Creation
+
+```text id="m8zv0p"
+Broker: Trying to Create VM #0
+Broker: VM #0 has been created
+```
+
+Explain:
+
+> “Broker requests VM allocation and datacenter successfully creates VM.”
+
+---
+
+## Step 4 — Cloudlet Submission
+
+```text id="wtq6jq"
+Sending cloudlet 1
+Sending cloudlet 2
+Sending cloudlet 0
+```
+
+MOST IMPORTANT.
+
+Explain:
+
+> “Cloudlets are submitted according to priority order.”
+
+Since sorting was ascending:
+
+| Cloudlet | Length |
+| -------- | ------ |
+| 1        | 1000   |
+| 2        | 2000   |
+| 0        | 4000   |
+
+So execution order becomes:
+
+```text id="kl6p6n"
+1 → 2 → 0
+```
+
+---
+
+## Step 5 — Cloudlet Completion
+
+```text id="z9gh0r"
+Cloudlet 1 received
+Cloudlet 2 received
+Cloudlet 0 received
+```
+
+Explain:
+
+> “Cloudlets complete execution in priority order.”
+
+---
+
+## Step 6 — Simulation Finish
+
+```text id="jlwmrw"
+All Cloudlets executed
+Destroying VM
+Simulation completed
+```
+
+Explain:
+
+> “After all tasks complete, VM is destroyed and simulation terminates.”
+
+---
+
+# MOST IMPORTANT VIVA QUESTION
+
+## Q: Why did Cloudlet 1 execute first?
+
+Answer:
+
+> “Because Priority Scheduling sorts cloudlets based on cloudlet length. Smaller length gets higher priority.”
+
+---
+
+# ONE-LINE COMPLETE EXPLANATION
+
+Say this confidently:
+
+> “The program initializes CloudSim, creates datacenter, broker, VM and cloudlets, applies priority scheduling using ascending cloudlet length sorting, executes tasks and displays completed cloudlets.”
+
+---
+
+# NOW YOU ARE READY FOR UBUNTU EXAM
+
+In Ubuntu you only change:
+
+| Windows | Ubuntu |
+| ------- | ------ |
+| `;`     | `:`    |
+| `\`     | `/`    |
+
+Your code remains EXACTLY SAME.
+
+---
+
+# UBUNTU COMMANDS FOR EXAM
+
+Compile:
+
+```bash id="ga9o03"
+javac -classpath jars/cloudsim-3.0.3.jar:examples examples/org/cloudbus/cloudsim/examples/PriorityScheduling.java
+```
+
+Run:
+
+```bash id="tebj2n"
+java -classpath jars/cloudsim-3.0.3.jar:examples org.cloudbus.cloudsim.examples.PriorityScheduling
+```
+
+---
+
+# BIGGEST THING
+
+Now that one program works, ALL remaining programs will work similarly:
+
+* SJF
+* LJF
+* Round Robin
+* Min-Min
+
+Only algorithm logic changes.
+
+
+
+
+
+
+
+
+# FCFS (First Come First Serve) Scheduling Using CloudSim
+
+## FCFSScheduling.java
+
+```java
+package org.cloudbus.cloudsim.examples;
+
+import org.cloudbus.cloudsim.*;
+import org.cloudbus.cloudsim.core.CloudSim;
+
+import org.cloudbus.cloudsim.provisioners.PeProvisionerSimple;
+import org.cloudbus.cloudsim.provisioners.RamProvisionerSimple;
+import org.cloudbus.cloudsim.provisioners.BwProvisionerSimple;
+
+import java.util.*;
+
+public class FCFSScheduling {
+
+    public static void main(String[] args) {
+
+        try {
+
+            // Initialize CloudSim
+            CloudSim.init(
+                    1,
+                    Calendar.getInstance(),
+                    false
+            );
+
+            // Create Datacenter
+            Datacenter datacenter =
+                    createDatacenter("Datacenter_1");
+
+            // Create Broker
+            DatacenterBroker broker =
+                    new DatacenterBroker("Broker");
+
+            int brokerId = broker.getId();
+
+            // Create VM
+            Vm vm = new Vm(
+                    0,
+                    brokerId,
+                    1000,
+                    1,
+                    512,
+                    1000,
+                    10000,
+                    "Xen",
+                    new CloudletSchedulerTimeShared()
+            );
+
+            // Submit VM
+            broker.submitVmList(Arrays.asList(vm));
+
+            // Create cloudlets
+            List<Cloudlet> cloudletList =
+                    new ArrayList<>();
+
+            // FCFS order
+            cloudletList.add(
+                    createCloudlet(0, brokerId, 4000)
+            );
+
+            cloudletList.add(
+                    createCloudlet(1, brokerId, 2000)
+            );
+
+            cloudletList.add(
+                    createCloudlet(2, brokerId, 3000)
+            );
+
+            // Submit cloudlets without sorting
+            broker.submitCloudletList(cloudletList);
+
+            // Start simulation
+            CloudSim.startSimulation();
+
+            // Stop simulation
+            CloudSim.stopSimulation();
+
+            // Get completed cloudlets
+            List<Cloudlet> result =
+                    broker.getCloudletReceivedList();
+
+            // Print output
+            System.out.println(
+                    "FCFS Scheduling Output:"
+            );
+
+            for (Cloudlet c : result) {
+
+                System.out.println(
+                        "Cloudlet "
+                                + c.getCloudletId()
+                                + " finished"
+                );
+            }
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+        }
+    }
+
+    // Create Cloudlet
+    private static Cloudlet createCloudlet(
+            int id,
+            int brokerId,
+            long length
+    ) {
+
+        UtilizationModel utilizationModel =
+                new UtilizationModelFull();
+
+        Cloudlet cloudlet = new Cloudlet(
+                id,
+                length,
+                1,
+                300,
+                300,
+                utilizationModel,
+                utilizationModel,
+                utilizationModel
+        );
+
+        cloudlet.setUserId(brokerId);
+
+        return cloudlet;
+    }
+
+    // Create Datacenter
+    private static Datacenter createDatacenter(
+            String name
+    ) throws Exception {
+
+        List<Host> hostList =
+                new ArrayList<>();
+
+        List<Pe> peList =
+                new ArrayList<>();
+
+        peList.add(
+                new Pe(
+                        0,
+                        new PeProvisionerSimple(1000)
+                )
+        );
+
+        hostList.add(
+                new Host(
+                        0,
+                        new RamProvisionerSimple(2048),
+                        new BwProvisionerSimple(10000),
+                        1000000,
+                        peList,
+                        new VmSchedulerTimeShared(peList)
+                )
+        );
+
+        DatacenterCharacteristics characteristics =
+                new DatacenterCharacteristics(
+                        "x86",
+                        "Linux",
+                        "Xen",
+                        hostList,
+                        10.0,
+                        3.0,
+                        0.05,
+                        0.001,
+                        0.0
+                );
+
+        return new Datacenter(
+                name,
+                characteristics,
+                new VmAllocationPolicySimple(hostList),
+                new LinkedList<Storage>(),
+                0
+        );
+    }
+}
+```
+
+---
+
+# Windows Compile
+
+```cmd
+javac -classpath jars\cloudsim-3.0.3.jar;examples examples\org\cloudbus\cloudsim\examples\FCFSScheduling.java
+```
+
+# Windows Run
+
+```cmd
+java -classpath jars\cloudsim-3.0.3.jar;examples org.cloudbus.cloudsim.examples.FCFSScheduling
+```
+
+---
+
+# Ubuntu Compile
+
+```bash
+javac -classpath jars/cloudsim-3.0.3.jar:examples examples/org/cloudbus/cloudsim/examples/FCFSScheduling.java
+```
+
+# Ubuntu Run
+
+```bash
+java -classpath jars/cloudsim-3.0.3.jar:examples org.cloudbus.cloudsim.examples.FCFSScheduling
+```
+
+---
+
+# Expected Output
+
+```text
+FCFS Scheduling Output:
+Cloudlet 0 finished
+Cloudlet 1 finished
+Cloudlet 2 finished
+```
+
+---
+
+# Viva Questions
+
+## What is FCFS?
+
+Answer:
+
+> FCFS means First Come First Serve.
+> Tasks execute in the order they arrive.
+
+---
+
+## Is sorting used in FCFS?
+
+Answer:
+
+> No. Tasks are executed in insertion order.
+
+---
+
+## Advantage of FCFS?
+
+Answer:
+
+> Simple and easy to implement.
+
+---
+
+## Disadvantage of FCFS?
+
+Answer:
+
+> Large tasks may increase waiting time for small tasks.
+
+---
+
+# How To Explain Program
+
+Say:
+
+> First CloudSim is initialized.
+> Datacenter, broker, VM, and cloudlets are created.
+> In FCFS scheduling cloudlets are submitted without sorting.
+> Therefore tasks execute in arrival order.
+

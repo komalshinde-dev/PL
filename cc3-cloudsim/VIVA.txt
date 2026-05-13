@@ -1,0 +1,583 @@
+# CloudSim Viva Questions and Simple Answers
+
+# Basic Cloud Computing Questions
+
+## 1. What is Cloud Computing?
+
+Answer:
+
+> Cloud computing means using computing resources like servers, storage, and software through the internet instead of using your own computer.
+
+---
+
+## 2. What is CloudSim?
+
+Answer:
+
+> CloudSim is a Java-based simulation toolkit used to simulate cloud computing environments.
+
+---
+
+## 3. Why do we use CloudSim?
+
+Answer:
+
+> We use CloudSim to test cloud scheduling algorithms without needing real cloud hardware.
+
+---
+
+## 4. What language is CloudSim written in?
+
+Answer:
+
+> Java.
+
+---
+
+## 5. What is simulation?
+
+Answer:
+
+> Simulation means creating a virtual model of a real system for testing and analysis.
+
+---
+
+# Architecture Questions
+
+## 6. What is a Datacenter in CloudSim?
+
+Answer:
+
+> Datacenter represents the physical cloud infrastructure containing hosts and resources.
+
+---
+
+## 7. What is a Host?
+
+Answer:
+
+> Host is a physical server inside the datacenter.
+
+---
+
+## 8. What is VM?
+
+Answer:
+
+> VM (Virtual Machine) is a virtual computer running on a host.
+
+---
+
+## 9. What is a Cloudlet?
+
+Answer:
+
+> Cloudlet is a task or job submitted for execution.
+
+---
+
+## 10. What is a Broker?
+
+Answer:
+
+> Broker manages communication between users, VMs, and datacenters.
+
+---
+
+# Scheduling Questions
+
+## 11. What is Scheduling?
+
+Answer:
+
+> Scheduling means deciding which task should execute first.
+
+---
+
+## 12. Why is scheduling important?
+
+Answer:
+
+> Scheduling improves resource utilization and reduces execution time.
+
+---
+
+# Priority Scheduling Questions
+
+## 13. What is Priority Scheduling?
+
+Answer:
+
+> Tasks are executed based on priority.
+
+---
+
+## 14. In your program how is priority decided?
+
+Answer:
+
+> Smaller cloudlet length means higher priority.
+
+---
+
+## 15. Which cloudlet executes first in Priority Scheduling?
+
+Answer:
+
+> The cloudlet with minimum length executes first.
+
+---
+
+## 16. Which Java method is used for sorting?
+
+Answer:
+
+```java
+Collections.sort()
+```
+
+---
+
+## 17. What is Comparator?
+
+Answer:
+
+> Comparator is used to compare and sort objects.
+
+---
+
+## 18. What does this line mean?
+
+```java
+Comparator.comparingLong(Cloudlet::getCloudletLength)
+```
+
+Answer:
+
+> It sorts cloudlets based on cloudlet length.
+
+---
+
+# Shortest Job First (SJF)
+
+## 19. What is SJF Scheduling?
+
+Answer:
+
+> Shortest Job First executes the smallest job first.
+
+---
+
+## 20. Advantage of SJF?
+
+Answer:
+
+> It reduces average waiting time.
+
+---
+
+## 21. Disadvantage of SJF?
+
+Answer:
+
+> Long jobs may wait for a long time (starvation).
+
+---
+
+# Longest Job First (LJF)
+
+## 22. What is LJF?
+
+Answer:
+
+> Longest Job First executes the biggest task first.
+
+---
+
+## 23. Advantage of LJF?
+
+Answer:
+
+> Large tasks finish earlier.
+
+---
+
+## 24. Disadvantage of LJF?
+
+Answer:
+
+> Small tasks may wait longer.
+
+---
+
+# Round Robin Questions
+
+## 25. What is Round Robin Scheduling?
+
+Answer:
+
+> Each task gets fixed CPU time called time quantum.
+
+---
+
+## 26. What is Time Quantum?
+
+Answer:
+
+> Time quantum is fixed execution time given to each task.
+
+---
+
+## 27. Why is Round Robin used?
+
+Answer:
+
+> It provides fair CPU sharing.
+
+---
+
+## 28. What happens if quantum is very small?
+
+Answer:
+
+> More context switching occurs.
+
+---
+
+## 29. What happens if quantum is very large?
+
+Answer:
+
+> Round Robin behaves like FCFS.
+
+---
+
+# Min-Min Scheduling Questions
+
+## 30. What is Min-Min Scheduling?
+
+Answer:
+
+> Min-Min executes the task with minimum execution time first.
+
+---
+
+## 31. Advantage of Min-Min?
+
+Answer:
+
+> Small tasks complete quickly.
+
+---
+
+## 32. Disadvantage of Min-Min?
+
+Answer:
+
+> Large tasks may get delayed.
+
+---
+
+# Java + CloudSim Questions
+
+## 33. Why do we import CloudSim packages?
+
+Answer:
+
+> To use CloudSim classes and methods.
+
+---
+
+## 34. What does this line do?
+
+```java
+CloudSim.init()
+```
+
+Answer:
+
+> It initializes the CloudSim simulation environment.
+
+---
+
+## 35. What is MIPS?
+
+Answer:
+
+> Million Instructions Per Second.
+
+---
+
+## 36. What is RAM?
+
+Answer:
+
+> Memory allocated to VM.
+
+---
+
+## 37. What is Bandwidth?
+
+Answer:
+
+> Data transfer capacity.
+
+---
+
+## 38. What is Storage?
+
+Answer:
+
+> Disk space assigned to VM.
+
+---
+
+## 39. What is Xen?
+
+Answer:
+
+> Xen is a Virtual Machine Monitor (VMM).
+
+---
+
+## 40. What is VMM?
+
+Answer:
+
+> VMM manages virtual machines.
+
+---
+
+# Cloudlet Questions
+
+## 41. What is cloudlet length?
+
+Answer:
+
+> It represents task size or execution workload.
+
+---
+
+## 42. Why do we use UtilizationModelFull?
+
+Answer:
+
+> It means cloudlet uses full CPU resources.
+
+---
+
+## 43. What is the purpose of setUserId()?
+
+Answer:
+
+> It assigns cloudlet ownership to broker.
+
+---
+
+# Datacenter Questions
+
+## 44. Why do we create DatacenterCharacteristics?
+
+Answer:
+
+> To define datacenter properties.
+
+---
+
+## 45. What is Host List?
+
+Answer:
+
+> Collection of physical hosts.
+
+---
+
+## 46. What is PE?
+
+Answer:
+
+> Processing Element (CPU core).
+
+---
+
+## 47. What is VmSchedulerTimeShared?
+
+Answer:
+
+> Multiple VMs share CPU time simultaneously.
+
+---
+
+## 48. What is CloudletSchedulerTimeShared?
+
+Answer:
+
+> Multiple cloudlets share VM CPU time.
+
+---
+
+# Output Questions
+
+## 49. Why does Cloudlet 1 finish first?
+
+Answer:
+
+> Because it has minimum cloudlet length.
+
+---
+
+## 50. Why are cloudlets sorted?
+
+Answer:
+
+> To apply scheduling algorithm.
+
+---
+
+# Ubuntu / Terminal Questions
+
+## 51. What does javac do?
+
+Answer:
+
+> It compiles Java source code.
+
+---
+
+## 52. What does java command do?
+
+Answer:
+
+> It runs compiled Java program.
+
+---
+
+## 53. What is classpath?
+
+Answer:
+
+> Classpath tells Java where libraries and classes are located.
+
+---
+
+## 54. Difference between Windows and Ubuntu classpath separator?
+
+Answer:
+
+| OS           | Separator |
+| ------------ | --------- |
+| Windows      | `;`       |
+| Ubuntu/Linux | `:`       |
+
+---
+
+# Error Questions
+
+## 55. Why did “cannot find symbol” occur?
+
+Answer:
+
+> Required classes were not imported.
+
+---
+
+## 56. Why did “package does not exist” occur?
+
+Answer:
+
+> Incorrect classpath or missing JAR file.
+
+---
+
+# Manual Input Questions
+
+## 57. How to take manual input in Java?
+
+Answer:
+
+```java
+Scanner sc = new Scanner(System.in);
+int n = sc.nextInt();
+```
+
+---
+
+## 58. Why use Scanner class?
+
+Answer:
+
+> To take user input from keyboard.
+
+---
+
+# Conceptual Questions
+
+## 59. Difference between Host and VM?
+
+Answer:
+
+| Host             | VM              |
+| ---------------- | --------------- |
+| Physical machine | Virtual machine |
+
+---
+
+## 60. Difference between VM and Cloudlet?
+
+Answer:
+
+| VM               | Cloudlet |
+| ---------------- | -------- |
+| Virtual computer | Task/job |
+
+---
+
+# Very Common Final Viva Question
+
+## 61. Explain complete flow of your program.
+
+Answer:
+
+> First CloudSim is initialized.
+> Then datacenter, broker, VM, and cloudlets are created.
+> Cloudlets are sorted according to scheduling algorithm.
+> Broker submits VM and cloudlets.
+> Simulation starts and tasks execute.
+> Finally output is displayed.
+
+---
+
+# Most Important Exam Tip
+
+If examiner asks:
+
+## “Explain line by line”
+
+Use this format:
+
+| Code                 | Explanation            |
+| -------------------- | ---------------------- |
+| `CloudSim.init()`    | Initializes simulation |
+| `createDatacenter()` | Creates datacenter     |
+| `new Vm()`           | Creates VM             |
+| `createCloudlet()`   | Creates task           |
+| `Collections.sort()` | Applies scheduling     |
+| `startSimulation()`  | Starts execution       |
+| `stopSimulation()`   | Stops simulation       |
+
+---
+
+# Simple One-Line Definitions
+
+| Term       | Simple Meaning        |
+| ---------- | --------------------- |
+| CloudSim   | Cloud simulator       |
+| Datacenter | Collection of servers |
+| Host       | Physical server       |
+| VM         | Virtual machine       |
+| Cloudlet   | Task/job              |
+| Broker     | Manager               |
+| Scheduling | Task execution order  |
+| MIPS       | CPU speed             |
+| PE         | CPU core              |
+| VMM        | VM manager            |
